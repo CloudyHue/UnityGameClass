@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-public class Enemy : MonoBehaviour
+public class SwarmChase : MonoBehaviour
 {
     [SerializeField] Transform target;
     NavMeshAgent agent;
@@ -10,6 +10,8 @@ public class Enemy : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         agent.updateRotation = false;
         agent.updateUpAxis = false;
+        agent.speed = SwarmStats.MoveSpeed;
+        agent.acceleration = 100;
 
     }
 
