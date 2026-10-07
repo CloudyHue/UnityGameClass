@@ -1,8 +1,6 @@
 using UnityEngine;
 
-public class DifficultyManager : MonoBehaviour
+public static class DifficultyManager
 {
-    [SerializeField] private float difficultyModifier = 1f;
-
-    public float DifficultyModifier => difficultyModifier;
+    public static float DifficultyModifier = 1.1f;
 }
