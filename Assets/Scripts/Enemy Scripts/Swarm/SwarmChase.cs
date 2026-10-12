@@ -3,21 +3,50 @@ using UnityEngine.AI;
 
 public class SwarmChase : MonoBehaviour
 {
-    [SerializeField] Transform target;
-    NavMeshAgent agent;
-    void Start()
+    [SerializeField] private Transform target;
+
+    private NavMeshAgent agent;
+    private bool touchingPlayer;
+
+    private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+    }
+
+    private void Start()
+    {
         agent.updateRotation = false;
         agent.updateUpAxis = false;
-        agent.speed = SwarmStats.MoveSpeed;
-        agent.acceleration = 100;
 
+        agent.speed = SwarmStats.MoveSpeed;
+        agent.acceleration = 100f;
     }
 
     private void Update()
     {
+        if (target == null || touchingPlayer)
+            return;
+
         agent.SetDestination(target.position);
     }
 
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (!collision.gameObject.CompareTag("Player"))
+            return;
+
+        touchingPlayer = true;
+        agent.isStopped = true;
+
+        agent.velocity = Vector3.zero;
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        if (!collision.gameObject.CompareTag("Player"))
+            return;
+
+        touchingPlayer = false;
+        agent.isStopped = false;
+    }
 }
