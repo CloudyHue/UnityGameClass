@@ -8,5 +8,8 @@ public class CardData : ScriptableObject
     [TextArea]
     public string description;
 
+    public CardStat cardStat;
+    public float cardValue;
+
     public CardRarity rarity;
 }

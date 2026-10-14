@@ -7,9 +7,9 @@ public enum CardRarity
 }
 public enum CardStat
 {
-    Damage,
     MaxHealth,
+    SlashDamage,
     AttackSpeed,
-    AttackHitboxDuration,
-    MoveSpeed
+    MoveSpeed,
+    AttackHitboxDuration
 }
