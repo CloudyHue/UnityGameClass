@@ -1,16 +1,18 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-public class SwarmChase : MonoBehaviour
-{
+public class SwarmChase : MonoBehaviour{
     [SerializeField] private Transform target;
 
     private NavMeshAgent agent;
+    private SwarmHealth health;
+
     private bool touchingPlayer;
 
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        health = GetComponent<SwarmHealth>();
     }
 
     private void Start()
@@ -43,8 +45,10 @@ public class SwarmChase : MonoBehaviour
 
     private void OnCollisionExit2D(Collision2D collision)
     {
-        if (!collision.gameObject.CompareTag("Player"))
+        if (!collision.gameObject.CompareTag("Player") || health.IsDead)
+        {
             return;
+        }
 
         touchingPlayer = false;
         agent.isStopped = false;

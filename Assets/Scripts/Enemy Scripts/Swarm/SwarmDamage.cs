@@ -4,12 +4,15 @@ using UnityEngine.AI;
 
 public class SwarmDamage : MonoBehaviour
 {
+    private SwarmHealth health;
+
     private NavMeshAgent agent;
     private Coroutine attackCoroutine;
 
     private void Awake()
     {
         agent = GetComponent<NavMeshAgent>();
+        health = GetComponent<SwarmHealth>();
     }
 
     private void OnCollisionEnter2D(Collision2D collision)
@@ -29,8 +32,10 @@ public class SwarmDamage : MonoBehaviour
 
     private void OnCollisionExit2D(Collision2D collision)
     {
-        if (!collision.gameObject.CompareTag("Player"))
+        if (!collision.gameObject.CompareTag("Player") || health.IsDead)
+        {
             return;
+        }
 
         agent.isStopped = false;
 

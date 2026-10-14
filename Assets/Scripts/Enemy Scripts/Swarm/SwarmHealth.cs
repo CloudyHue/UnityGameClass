@@ -3,6 +3,7 @@ using UnityEngine;
 public class SwarmHealth : MonoBehaviour, IAttackble
 {
     private float health = SwarmStats.MaxHealth;
+    public bool IsDead = false;
 
     void Start()
     {
@@ -27,6 +28,7 @@ public class SwarmHealth : MonoBehaviour, IAttackble
 
     void Die()
     {
+        IsDead = true;
         Destroy(gameObject);
     }
 
