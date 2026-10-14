@@ -8,8 +8,9 @@ public class CardManager : MonoBehaviour
     [SerializeField] private Transform cardSlot3;
 
     [SerializeField] private GameObject cardPrefab;
-
     [SerializeField] private List<CardData> cardList;
+
+    private List<CardUI> spawnedCards = new List<CardUI>();
 
     public void SpawnTestCards()
     {
@@ -70,6 +71,18 @@ public class CardManager : MonoBehaviour
         cardRect.offsetMax = Vector2.zero;
 
         CardUI cardUI = newCard.GetComponent<CardUI>();
-        cardUI.Setup(cardData);
+        cardUI.Setup(cardData, this);
+
+        spawnedCards.Add(cardUI);
+    }
+
+    public void CardSelected(CardData selectedCard)
+    {
+        Debug.Log("Card selected: " + selectedCard.cardName);
+
+        foreach (CardUI card in spawnedCards)
+        {
+            card.DisableCard();
+        }
     }
 }

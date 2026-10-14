@@ -9,10 +9,13 @@ public class CardUI : MonoBehaviour
     [SerializeField] private TMP_Text descriptionText;
 
     private CardData cardData;
+    private CardManager cardManager;
 
-    public void Setup(CardData newCardData)
+    public void Setup(CardData newCardData, CardManager newCardManager)
     {
         cardData = newCardData;
+
+        cardManager = newCardManager;
 
         // Updates text fields in the cards
         cardNameText.text = cardData.cardName;
@@ -24,8 +27,13 @@ public class CardUI : MonoBehaviour
         return cardData;
     }
 
-    public void selectCard()
+    public void SelectCard()
     {
-        Debug.Log("Card Selected:" + cardData.cardName);
+        cardManager.CardSelected(cardData);
+    }
+
+    public void DisableCard()
+    {
+        GetComponent<Button>().interactable = false;
     }
 }
