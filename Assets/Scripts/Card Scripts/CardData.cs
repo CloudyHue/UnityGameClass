@@ -1,16 +1,13 @@
 using UnityEngine;
 
-public class CardData : MonoBehaviour
+// This is very barebone code for the creation of a unity data asset, which can store a cards information within the editor, and so that other scripts may use that data
+[CreateAssetMenu(fileName = "NewCard", menuName = "Cards/Card Data")]
+public class CardData : ScriptableObject
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public string cardName;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    [TextArea]
+    public string description;
+
+    public CardRarity rarity;
 }
