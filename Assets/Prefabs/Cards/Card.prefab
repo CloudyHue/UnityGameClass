@@ -125,7 +125,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1561046582477670819}
         m_TargetAssemblyTypeName: CardUI, Assembly-CSharp
-        m_MethodName: selectCard
+        m_MethodName: SelectCard
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

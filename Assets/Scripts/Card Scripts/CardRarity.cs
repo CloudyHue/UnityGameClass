@@ -5,3 +5,11 @@ public enum CardRarity
     Rare,
     Permanent
 }
+public enum CardStat
+{
+    Damage,
+    MaxHealth,
+    AttackSpeed,
+    AttackHitboxDuration,
+    MoveSpeed
+}
