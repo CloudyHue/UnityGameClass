@@ -1,17 +1,12 @@
 using UnityEngine;
 
-public class PlayerStats : MonoBehaviour
+public static class PlayerStats 
 {
-    [Header("Common Stats")]
-    [SerializeField] private float maxHealth = 100f;
-    [SerializeField] private float damage = 10f;
-    [SerializeField] private float attackSpeed = 2f;
-    [SerializeField] private float moveSpeed = 5f;
+    public static float MaxHealth = 100f;
+    public static float SlashDamage = 10f;
+    public static float AttackSpeed = 2f;
+    public static float MoveSpeed = 5f;
 
-    [Header("Rare Stats")]
-    [SerializeField] private float attackHitboxDuration = 0.15f;
+    public static float AttackHitboxDuration = 0.15f;
 
-    public float MoveSpeed => moveSpeed;
-    public float AttackSpeed => attackSpeed;
-    public float AttackHitboxDuration => attackHitboxDuration;
 }

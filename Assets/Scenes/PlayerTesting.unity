@@ -1409,71 +1409,6 @@ MonoBehaviour:
   m_Area: 1
   m_IgnoreFromBuild: 0
   m_AffectedAgents: ffffffff
---- !u!1001 &1250257049
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 3701424579828298487, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
-      propertyPath: target
-      value: 
-      objectReference: {fileID: 1337648789}
-    - target: {fileID: 4335374668128213576, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
-      propertyPath: m_Name
-      value: Swarm (1)
-      objectReference: {fileID: 0}
-    - target: {fileID: 7965314032996264690, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
-      propertyPath: m_BodyType
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8739659010939340751, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 7.32
-      objectReference: {fileID: 0}
-    - target: {fileID: 8739659010939340751, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: -2.22
-      objectReference: {fileID: 0}
-    - target: {fileID: 8739659010939340751, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8739659010939340751, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 8739659010939340751, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8739659010939340751, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8739659010939340751, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8739659010939340751, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8739659010939340751, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8739659010939340751, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
 --- !u!1 &1337648783
 GameObject:
   m_ObjectHideFlags: 0
@@ -1489,7 +1424,6 @@ GameObject:
   - component: {fileID: 1337648785}
   - component: {fileID: 1337648784}
   - component: {fileID: 1337648790}
-  - component: {fileID: 1337648791}
   - component: {fileID: 1337648792}
   m_Layer: 0
   m_Name: Player
@@ -1704,23 +1638,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
   attackPoint: {fileID: 853084724}
   swordHitboxPrefab: {fileID: 1688175814930521789, guid: b295957a7a3c3054ebd4d0125cb93013, type: 3}
---- !u!114 &1337648791
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1337648783}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5042944adf2f850409af4e3ce878d735, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
-  maxHealth: 100
-  damage: 10
-  attackSpeed: 2
-  moveSpeed: 5
-  attackHitboxDuration: 0.15
 --- !u!114 &1337648792
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1735,6 +1652,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   health: 100
   healthText: {fileID: 1562454019}
+--- !u!1 &1355400811 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4335374668128213576, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
+  m_PrefabInstance: {fileID: 2052354404}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1355400819
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1355400811}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bee62a08d9c3f94bb6d641479a80b30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SwarmHealth
 --- !u!1001 &1428387772
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2626,7 +2560,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 4335374668128213576, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1355400819}
   m_SourcePrefab: {fileID: 100100000, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
 --- !u!1 &2139819073
 GameObject:
@@ -2740,6 +2677,5 @@ SceneRoots:
   - {fileID: 586651418}
   - {fileID: 1428387772}
   - {fileID: 2052354404}
-  - {fileID: 1250257049}
   - {fileID: 2139819077}
   - {fileID: 596133502}

@@ -3,7 +3,6 @@ using UnityEngine.InputSystem;
 
 public class PlayerAttack : MonoBehaviour
 {
-    private PlayerStats playerStats;
     private float attackCooldownTimer = 0f;
 
     [SerializeField] private Transform attackPoint;
@@ -24,15 +23,11 @@ public class PlayerAttack : MonoBehaviour
         hitbox.transform.localRotation = Quaternion.identity;
 
         // Destroys the hitbox after the duration stored in PlayerStats
-        Destroy(hitbox, playerStats.AttackHitboxDuration);
+        Destroy(hitbox, PlayerStats.AttackHitboxDuration);
 
-        attackCooldownTimer = 1f / playerStats.AttackSpeed;
+        attackCooldownTimer = 1f / PlayerStats.AttackSpeed;
     }
 
-    private void Awake()
-    {
-        playerStats = GetComponent<PlayerStats>();
-    }
 
     private void Update()
     {
