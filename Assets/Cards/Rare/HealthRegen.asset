@@ -13,5 +13,7 @@ MonoBehaviour:
   m_Name: HealthRegen
   m_EditorClassIdentifier: Assembly-CSharp::CardData
   cardName: Health Regen
-  description: Health Regen +0.5
+  description: Health Regen +1
+  cardStat: 5
+  cardValue: 1
   rarity: 1

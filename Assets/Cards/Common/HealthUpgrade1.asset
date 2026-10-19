@@ -16,4 +16,6 @@ MonoBehaviour:
   description: 'Health +25
 
 '
+  cardStat: 0
+  cardValue: 25
   rarity: 0

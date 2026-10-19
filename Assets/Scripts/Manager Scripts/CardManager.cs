@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,6 +11,7 @@ public class CardManager : MonoBehaviour
     [SerializeField] private GameObject cardPrefab;
     [SerializeField] private List<CardData> cardList;
 
+    [SerializeField] private PlayerHealth playerHealth;
     private List<CardUI> spawnedCards = new List<CardUI>();
 
     public void SpawnTestCards()
@@ -24,9 +26,11 @@ public class CardManager : MonoBehaviour
 
         CardData card3 = GetRandomCard(availableCards);
 
-        SpawnCard(cardSlot1, card1);
-        SpawnCard(cardSlot2, card2);
-        SpawnCard(cardSlot3, card3);
+        CardAnimator animator1 = SpawnCard(cardSlot1, card1);
+        CardAnimator animator2 = SpawnCard(cardSlot2, card2);
+        CardAnimator animator3 = SpawnCard(cardSlot3, card3);
+
+        StartCoroutine(PlayCardSequence(animator1, animator2, animator3));
     }
 
     private CardData GetRandomCard(List<CardData> availableCards)
@@ -56,11 +60,11 @@ public class CardManager : MonoBehaviour
         return matchingCards[cardIndex];
     }
 
-    private void SpawnCard(Transform slot, CardData cardData)
+    private CardAnimator SpawnCard(Transform slot, CardData cardData)
     {
         if (cardData == null)
         {
-            return;
+            return null;
         }
 
         GameObject newCard = Instantiate(cardPrefab, slot, false);
@@ -74,15 +78,72 @@ public class CardManager : MonoBehaviour
         cardUI.Setup(cardData, this);
 
         spawnedCards.Add(cardUI);
+
+        CardAnimator cardAnimator = newCard.GetComponent<CardAnimator>();
+        cardAnimator.SetupAnimation();
+
+        return cardAnimator;
     }
 
     public void CardSelected(CardData selectedCard)
     {
         Debug.Log("Card selected: " + selectedCard.cardName);
 
+        // Point where card stats actually modifies the player stats file
+        // One case is needed for each card, can support special conditions (i.e health cards healing the player)
+        switch (selectedCard.cardStat)
+        {
+            case CardStat.MaxHealth:
+                PlayerStats.MaxHealth += selectedCard.cardValue;
+                playerHealth.FullHeal();
+                Debug.Log("Max Health is now: " + PlayerStats.MaxHealth);
+                break;
+
+            case CardStat.SlashDamage:
+                PlayerStats.SlashDamage += selectedCard.cardValue;
+                break;
+
+            case CardStat.AttackSpeed:
+                PlayerStats.AttackSpeed += selectedCard.cardValue;
+                break;
+
+            case CardStat.MoveSpeed:
+                PlayerStats.MoveSpeed += selectedCard.cardValue;
+                break;
+
+            case CardStat.AttackHitboxDuration:
+                PlayerStats.AttackHitboxDuration += selectedCard.cardValue;
+                break;
+
+            case CardStat.HealthRegen:
+                PlayerStats.HealthRegen += selectedCard.cardValue;
+                break;
+        }
+
+
+
         foreach (CardUI card in spawnedCards)
         {
-            card.DisableCard();
+            Destroy(card.gameObject);
         }
+
+        spawnedCards.Clear();
+    }
+
+    // staggers animations
+    private IEnumerator PlayCardSequence(
+    CardAnimator card1,
+    CardAnimator card2,
+    CardAnimator card3)
+    {
+        card1.PlaySlideAnimation();
+
+        yield return new WaitForSeconds(0.2f);
+
+        card2.PlaySlideAnimation();
+
+        yield return new WaitForSeconds(0.2f);
+
+        card3.PlaySlideAnimation();
     }
 }
