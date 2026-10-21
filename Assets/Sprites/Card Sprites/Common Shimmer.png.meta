@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: e378db16527e86c45ad6c03f74bd7bae
+guid: 6dd84a7a98d1d734c8ac531c61877523
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -6501460139664559801
-    second: Shimmer-1.png_0
+      213: -1229811247994544886
+    second: New Piskel-2.png (1)_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -100,13 +100,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Shimmer-1.png_0
+      name: New Piskel-2.png (1)_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 4
+        y: 77
         width: 40
-        height: 52
+        height: 29
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -115,8 +115,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 741beedf27c26c5a0800000000000000
-      internalID: -6501460139664559801
+      spriteID: a0d518e8f25deeee0800000000000000
+      internalID: -1229811247994544886
       vertices: []
       indices: 
       edges: []
@@ -135,7 +135,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Shimmer-1.png_0: -6501460139664559801
+      New Piskel-2.png (1)_0: -1229811247994544886
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
