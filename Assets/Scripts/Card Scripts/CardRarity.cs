@@ -11,5 +11,6 @@ public enum CardStat
     SlashDamage,
     AttackSpeed,
     MoveSpeed,
-    AttackHitboxDuration
+    AttackHitboxDuration,
+    HealthRegen
 }

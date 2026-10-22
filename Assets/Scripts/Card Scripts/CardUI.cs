@@ -8,6 +8,12 @@ public class CardUI : MonoBehaviour
     [SerializeField] private TMP_Text cardNameText;
     [SerializeField] private TMP_Text descriptionText;
 
+    [SerializeField] private GameObject commonVisual;
+    [SerializeField] private GameObject rareVisual;
+
+    [SerializeField] private RectTransform commonShimmer;
+    [SerializeField] private RectTransform rareShimmer;
+
     private CardData cardData;
     private CardManager cardManager;
 
@@ -17,9 +23,24 @@ public class CardUI : MonoBehaviour
 
         cardManager = newCardManager;
 
+        // Selects correct visuals based on rarity
+        commonVisual.SetActive(cardData.rarity == CardRarity.Common);
+        rareVisual.SetActive(cardData.rarity == CardRarity.Rare);
+
         // Updates text fields in the cards
         cardNameText.text = cardData.cardName;
         descriptionText.text = cardData.description;
+
+        CardAnimator animator = GetComponent<CardAnimator>();
+
+        if (cardData.rarity == CardRarity.Common)
+        {
+            animator.SetShimmer(commonShimmer);
+        }
+        else if (cardData.rarity == CardRarity.Rare)
+        {
+            animator.SetShimmer(rareShimmer);
+        }
     }
 
     public CardData GetCardData()

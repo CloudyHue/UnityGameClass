@@ -14,6 +14,16 @@ public class PlayerHealth : MonoBehaviour
         UpdateDefenseText();
     }
 
+    void Update()
+    {
+        RegenHealth(PlayerStats.HealthRegen);
+    }
+
+    public void FullHeal()
+    {
+        health = PlayerStats.MaxHealth;
+        UpdateHealthText();
+    }
     public void AddHealth(float amount)
     {
         if ((health + amount) > PlayerStats.MaxHealth)
@@ -56,9 +66,28 @@ public class PlayerHealth : MonoBehaviour
         UpdateHealthText();
         UpdateDefenseText();
     }
+
+    public void RegenHealth(float healthRegen)
+    {
+        if (health < PlayerStats.MaxHealth)
+        {
+            health += healthRegen * Time.deltaTime;
+            UpdateHealthText();
+        }
+        else if (health > PlayerStats.MaxHealth)
+        {
+            health = PlayerStats.MaxHealth;
+            UpdateHealthText();
+        }
+        else
+        {
+            return;
+        }
+    }
     public void UpdateHealthText()
     {
-        healthText.text = "Player Health: " + health;
+        healthText.text = "Player HP: " + Mathf.RoundToInt(health) + " / " + Mathf.RoundToInt(PlayerStats.MaxHealth);
+
     }
 
     public void UpdateDefenseText()

@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a5e77fdf38215c40866b38eb8d94ced, type: 3}
   m_Name: AttackSpeed
   m_EditorClassIdentifier: Assembly-CSharp::CardData
-  cardName: 
-  description: 
-  cardStat: 0
-  cardValue: 0
+  cardName: Attack Speed
+  description: Attack Speed +2
+  cardStat: 2
+  cardValue: 2
   rarity: 0
