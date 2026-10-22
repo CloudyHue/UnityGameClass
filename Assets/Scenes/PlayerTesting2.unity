@@ -1130,7 +1130,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnRoom
   SwarmPrefab: {fileID: 4335374668128213576, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
-  enemyMargin: {x: 1.5, y: 1.5}
   NumberOfEnemies: 5
   SpawnTiming: 0
   TrickleWait: 3
@@ -3377,7 +3376,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnRoom
   SwarmPrefab: {fileID: 4335374668128213576, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
-  enemyMargin: {x: 1.5, y: 1.5}
   NumberOfEnemies: 5
   SpawnTiming: 1
   TrickleWait: 2
@@ -3689,7 +3687,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnRoom
   SwarmPrefab: {fileID: 4335374668128213576, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
-  enemyMargin: {x: 1.5, y: 1.5}
   NumberOfEnemies: 20
   SpawnTiming: 1
   TrickleWait: 2

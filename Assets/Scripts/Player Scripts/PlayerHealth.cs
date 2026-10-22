@@ -92,6 +92,6 @@ public class PlayerHealth : MonoBehaviour
 
     public void UpdateDefenseText()
     {
-        defenseText.text = "Player Defense: " + defense;
+        defenseText.text = "Player DP: " + Mathf.RoundToInt(defense) + " / " + Mathf.RoundToInt(PlayerStats.MaxDefense);
     }
 }
