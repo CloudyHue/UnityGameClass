@@ -20,13 +20,16 @@ public class SwarmDamage : MonoBehaviour
         if (!collision.gameObject.CompareTag("Player"))
             return;
 
-        agent.isStopped = true;
+
+        if (agent.isActiveAndEnabled)
+        {
+            agent.isStopped = true;
+        }
+        
 
         if (attackCoroutine == null)
         {
-            attackCoroutine = StartCoroutine(
-                AttackPlayer(collision.gameObject)
-            );
+            attackCoroutine = StartCoroutine(AttackPlayer(collision.gameObject));
         }
     }
 
@@ -36,9 +39,10 @@ public class SwarmDamage : MonoBehaviour
         {
             return;
         }
-
-        agent.isStopped = false;
-
+        if (agent.isActiveAndEnabled)
+        {
+            agent.isStopped = false;
+        }
         if (attackCoroutine != null)
         {
             StopCoroutine(attackCoroutine);

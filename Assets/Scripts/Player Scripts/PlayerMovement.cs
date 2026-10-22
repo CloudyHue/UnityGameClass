@@ -7,10 +7,12 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 moveInput;
     private Vector2 facingDirection = Vector2.up;
+    public float ActiveMoveSpeed;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        ActiveMoveSpeed = PlayerStats.MoveSpeed;
     }
 
     public void OnMove(InputValue value)
@@ -54,7 +56,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = moveInput * PlayerStats.MoveSpeed;
+        rb.linearVelocity = moveInput * ActiveMoveSpeed;
 
     }
 }
