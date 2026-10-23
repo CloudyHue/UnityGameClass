@@ -4,12 +4,18 @@ public class TestProjectile : MonoBehaviour
 {
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float damage = 10f;
+    [SerializeField] private float lifetime = 15f;
 
     private Rigidbody2D rb;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+    }
+
+    private void Start()
+    {
+        Destroy(gameObject, lifetime);
     }
 
     public void Initialize(Vector2 direction)
@@ -24,7 +30,12 @@ public class TestProjectile : MonoBehaviour
         if (playerHealth != null)
         {
             playerHealth.TakeDamage(damage);
+            Destroy(gameObject);
+            return;
+        }
 
+        if (other.CompareTag("Wall"))
+        {
             Destroy(gameObject);
         }
     }
