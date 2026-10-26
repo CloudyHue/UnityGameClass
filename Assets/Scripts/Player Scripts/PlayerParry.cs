@@ -37,12 +37,12 @@ public class PlayerParry : MonoBehaviour
 
         foreach (Collider2D hit in hits)
         {
-            TestProjectile projectile =
-                hit.GetComponentInParent<TestProjectile>();
 
-            if (projectile != null)
+            IParryable parryable = hit.GetComponent<IParryable>();
+
+            if (parryable != null)
             {
-                projectile.Parry();
+                parryable.Parry();
 
                 parrySuccessful = true;
             }

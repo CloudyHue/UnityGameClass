@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class TestProjectile : MonoBehaviour
+public class TestProjectile : MonoBehaviour, IParryable
 {
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float damage = 10f;
