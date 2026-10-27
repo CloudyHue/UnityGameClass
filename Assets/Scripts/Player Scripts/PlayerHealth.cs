@@ -86,7 +86,7 @@ public class PlayerHealth : MonoBehaviour
     }
     public void UpdateHealthText()
     {
-        healthText.text = "Player HP: " + Mathf.RoundToInt(health) + " / " + Mathf.RoundToInt(PlayerStats.MaxHealth);
+        healthText.text = "Player HP: " + Mathf.RoundToInt(health) + " / " + Mathf.RoundToInt(PlayerStats.MaxHealth);   
 
     }
 

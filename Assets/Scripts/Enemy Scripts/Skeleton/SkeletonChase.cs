@@ -1,0 +1,52 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.AI;
+
+public class SkeletonChase : MonoBehaviour
+{
+    public Transform target;
+    public GameObject ParryableAttackPrefab;
+    public bool canAttack = true;
+    private NavMeshAgent agent;
+
+
+    private void Awake()
+    {
+        agent = GetComponent<NavMeshAgent>();
+    }
+
+    private void Start()
+    {
+        agent.updateRotation = false;
+        agent.updateUpAxis = false;
+
+        agent.speed = SkeletonStats.MoveSpeed;
+        agent.acceleration = 100f;
+    }
+
+    private void Update()
+    {
+        if (target == null)
+            return;
+
+        agent.SetDestination(target.position);
+
+        float distance = Vector2.Distance(gameObject.transform.position, target.position);
+
+        if (distance <= 2f && canAttack)
+        {
+            GameObject hitbox = Instantiate(ParryableAttackPrefab, gameObject.transform);
+
+            hitbox.transform.localPosition = Vector3.zero;
+            hitbox.transform.localRotation = Quaternion.identity;
+            canAttack = false;
+            StartCoroutine(AttackCoolDown());
+        }
+
+    }
+    private IEnumerator AttackCoolDown()
+    {
+        yield return new WaitForSeconds(1f);
+        canAttack = true;
+    }
+}
