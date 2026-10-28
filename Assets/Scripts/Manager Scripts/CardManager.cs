@@ -121,6 +121,14 @@ public class CardManager : MonoBehaviour
             case CardStat.HealthRegen:
                 PlayerStats.HealthRegen += selectedCard.cardValue;
                 break;
+
+            case CardStat.AttackReach:
+                PlayerStats.AttackReach += selectedCard.cardValue;
+                break;
+
+            case CardStat.AttackDegrees:
+                PlayerStats.AttackDegrees += selectedCard.cardValue;
+                break;
         }
 
 

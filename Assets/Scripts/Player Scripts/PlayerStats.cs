@@ -10,6 +10,8 @@ public static class PlayerStats
 
     public static float AttackHitboxDuration = 0.15f;
     public static float HealthRegen = 2f;
+    public static float AttackReach = 1.5f;
+    public static float AttackDegrees = 100f;
 
     // Resets player stats to their defaults inbetween playtests, this method may be needed later for when a run ends and stats need to be reset
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -20,6 +22,8 @@ public static class PlayerStats
         AttackSpeed = 2f;
         MoveSpeed = 5f;
         AttackHitboxDuration = 0.15f;
-        HealthRegen = 0f;
+        HealthRegen = 1f;
+        AttackReach = 1.5f;
+        AttackDegrees = 100f;
     }
 }

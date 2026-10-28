@@ -8,11 +8,6 @@ public class PlayerAttack : MonoBehaviour
     private float attackCooldownTimer = 0f;
     private PlayerParry playerParry;
 
-    [SerializeField] private float attackRange = 1.5f;
-
-    [SerializeField, Range(1f, 360f)]
-    private float attackAngle = 120f;
-
     [SerializeField] private LayerMask enemyLayer;
 
     [SerializeField] private LineRenderer attackArcVisual;
@@ -22,12 +17,10 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private float rangeIncreasePerStack = 0.10f;
     [SerializeField] private float angleIncreasePerStack = 5f;
 
-
     private void Awake()
     {
         playerParry = GetComponent<PlayerParry>();
     }
-
 
     public void OnAttack(InputValue value)
     {
@@ -43,12 +36,13 @@ public class PlayerAttack : MonoBehaviour
             (1f + damageIncreasePerStack * stacks);
 
         float currentRange =
-            attackRange *
+            PlayerStats.AttackReach *
             (1f + rangeIncreasePerStack * stacks);
 
         float currentAngle =
             Mathf.Min(
-                attackAngle + angleIncreasePerStack * stacks,
+                PlayerStats.AttackDegrees +
+                angleIncreasePerStack * stacks,
                 360f
             );
 
@@ -60,10 +54,8 @@ public class PlayerAttack : MonoBehaviour
             )
         );
 
-        attackCooldownTimer =
-            1f / PlayerStats.AttackSpeed;
+        attackCooldownTimer = 1f / PlayerStats.AttackSpeed;
     }
-
 
     private IEnumerator AttackWindow(
         float currentDamage,
@@ -78,16 +70,13 @@ public class PlayerAttack : MonoBehaviour
         attackArcVisual.enabled = true;
         DrawAttackArc(currentRange, currentAngle);
 
-
         while (timer < PlayerStats.AttackHitboxDuration)
         {
-            Collider2D[] hits =
-                Physics2D.OverlapCircleAll(
-                    transform.position,
-                    currentRange,
-                    enemyLayer
-                );
-
+            Collider2D[] hits = Physics2D.OverlapCircleAll(
+                transform.position,
+                currentRange,
+                enemyLayer
+            );
 
             foreach (Collider2D hit in hits)
             {
@@ -100,11 +89,10 @@ public class PlayerAttack : MonoBehaviour
                     continue;
                 }
 
-                float angleFromFront =
-                    Vector2.Angle(
-                        transform.up,
-                        directionToTarget
-                    );
+                float angleFromFront = Vector2.Angle(
+                    transform.up,
+                    directionToTarget
+                );
 
                 if (angleFromFront > currentAngle / 2f)
                 {
@@ -137,7 +125,6 @@ public class PlayerAttack : MonoBehaviour
         attackArcVisual.enabled = false;
     }
 
-
     private void DrawAttackArc(
         float currentRange,
         float currentAngle)
@@ -165,7 +152,6 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
-
     private void Update()
     {
         if (attackCooldownTimer > 0f)
@@ -174,31 +160,30 @@ public class PlayerAttack : MonoBehaviour
         }
     }
 
-
     private void OnDrawGizmosSelected()
     {
         Gizmos.DrawWireSphere(
             transform.position,
-            attackRange
+            PlayerStats.AttackReach
         );
 
         Vector3 leftEdge =
             Quaternion.Euler(
                 0f,
                 0f,
-                attackAngle / 2f
+                PlayerStats.AttackDegrees / 2f
             )
             * transform.up
-            * attackRange;
+            * PlayerStats.AttackReach;
 
         Vector3 rightEdge =
             Quaternion.Euler(
                 0f,
                 0f,
-                -attackAngle / 2f
+                -PlayerStats.AttackDegrees / 2f
             )
             * transform.up
-            * attackRange;
+            * PlayerStats.AttackReach;
 
         Gizmos.DrawLine(
             transform.position,

@@ -1340,10 +1340,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fa3c3fa3ea82e242884f4b647f07471, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnRoom
-  SwarmPrefab: {fileID: 4335374668128213576, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
+  SwarmPrefab: {fileID: 0}
   NumberOfEnemies: 5
   SpawnTiming: 0
-  TrickleWait: 3
+  TrickleWait: 2
   SpawnAreaOverride: {fileID: 0}
 --- !u!61 &347457906
 BoxCollider2D:
@@ -2847,6 +2847,8 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4f37c5e15eacbac4e973940913aadbe1, type: 2}
   - {fileID: 11400000, guid: 930b5310822b2ad43b825780e90c4a82, type: 2}
   - {fileID: 11400000, guid: e027b3c253c7d0d4fad45164cf76331a, type: 2}
+  - {fileID: 11400000, guid: e3e88e663318f6240b82e746d1b964bd, type: 2}
+  - {fileID: 11400000, guid: bb65d753f4efd8c448b596d44cf8c6fa, type: 2}
   playerHealth: {fileID: 1337648792}
 --- !u!1 &599368492
 GameObject:
@@ -4138,9 +4140,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fa3c3fa3ea82e242884f4b647f07471, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnRoom
-  SwarmPrefab: {fileID: 4335374668128213576, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
+  SwarmPrefab: {fileID: 0}
   NumberOfEnemies: 5
-  SpawnTiming: 1
+  SpawnTiming: 0
   TrickleWait: 2
   SpawnAreaOverride: {fileID: 0}
 --- !u!61 &920124349
@@ -4582,9 +4584,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0fa3c3fa3ea82e242884f4b647f07471, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnRoom
-  SwarmPrefab: {fileID: 4335374668128213576, guid: a05c1d915a19dfe44955bb541b238a42, type: 3}
-  NumberOfEnemies: 20
-  SpawnTiming: 1
+  SwarmPrefab: {fileID: 0}
+  NumberOfEnemies: 5
+  SpawnTiming: 0
   TrickleWait: 2
   SpawnAreaOverride: {fileID: 0}
 --- !u!61 &1006382920
@@ -7897,8 +7899,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fd9f4680853c292499cff9ff326413e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
-  attackRange: 1.5
-  attackAngle: 120
   enemyLayer:
     serializedVersion: 2
     m_Bits: 64
