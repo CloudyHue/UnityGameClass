@@ -36,9 +36,14 @@ public class SkeletonChase : MonoBehaviour
 
         agent.SetDestination(target.position);
 
+        if (!canAttack)
+        {
+            return;
+        }
+
         float distance = Vector2.Distance(gameObject.transform.position, target.position);
 
-        if (distance <= 2f && canAttack)
+        if (distance <= 2f)
         {
             GameObject hitbox = Instantiate(ParryableAttackPrefab, gameObject.transform);
 

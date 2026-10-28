@@ -20,7 +20,7 @@ public class SlimeChase : MonoBehaviour{
         agent.updateRotation = false;
         agent.updateUpAxis = false;
 
-        agent.speed = SwarmStats.MoveSpeed;
+        agent.speed = SlimeStats.MoveSpeed;
         agent.acceleration = 100f;
     }
 

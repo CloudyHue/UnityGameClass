@@ -19,7 +19,8 @@ public class SlimeHealth : MonoBehaviour, IAttackble
             if (Size == SlimeSize.Large)
             {
                 return 2f;
-            } else if (Size == SlimeSize.Medium)
+            } 
+            else if (Size == SlimeSize.Medium)
             {
                 return 1f;
             }
@@ -67,11 +68,13 @@ public class SlimeHealth : MonoBehaviour, IAttackble
         if (Size != SlimeSize.Small)
         {
             // instantiate all three slimes
-            Vector3 pos1 = gameObject.transform.position;
-            pos1.x += SizeStatModifier /2; 
-            Vector3 pos2 = gameObject.transform.position;
-            pos2.x -= SizeStatModifier / 2;
-            Vector3 pos3 = gameObject.transform.position;
+            Vector3 currentPos = gameObject.transform.position;
+
+            Vector3 pos1 = currentPos;
+            pos1.x += SizeStatModifier / 2; 
+            Vector3 pos2 = currentPos;
+            pos2.x -= SizeStatModifier / 2; 
+            Vector3 pos3 = currentPos;
             pos2.y -= SizeStatModifier / 2;
 
             GameObject slime1 = Instantiate(SlimePrefab, pos1, Quaternion.identity);
