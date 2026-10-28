@@ -4,10 +4,11 @@ public class PlayerAttackHitBox : MonoBehaviour
 {
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        SwarmHealth health = collision.GetComponent<SwarmHealth>();
-        if(health != null)
+
+        IAttackble attackable = collision.GetComponent<IAttackble>();
+        if (attackable != null)
         {
-            health.Attack(PlayerStats.SlashDamage);
+            attackable.Attack(PlayerStats.SlashDamage);
         }
     }
 }

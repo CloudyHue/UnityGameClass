@@ -14,4 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardData
   cardName: Smoother Swing
   description: Sword hitbox lingers 0.1 seconds longer
+  cardStat: 4
+  cardValue: 0.1
   rarity: 1

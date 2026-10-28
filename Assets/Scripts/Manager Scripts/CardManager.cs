@@ -4,6 +4,7 @@ using UnityEngine;
 
 public class CardManager : MonoBehaviour
 {
+    [SerializeField] private PauseManager pauseManager;
     [SerializeField] private Transform cardSlot1;
     [SerializeField] private Transform cardSlot2;
     [SerializeField] private Transform cardSlot3;
@@ -16,6 +17,8 @@ public class CardManager : MonoBehaviour
 
     public void SpawnTestCards()
     {
+        pauseManager.SetCardMenuPaused(true);
+
         List<CardData> availableCards = new List<CardData>(cardList);
 
         CardData card1 = GetRandomCard(availableCards);
@@ -118,6 +121,14 @@ public class CardManager : MonoBehaviour
             case CardStat.HealthRegen:
                 PlayerStats.HealthRegen += selectedCard.cardValue;
                 break;
+
+            case CardStat.AttackReach:
+                PlayerStats.AttackReach += selectedCard.cardValue;
+                break;
+
+            case CardStat.AttackDegrees:
+                PlayerStats.AttackDegrees += selectedCard.cardValue;
+                break;
         }
 
 
@@ -128,6 +139,8 @@ public class CardManager : MonoBehaviour
         }
 
         spawnedCards.Clear();
+
+        pauseManager.SetCardMenuPaused(false);
     }
 
     // staggers animations
@@ -138,11 +151,11 @@ public class CardManager : MonoBehaviour
     {
         card1.PlaySlideAnimation();
 
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSecondsRealtime(0.2f);
 
         card2.PlaySlideAnimation();
 
-        yield return new WaitForSeconds(0.2f);
+        yield return new WaitForSecondsRealtime(0.2f);
 
         card3.PlaySlideAnimation();
     }

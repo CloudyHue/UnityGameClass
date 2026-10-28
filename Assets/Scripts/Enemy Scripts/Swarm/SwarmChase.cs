@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 public class SwarmChase : MonoBehaviour{
-    [SerializeField] private Transform target;
+    public Transform target;
 
     private NavMeshAgent agent;
     private SwarmHealth health;
@@ -38,9 +38,13 @@ public class SwarmChase : MonoBehaviour{
             return;
 
         touchingPlayer = true;
-        agent.isStopped = true;
+        if (agent.isActiveAndEnabled)
+        {
+            agent.isStopped = true;
 
-        agent.velocity = Vector3.zero;
+            agent.velocity = Vector3.zero;
+        }
+
     }
 
     private void OnCollisionExit2D(Collision2D collision)

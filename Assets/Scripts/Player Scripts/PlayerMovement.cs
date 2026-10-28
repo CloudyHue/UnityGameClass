@@ -7,6 +7,7 @@ public class PlayerMovement : MonoBehaviour
     private Rigidbody2D rb;
     private Vector2 moveInput;
     private Vector2 facingDirection = Vector2.up;
+    public float ActiveMoveSpeed;
 
     // Lets other scripts (like PlayerAnimation) know which way the player is facing
     public Vector2 FacingDirection => facingDirection;
@@ -14,6 +15,7 @@ public class PlayerMovement : MonoBehaviour
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
+        ActiveMoveSpeed = PlayerStats.MoveSpeed;
     }
 
     public void OnMove(InputValue value)
@@ -57,7 +59,7 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = moveInput * PlayerStats.MoveSpeed;
+        rb.linearVelocity = moveInput * ActiveMoveSpeed;
 
     }
 }

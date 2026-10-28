@@ -15,7 +15,11 @@ GameObject:
   - component: {fileID: 315950786103736683}
   - component: {fileID: 2880660698040578214}
   - component: {fileID: 7965314032996264690}
+<<<<<<< HEAD
   - component: {fileID: 6572270058810865175}
+=======
+  - component: {fileID: 6600494163454245116}
+>>>>>>> 99b7186587c799ee4992872877c50caa2a39d536
   m_Layer: 0
   m_Name: Swarm
   m_TagString: Untagged
@@ -31,8 +35,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4335374668128213576}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.59, y: -3.68, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 13.50381, y: -8.05087, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -207,15 +211,21 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 0
+<<<<<<< HEAD
 --- !u!95 &6572270058810865175
 Animator:
   serializedVersion: 7
+=======
+--- !u!114 &6600494163454245116
+MonoBehaviour:
+>>>>>>> 99b7186587c799ee4992872877c50caa2a39d536
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4335374668128213576}
   m_Enabled: 1
+<<<<<<< HEAD
   m_Avatar: {fileID: 0}
   m_Controller: {fileID: 9100000, guid: ae9e1cdc9b9224276a74ff5b30b15955, type: 2}
   m_CullingMode: 0
@@ -229,3 +239,10 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+=======
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6bee62a08d9c3f94bb6d641479a80b30, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SwarmHealth
+  IsDead: 0
+>>>>>>> 99b7186587c799ee4992872877c50caa2a39d536

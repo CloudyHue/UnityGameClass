@@ -12,5 +12,7 @@ public enum CardStat
     AttackSpeed,
     MoveSpeed,
     AttackHitboxDuration,
-    HealthRegen
+    HealthRegen,
+    AttackReach,
+    AttackDegrees
 }
