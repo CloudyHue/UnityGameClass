@@ -8,6 +8,9 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 moveInput;
     private Vector2 facingDirection = Vector2.up;
 
+    // Lets other scripts (like PlayerAnimation) know which way the player is facing
+    public Vector2 FacingDirection => facingDirection;
+
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();

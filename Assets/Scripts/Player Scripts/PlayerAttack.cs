@@ -7,12 +7,19 @@ public class PlayerAttack : MonoBehaviour
 
     [SerializeField] private Transform attackPoint;
     [SerializeField] private GameObject swordHitboxPrefab;
+    [SerializeField] private PlayerAnimation playerAnimation; // the Blue Player Art object
 
     public void OnAttack(InputValue value)
     {
         if (attackCooldownTimer > 0)
         {
             return;
+        }
+
+        // Plays the sword swing animation in the direction the player is facing
+        if (playerAnimation != null)
+        {
+            playerAnimation.PlayAttack();
         }
 
         // Creates sword hitbox at the game object attack point (attached to player)
