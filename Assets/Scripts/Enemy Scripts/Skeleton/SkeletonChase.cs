@@ -8,6 +8,8 @@ public class SkeletonChase : MonoBehaviour
     public GameObject ParryableAttackPrefab;
     public bool canAttack = true;
     private NavMeshAgent agent;
+    public bool IsFastSkeletonVariant = false;
+    public bool IsMiniBoss;
 
 
     private void Awake()
@@ -19,8 +21,11 @@ public class SkeletonChase : MonoBehaviour
     {
         agent.updateRotation = false;
         agent.updateUpAxis = false;
-
         agent.speed = SkeletonStats.MoveSpeed;
+        if (IsFastSkeletonVariant)
+        {
+            agent.speed *= 2.3f;
+        }
         agent.acceleration = 100f;
     }
 
