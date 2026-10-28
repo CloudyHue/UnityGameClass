@@ -8,11 +8,10 @@ public class PlayerAttack : MonoBehaviour
     private float attackCooldownTimer = 0f;
     private PlayerParry playerParry;
 
-<<<<<<< HEAD
     [SerializeField] private Transform attackPoint;
-    [SerializeField] private GameObject swordHitboxPrefab;
+    [SerializeField] private GameObject swordHitboxPrefab; // no longer spawned; damage comes from the arc below
     [SerializeField] private PlayerAnimation playerAnimation; // the Blue Player Art object
-=======
+
     [SerializeField] private LayerMask enemyLayer;
 
     [SerializeField] private LineRenderer attackArcVisual;
@@ -26,7 +25,6 @@ public class PlayerAttack : MonoBehaviour
     {
         playerParry = GetComponent<PlayerParry>();
     }
->>>>>>> 99b7186587c799ee4992872877c50caa2a39d536
 
     public void OnAttack(InputValue value)
     {
@@ -35,18 +33,13 @@ public class PlayerAttack : MonoBehaviour
             return;
         }
 
-<<<<<<< HEAD
         // Plays the sword swing animation in the direction the player is facing
         if (playerAnimation != null)
         {
             playerAnimation.PlayAttack();
         }
 
-        // Creates sword hitbox at the game object attack point (attached to player)
-        GameObject hitbox = Instantiate(swordHitboxPrefab, attackPoint);
-=======
-        int stacks = playerParry.ConsumeParryStacks();
->>>>>>> 99b7186587c799ee4992872877c50caa2a39d536
+        int stacks = playerParry != null ? playerParry.ConsumeParryStacks() : 0;
 
         float currentDamage =
             PlayerStats.SlashDamage *
@@ -84,8 +77,11 @@ public class PlayerAttack : MonoBehaviour
         HashSet<IAttackble> attackedEnemies =
             new HashSet<IAttackble>();
 
-        attackArcVisual.enabled = true;
-        DrawAttackArc(currentRange, currentAngle);
+        if (attackArcVisual != null)
+        {
+            attackArcVisual.enabled = true;
+            DrawAttackArc(currentRange, currentAngle);
+        }
 
         while (timer < PlayerStats.AttackHitboxDuration)
         {
@@ -139,7 +135,10 @@ public class PlayerAttack : MonoBehaviour
             yield return null;
         }
 
-        attackArcVisual.enabled = false;
+        if (attackArcVisual != null)
+        {
+            attackArcVisual.enabled = false;
+        }
     }
 
     private void DrawAttackArc(
