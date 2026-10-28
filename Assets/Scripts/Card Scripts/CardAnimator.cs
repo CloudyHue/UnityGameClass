@@ -67,7 +67,7 @@ public class CardAnimator : MonoBehaviour
             cardRect.anchoredPosition =
                 Vector2.Lerp(startPosition, targetPosition, t);
 
-            t += Time.deltaTime / slideDuration;
+            t += Time.unscaledDeltaTime / slideDuration;
 
             yield return null;
         }
@@ -131,7 +131,7 @@ public class CardAnimator : MonoBehaviour
 
             SetRevealPosition(currentY);
 
-            t += Time.deltaTime / revealDuration;
+            t += Time.unscaledDeltaTime / revealDuration;
 
             yield return null;
         }
@@ -176,7 +176,7 @@ public class CardAnimator : MonoBehaviour
                     position;
 
                 shimmerT +=
-                    Time.deltaTime / shimmerExitDuration;
+                    Time.unscaledDeltaTime / shimmerExitDuration;
 
                 yield return null;
             }

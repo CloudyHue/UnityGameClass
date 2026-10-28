@@ -2,6 +2,5 @@ using UnityEngine;
 
 public interface IParryable
 {
-    public void Parry();
-    
+    ParryResult Parry(Vector2 playerPosition);
 }
