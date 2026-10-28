@@ -1,13 +1,25 @@
+using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 public class PlayerParry : MonoBehaviour
 {
-    [SerializeField] private Transform parryPoint;
-    [SerializeField] private float parryRange = 1f;
+    [SerializeField] private float parryRange = 1.5f;
+
+    [SerializeField, Range(1f, 360f)]
+    private float parryAngle = 180f;
+    private int normalParryStacks = 1;
+    private int perfectParryStacks = 3;
+
+    private int parryStacks = 0;
     [SerializeField] private float parryCooldown = 0.75f;
+    [SerializeField] private LineRenderer parryArcVisual;
+    [SerializeField] private int arcResolution = 25;
+    [SerializeField] private float parryVisualDuration = 0.15f;
 
     private float parryCooldownTimer = 0f;
+
 
     private void Update()
     {
@@ -17,43 +29,93 @@ public class PlayerParry : MonoBehaviour
         }
     }
 
+
     public void OnParry(InputValue value)
     {
-        // Cannot parry while on cooldown
         if (parryCooldownTimer > 0f)
         {
             return;
         }
 
-        // Start cooldown immediately
+        StartCoroutine(ShowParryVisual());
+
         parryCooldownTimer = parryCooldown;
 
+        // find all parriables
         Collider2D[] hits = Physics2D.OverlapCircleAll(
-            parryPoint.position,
+            transform.position,
             parryRange
         );
 
-        bool parrySuccessful = false;
+        ParryResult bestResult = ParryResult.None;
+
+        HashSet<IParryable> parriedObjects = new HashSet<IParryable>();
+
 
         foreach (Collider2D hit in hits)
         {
+            Vector2 directionToTarget =
+                (Vector2)hit.bounds.center -
+                (Vector2)transform.position;
 
-            IParryable parryable = hit.GetComponent<IParryable>();
-
-            if (parryable != null)
+            if (directionToTarget.sqrMagnitude == 0f)
             {
-                parryable.Parry();
+                continue;
+            }
 
-                parrySuccessful = true;
+            float angleFromFront = Vector2.Angle(
+                transform.up,
+                directionToTarget
+            );
+
+            if (angleFromFront > parryAngle / 2f)
+            {
+                continue;
+            }
+
+
+            IParryable parryable =
+                hit.GetComponentInParent<IParryable>();
+
+            if (parryable == null)
+            {
+                continue;
+            }
+
+            // prevents parrying the same attack twice
+            if (parriedObjects.Contains(parryable))
+            {
+                continue;
+            }
+
+            parriedObjects.Add(parryable);
+
+            ParryResult result = parryable.Parry(transform.position);
+
+            if (result == ParryResult.Perfect)
+            {
+                bestResult = ParryResult.Perfect;
+            }
+            else if (result == ParryResult.Normal && bestResult == ParryResult.None)
+            {
+                bestResult = ParryResult.Normal;
             }
         }
 
-        // Successful parry immediately refreshes parry
-        if (parrySuccessful)
+
+        if (bestResult == ParryResult.Perfect)
         {
+            parryStacks += perfectParryStacks;
             parryCooldownTimer = 0f;
 
-            Debug.Log("Parry successful!");
+            Debug.Log("Perfect Parry | Stacks: " + parryStacks);
+        }
+        else if (bestResult == ParryResult.Normal)
+        {
+            parryStacks += normalParryStacks;
+            parryCooldownTimer = 0f;
+
+            Debug.Log("Normal Parry | Stacks: " + parryStacks);
         }
         else
         {
@@ -61,16 +123,74 @@ public class PlayerParry : MonoBehaviour
         }
     }
 
+    public int ConsumeParryStacks()
+    {
+        int stacks = parryStacks;
+        parryStacks = 0;
+
+        return stacks;
+    }
+    private void DrawParryArc()
+    {
+        int pointCount = arcResolution + 1;
+
+        parryArcVisual.positionCount = pointCount;
+
+        float startAngle = -parryAngle / 2f;
+        float angleStep = parryAngle / arcResolution;
+
+        for (int i = 0; i < pointCount; i++)
+        {
+            float currentAngle =
+                startAngle + (angleStep * i);
+
+            Vector2 direction =
+                Quaternion.Euler(0f, 0f, currentAngle)
+                * Vector2.up;
+
+            Vector3 point =
+                direction * parryRange;
+
+            parryArcVisual.SetPosition(i, point);
+        }
+    }
+
+    private IEnumerator ShowParryVisual()
+    {
+        parryArcVisual.enabled = true;
+
+        DrawParryArc();
+
+        yield return new WaitForSeconds(parryVisualDuration);
+
+        parryArcVisual.enabled = false;
+    }
     private void OnDrawGizmosSelected()
     {
-        if (parryPoint == null)
-        {
-            return;
-        }
-
         Gizmos.DrawWireSphere(
-            parryPoint.position,
+            transform.position,
             parryRange
+        );
+
+        // Show the edges of the parry arc
+        Vector3 leftEdge =
+            Quaternion.Euler(0f, 0f, parryAngle / 2f) *
+            transform.up *
+            parryRange;
+
+        Vector3 rightEdge =
+            Quaternion.Euler(0f, 0f, -parryAngle / 2f) *
+            transform.up *
+            parryRange;
+
+        Gizmos.DrawLine(
+            transform.position,
+            transform.position + leftEdge
+        );
+
+        Gizmos.DrawLine(
+            transform.position,
+            transform.position + rightEdge
         );
     }
 }
