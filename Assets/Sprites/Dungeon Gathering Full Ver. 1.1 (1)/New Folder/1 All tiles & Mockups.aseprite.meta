@@ -101,7 +101,9 @@ ScriptedImporter:
     addShadowCasters: 0
     generateIndividualEvents: 1
     generateSpriteAtlas: 1
+  importFileNodeState: 1
   platformSettingsDirtyTick: 639279952928978220
+  textureAssetName: 
   singleSpriteImportData:
   - name: 
     originalName: 
@@ -3052,5 +3054,6 @@ ScriptedImporter:
     androidETC2FallbackOverride: 0
   generatePhysicsShape: 0
   secondarySpriteTextures: []
-  previousTextureSize: {x: 16384, y: 16384}
+  spritePackingTag: 
   canvasSize: {x: 1808, y: 1212}
+  previousTextureSize: {x: 16384, y: 16384}
