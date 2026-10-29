@@ -29,6 +29,11 @@ public class SwarmChase : MonoBehaviour{
         if (target == null || touchingPlayer)
             return;
 
+        if (!agent.isActiveAndEnabled || !agent.isOnNavMesh)
+        {
+            return;
+        }
+
         agent.SetDestination(target.position);
     }
 
