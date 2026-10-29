@@ -16,7 +16,7 @@ GameObject:
   - component: {fileID: 2880660698040578214}
   - component: {fileID: 7965314032996264690}
   - component: {fileID: 6600494163454245116}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Swarm
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -88,7 +88,7 @@ SpriteRenderer:
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 1, g: 0, b: 0, a: 1}
+  m_Color: {r: 0.048059758, g: 0.33962262, b: 0.13362761, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0

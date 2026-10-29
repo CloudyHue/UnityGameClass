@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 7447919866255163813}
   - component: {fileID: 6163908836828030627}
   - component: {fileID: 7080336980740421372}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: RedSkeleton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -87,7 +87,7 @@ SpriteRenderer:
   m_SortingOrder: 1
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0, g: 0, b: 0.8039216, a: 1}
+  m_Color: {r: 1, g: 0, b: 0.06290865, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -209,3 +209,5 @@ MonoBehaviour:
   target: {fileID: 0}
   ParryableAttackPrefab: {fileID: 1881503481916608439, guid: 66691ed777bf06241992210ada9ad6e0, type: 3}
   canAttack: 1
+  IsFastSkeletonVariant: 0
+  IsMiniBoss: 0
