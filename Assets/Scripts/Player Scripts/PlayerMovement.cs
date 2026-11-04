@@ -6,6 +6,9 @@ public class PlayerMovement : MonoBehaviour
 
     private Rigidbody2D rb;
     private Vector2 moveInput;
+    public Vector2 MoveInput => moveInput;
+    public bool MovementOverridden { get; set; }
+    public float MoveSpeedMultiplier { get; set; } = 1f;
     private Vector2 facingDirection = Vector2.up;
     public float ActiveMoveSpeed;
 
@@ -59,7 +62,11 @@ public class PlayerMovement : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rb.linearVelocity = moveInput * ActiveMoveSpeed;
+        if (MovementOverridden)
+        {
+            return;
+        }
 
+        rb.linearVelocity = moveInput * PlayerStats.MoveSpeed * MoveSpeedMultiplier;
     }
 }

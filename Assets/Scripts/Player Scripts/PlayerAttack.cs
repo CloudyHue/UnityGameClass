@@ -16,19 +16,71 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private float damageIncreasePerStack = 0.25f;
     [SerializeField] private float rangeIncreasePerStack = 0.10f;
     [SerializeField] private float angleIncreasePerStack = 5f;
+    [SerializeField] private float maxChargeTime = 1f;
+    [SerializeField] private float maxChargeDamageMultiplier = 3f;
+    [SerializeField] private float chargeMoveSpeedMultiplier = 0.5f;
+    [SerializeField] private float chargedAttackRadius = 1.75f;
+    [SerializeField] private LineRenderer chargedAttackVisual;
+    [SerializeField] private int chargedCircleResolution = 40;
+    [SerializeField] private float minimumChargeTime = 0.2f;
 
+    private PlayerMovement playerMovement;
+
+    private bool chargedAttackUnlocked = false;
+    private bool isCharging = false;
+    private float chargeTimer = 0f;
+
+    public bool IsCharging => isCharging;
     private void Awake()
     {
         playerParry = GetComponent<PlayerParry>();
+        playerMovement = GetComponent<PlayerMovement>();
+    }
+    public void UnlockChargedAttack()
+    {
+        chargedAttackUnlocked = true;
+        Debug.Log("CHARGED ATTACK UNLOCKED");
+    }
+    public void OnAttack(InputValue value)
+    {
+        if (!chargedAttackUnlocked)
+        {
+            if (value.isPressed)
+            {
+                TryNormalAttack();
+            }
+
+            return;
+        }
+
+        if (value.isPressed)
+        {
+            if (attackCooldownTimer > 0f || isCharging)
+            {
+                return;
+            }
+
+            BeginCharging();
+        }
+        else if (isCharging)
+        {
+            ReleaseCharge();
+        }
     }
 
-    public void OnAttack(InputValue value)
+    private void TryNormalAttack()
     {
         if (attackCooldownTimer > 0f)
         {
             return;
         }
 
+        PerformNormalAttack();
+        attackCooldownTimer = 1f / PlayerStats.AttackSpeed;
+    }
+
+    private void PerformNormalAttack()
+    {
         int stacks = playerParry.ConsumeParryStacks();
 
         float currentDamage =
@@ -53,10 +105,72 @@ public class PlayerAttack : MonoBehaviour
                 currentAngle
             )
         );
-
-        attackCooldownTimer = 1f / PlayerStats.AttackSpeed;
     }
 
+    private void BeginCharging()
+    {
+        isCharging = true;
+        chargeTimer = 0f;
+
+        playerMovement.MoveSpeedMultiplier =
+            chargeMoveSpeedMultiplier;
+
+        chargedAttackVisual.enabled = true;
+        DrawChargedAttackCircle();
+
+        attackCooldownTimer =
+            1f / PlayerStats.AttackSpeed;
+    }
+
+    private void ReleaseCharge()
+    {
+        float chargePercent =
+            Mathf.Clamp01(chargeTimer / maxChargeTime);
+
+        isCharging = false;
+        playerMovement.MoveSpeedMultiplier = 1f;
+
+        chargedAttackVisual.enabled = false;
+
+        if (chargeTimer < minimumChargeTime)
+        {
+            PerformNormalAttack();
+        }
+        else
+        {
+            PerformChargedAttack(chargePercent);
+        }
+
+        chargeTimer = 0f;
+    }
+
+    private void PerformChargedAttack(float chargePercent)
+    {
+        int stacks = playerParry.ConsumeParryStacks();
+
+        float stackMultiplier =
+            1f + damageIncreasePerStack * stacks;
+
+        float chargeMultiplier =
+            Mathf.Lerp(
+                1f,
+                maxChargeDamageMultiplier,
+                chargePercent
+            );
+
+        float currentDamage =
+            PlayerStats.SlashDamage *
+            stackMultiplier *
+            chargeMultiplier;
+
+        StartCoroutine(
+            AttackWindow(
+                currentDamage,
+                chargedAttackRadius,
+                360f
+            )
+        );
+    }
     private IEnumerator AttackWindow(
         float currentDamage,
         float currentRange,
@@ -125,30 +239,72 @@ public class PlayerAttack : MonoBehaviour
         attackArcVisual.enabled = false;
     }
 
-    private void DrawAttackArc(
-        float currentRange,
-        float currentAngle)
+    private void DrawAttackArc(float currentRange, float currentAngle)
     {
-        int pointCount = arcResolution + 1;
+        bool fullCircle = currentAngle >= 359.9f;
 
-        attackArcVisual.positionCount = pointCount;
+        attackArcVisual.loop = fullCircle;
 
-        float startAngle = -currentAngle / 2f;
-        float angleStep = currentAngle / arcResolution;
+        if (fullCircle)
+        {
+            attackArcVisual.positionCount = arcResolution;
+
+            float angleStep = 360f / arcResolution;
+
+            for (int i = 0; i < arcResolution; i++)
+            {
+                float angle = angleStep * i;
+
+                Vector2 direction =
+                    Quaternion.Euler(0f, 0f, angle) * Vector2.up;
+
+                attackArcVisual.SetPosition(
+                    i,
+                    direction * currentRange
+                );
+            }
+        }
+        else
+        {
+            int pointCount = arcResolution + 1;
+            attackArcVisual.positionCount = pointCount;
+
+            float startAngle = -currentAngle / 2f;
+            float angleStep = currentAngle / arcResolution;
+
+            for (int i = 0; i < pointCount; i++)
+            {
+                float angle = startAngle + angleStep * i;
+
+                Vector2 direction =
+                    Quaternion.Euler(0f, 0f, angle) * Vector2.up;
+
+                attackArcVisual.SetPosition(
+                    i,
+                    direction * currentRange
+                );
+            }
+        }
+    }
+
+    private void DrawChargedAttackCircle()
+    {
+        int pointCount = chargedCircleResolution + 1;
+        chargedAttackVisual.positionCount = pointCount;
+
+        float angleStep = 360f / chargedCircleResolution;
 
         for (int i = 0; i < pointCount; i++)
         {
-            float angle =
-                startAngle + angleStep * i;
+            float angle = angleStep * i;
 
             Vector2 direction =
-                Quaternion.Euler(0f, 0f, angle)
-                * Vector2.up;
+                Quaternion.Euler(0f, 0f, angle) * Vector2.up;
 
             Vector3 point =
-                direction * currentRange;
+                direction * chargedAttackRadius;
 
-            attackArcVisual.SetPosition(i, point);
+            chargedAttackVisual.SetPosition(i, point);
         }
     }
 
@@ -157,6 +313,17 @@ public class PlayerAttack : MonoBehaviour
         if (attackCooldownTimer > 0f)
         {
             attackCooldownTimer -= Time.deltaTime;
+        }
+
+        if (isCharging)
+        {
+            chargeTimer += Time.deltaTime;
+
+            if (chargeTimer >= maxChargeTime)
+            {
+                chargeTimer = maxChargeTime;
+                ReleaseCharge();
+            }
         }
     }
 

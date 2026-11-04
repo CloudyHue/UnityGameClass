@@ -17,9 +17,16 @@ public class PlayerParry : MonoBehaviour
     [SerializeField] private LineRenderer parryArcVisual;
     [SerializeField] private int arcResolution = 25;
     [SerializeField] private float parryVisualDuration = 0.15f;
+    [SerializeField] private GameObject normalParryTwinklePrefab;
+    [SerializeField] private GameObject perfectParryTwinklePrefab;
+    [SerializeField] private AudioSource parryAudioSource;
+    [SerializeField] private AudioClip normalParrySound;
+    [SerializeField] private AudioClip perfectParrySound;
+    [SerializeField] private float perfectParrySoundOffset = 0.03f;
 
     private float parryCooldownTimer = 0f;
 
+    private PlayerAttack playerAttack;
 
     private void Update()
     {
@@ -29,9 +36,17 @@ public class PlayerParry : MonoBehaviour
         }
     }
 
-
+    private void Awake()
+    {
+        playerAttack = GetComponent<PlayerAttack>();
+    }
     public void OnParry(InputValue value)
     {
+        if (playerAttack.IsCharging)
+        {
+            return;
+        }
+
         if (parryCooldownTimer > 0f)
         {
             return;
@@ -74,23 +89,33 @@ public class PlayerParry : MonoBehaviour
             }
 
 
-            IParryable parryable =
-                hit.GetComponentInParent<IParryable>();
+            IParryable parryable = hit.GetComponentInParent<IParryable>();
 
-            if (parryable == null)
-            {
-                continue;
-            }
-
-            // prevents parrying the same attack twice
-            if (parriedObjects.Contains(parryable))
-            {
-                continue;
-            }
+            if (parryable == null) continue;
+            if (parriedObjects.Contains(parryable)) continue;
 
             parriedObjects.Add(parryable);
 
+            Vector2 contactPoint = hit.ClosestPoint(transform.position);
+
             ParryResult result = parryable.Parry(transform.position);
+
+            if (result == ParryResult.Perfect)
+            {
+                Instantiate(
+                    perfectParryTwinklePrefab,
+                    contactPoint,
+                    Quaternion.identity
+                );
+            }
+            else if (result == ParryResult.Normal)
+            {
+                Instantiate(
+                    normalParryTwinklePrefab,
+                    contactPoint,
+                    Quaternion.identity
+                );
+            }
 
             if (result == ParryResult.Perfect)
             {
@@ -107,6 +132,9 @@ public class PlayerParry : MonoBehaviour
         {
             parryStacks += perfectParryStacks;
             parryCooldownTimer = 0f;
+            parryAudioSource.clip = perfectParrySound;
+            parryAudioSource.time = perfectParrySoundOffset;
+            parryAudioSource.Play();
 
             Debug.Log("Perfect Parry | Stacks: " + parryStacks);
         }
@@ -114,6 +142,7 @@ public class PlayerParry : MonoBehaviour
         {
             parryStacks += normalParryStacks;
             parryCooldownTimer = 0f;
+            parryAudioSource.PlayOneShot(normalParrySound);
 
             Debug.Log("Normal Parry | Stacks: " + parryStacks);
         }

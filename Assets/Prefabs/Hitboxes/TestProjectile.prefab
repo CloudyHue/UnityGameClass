@@ -172,4 +172,4 @@ MonoBehaviour:
   moveSpeed: 5
   damage: 10
   lifetime: 15
-  perfectParryDistance: 0.7
+  perfectParryDistance: 1

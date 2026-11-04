@@ -5,7 +5,7 @@ public class TestProjectile : MonoBehaviour, IParryable
     [SerializeField] private float moveSpeed = 5f;
     [SerializeField] private float damage = 10f;
     [SerializeField] private float lifetime = 15f;
-    [SerializeField] private float perfectParryDistance = 0.4f;
+    [SerializeField] private float perfectParryDistance = 0.8f;
 
     private Rigidbody2D rb;
 
