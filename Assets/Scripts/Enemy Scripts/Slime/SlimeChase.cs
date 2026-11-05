@@ -1,3 +1,4 @@
+using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -13,10 +14,8 @@ public class SlimeChase : MonoBehaviour{
     {
         agent = GetComponent<NavMeshAgent>();
         health = GetComponent<SlimeHealth>();
-    }
 
-    private void Start()
-    {
+        target = GameObject.FindGameObjectWithTag("Player").transform;
         agent.updateRotation = false;
         agent.updateUpAxis = false;
 

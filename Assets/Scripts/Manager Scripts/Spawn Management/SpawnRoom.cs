@@ -1,0 +1,187 @@
+
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class SpawnRoom : MonoBehaviour
+{
+    [Header("Spawn Settings")]
+    [SerializeField] private GameObject SwarmPrefab;
+    [SerializeField] private WaveConfig waveConfig;
+
+    public int NumberOfEnemies = 5;
+    public SpawnTimingType SpawnTiming = SpawnTimingType.Trickle;
+    public float TrickleWait = 2f;
+
+    private Transform spawnArea;
+
+    public Transform SpawnAreaOverride;
+    public GameObject TrapDoor;
+    public GameObject LavaTrap;
+    public event Action<int, float> OnWaveAboutToStart;
+    public event Action<int> OnWaveStarted;
+    public event Action OnWavesCompleted;
+
+    // static because it is for ALL spawn rooms.
+    public static event Action<SpawnRoom> OnRoomEntered;
+
+    public enum SpawnTimingType
+    {
+        Trickle,
+        Ambush,
+        Wave
+    }
+
+    public void Start()
+    {
+        if (SpawnAreaOverride == null)
+        {
+            spawnArea = transform.parent.GetChild(0).transform;
+        }
+        else
+        {
+            spawnArea = SpawnAreaOverride;
+        }
+    }
+
+    public void SwarmSpawn(Vector3 pos)
+    {
+        GameObject swarm = Instantiate(SwarmPrefab, pos, Quaternion.identity);
+        
+    }
+
+    public Vector3 GetNextSpawnPosition()
+    {
+        BoxCollider2D boxCollider = spawnArea.GetComponent<BoxCollider2D>();
+        Bounds bounds = boxCollider.bounds;
+
+        Vector3 position = new Vector3(
+            UnityEngine.Random.Range(bounds.min.x, bounds.max.x),
+            UnityEngine.Random.Range(bounds.min.y, bounds.max.y),
+            spawnArea.position.z
+        );
+
+        return position;
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (!collision.CompareTag("Player"))
+        {
+            return;
+        }
+        OnRoomEntered?.Invoke(this);
+
+        float adjustedNum = NumberOfEnemies * DifficultyManager.DifficultyModifier;
+        int intNum = (int)adjustedNum;
+        float fraction = adjustedNum - intNum;
+
+        if (UnityEngine.Random.value <= fraction)
+        {
+            intNum += 1;
+        }
+
+        switch (SpawnTiming)
+        {
+            case SpawnTimingType.Trickle:
+                StartCoroutine(SpawnEnemies(intNum));
+                break;
+
+            case SpawnTimingType.Ambush:
+                StartCoroutine(SpawnAmbush(intNum));
+                break;
+
+            case SpawnTimingType.Wave:
+                if (waveConfig != null)
+                {
+                    StartCoroutine(SpawnWaves());
+                }
+                else
+                {
+                    Debug.LogWarning("SpawnRoom has no WaveConfig assigned!!!", this);
+                }
+                break;
+        }
+
+        if (TrapDoor != null)
+        {
+            TrapDoor.SetActive(true);
+        }
+
+        if (LavaTrap != null)
+        {
+            LavaTrap.GetComponent<LavaTrap>().StartTrap();
+        }
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (!collision.CompareTag("Player"))
+        {
+            return;
+        }
+
+        GetComponent<BoxCollider2D>().enabled = false;
+    }
+
+    private IEnumerator SpawnEnemies(int numEnemies)
+    {
+        for (int i = 0; i < numEnemies; i++)
+        {
+            yield return new WaitForSeconds(TrickleWait);
+            SwarmSpawn(GetNextSpawnPosition());
+        }
+    }
+
+    private IEnumerator SpawnAmbush(int numEnemies)
+    {
+        for (int i = 0; i < numEnemies; i++)
+        {
+            SwarmSpawn(GetNextSpawnPosition());
+        }
+
+        yield break;
+    }
+
+    private IEnumerator SpawnWaves()
+    {
+        for (int i = 0; i < waveConfig.waves.Count; i++)
+        {
+            SpawnWave wave = waveConfig.waves[i];
+
+            int waveNumber = i + 1;
+
+            OnWaveAboutToStart?.Invoke(waveNumber, wave.DelayBeforeWave);
+
+            yield return new WaitForSeconds(wave.DelayBeforeWave);
+
+            List<GameObject> spawnedEnemies = new List<GameObject>();
+
+            foreach (EnemyConfig enemy in wave.Enemies)
+            {
+                for (int j = 0; j < enemy.Amount; j++)
+                {
+                    GameObject spawnedEnemy = Instantiate(
+                        enemy.EnemyPrefab,
+                        GetNextSpawnPosition(),
+                        Quaternion.identity
+                    );
+
+                    spawnedEnemies.Add(spawnedEnemy);
+                }
+            }
+
+            OnWaveStarted?.Invoke(waveNumber);
+
+            yield return new WaitUntil(() =>
+                spawnedEnemies.TrueForAll(enemy => enemy == null)
+            );
+        }
+        if (TrapDoor != null)
+        {
+            Destroy(TrapDoor);
+        }
+        OnWavesCompleted?.Invoke();
+    }
+}

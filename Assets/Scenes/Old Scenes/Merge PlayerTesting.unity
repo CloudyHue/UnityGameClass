@@ -1343,10 +1343,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnRoom
   SwarmPrefab: {fileID: 0}
+  waveConfig: {fileID: 0}
   NumberOfEnemies: 5
   SpawnTiming: 0
   TrickleWait: 2
   SpawnAreaOverride: {fileID: 0}
+  TrapDoor: {fileID: 0}
+  LavaTrap: {fileID: 0}
 --- !u!61 &347457906
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -2664,7 +2667,7 @@ PrefabInstance:
     - target: {fileID: 6728839466310841025, guid: de1e98f699a712645a82eac4e0579def, type: 3}
       propertyPath: m_NavMeshData
       value: 
-      objectReference: {fileID: 23800000, guid: a9d3678a7f8555c4984fc21920bac16a, type: 2}
+      objectReference: {fileID: 23800000, guid: c403fa4fde34b2e4a84cc10b3e118a64, type: 2}
     - target: {fileID: 9089126446563281307, guid: de1e98f699a712645a82eac4e0579def, type: 3}
       propertyPath: m_LocalPosition.x
       value: -5.1867466
@@ -4282,10 +4285,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnRoom
   SwarmPrefab: {fileID: 0}
+  waveConfig: {fileID: 0}
   NumberOfEnemies: 5
   SpawnTiming: 0
   TrickleWait: 2
   SpawnAreaOverride: {fileID: 0}
+  TrapDoor: {fileID: 0}
+  LavaTrap: {fileID: 0}
 --- !u!61 &920124349
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -4726,10 +4732,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpawnRoom
   SwarmPrefab: {fileID: 0}
+  waveConfig: {fileID: 0}
   NumberOfEnemies: 5
   SpawnTiming: 0
   TrickleWait: 2
   SpawnAreaOverride: {fileID: 0}
+  TrapDoor: {fileID: 0}
+  LavaTrap: {fileID: 0}
 --- !u!61 &1006382920
 BoxCollider2D:
   m_ObjectHideFlags: 0

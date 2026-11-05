@@ -75,7 +75,7 @@ public class SlimeHealth : MonoBehaviour, IAttackble
             Vector3 pos2 = currentPos;
             pos2.x -= SizeStatModifier / 2; 
             Vector3 pos3 = currentPos;
-            pos2.y -= SizeStatModifier / 2;
+            pos3.y -= SizeStatModifier / 2;
 
             GameObject slime1 = Instantiate(SlimePrefab, pos1, Quaternion.identity);
             GameObject slime2 = Instantiate(SlimePrefab, pos2, Quaternion.identity);
