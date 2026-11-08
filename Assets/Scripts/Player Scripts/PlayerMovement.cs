@@ -67,6 +67,6 @@ public class PlayerMovement : MonoBehaviour
             return;
         }
 
-        rb.linearVelocity = moveInput * PlayerStats.MoveSpeed * MoveSpeedMultiplier;
+        rb.linearVelocity = moveInput * ActiveMoveSpeed * MoveSpeedMultiplier;
     }
 }
