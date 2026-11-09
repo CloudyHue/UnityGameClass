@@ -5214,20 +5214,36 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8987340555328841726, guid: 96119ee59be39e545be0d718e761bf78, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8987340555328841726, guid: 96119ee59be39e545be0d718e761bf78, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1337648797}
+      objectReference: {fileID: 1275818345}
     - target: {fileID: 8987340555328841726, guid: 96119ee59be39e545be0d718e761bf78, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
-      objectReference: {fileID: 1337648797}
+      objectReference: {fileID: 1275818344}
     - target: {fileID: 8987340555328841726, guid: 96119ee59be39e545be0d718e761bf78, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: GrantDashForTesting
+      value: ShowTestCard
       objectReference: {fileID: 0}
     - target: {fileID: 8987340555328841726, guid: 96119ee59be39e545be0d718e761bf78, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
-      value: GrantChargedAttackForTesting
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8987340555328841726, guid: 96119ee59be39e545be0d718e761bf78, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PermanentCardPresenter, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8987340555328841726, guid: 96119ee59be39e545be0d718e761bf78, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: PermanentCardPresenter, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8987340555328841726, guid: 96119ee59be39e545be0d718e761bf78, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -8858,6 +8874,59 @@ Transform:
   - {fileID: 836530043979861455}
   - {fileID: 192321544}
   - {fileID: 204926041}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!224 &1269676291 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 2887632265912027853, guid: 96119ee59be39e545be0d718e761bf78, type: 3}
+  m_PrefabInstance: {fileID: 910173950}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1275818344
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1275818346}
+  - component: {fileID: 1275818345}
+  m_Layer: 0
+  m_Name: PermanentCardSystem
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1275818345
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1275818344}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 362d5cc0be8c9714bbc3d16169248c62, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PermanentCardPresenter
+  middleCardSlot: {fileID: 1269676291}
+  permanentCardPrefab: {fileID: 2528320726596988440, guid: 63b29af452fbc5640a60ef94ae91970c, type: 3}
+  permanentAbilityManager: {fileID: 1337648797}
+  testPermanentCard: {fileID: 11400000, guid: 60d989eac53ee284cbc504b78399b570, type: 2}
+--- !u!4 &1275818346
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1275818344}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 3.10068, y: 6.65044, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1296844818
@@ -14444,3 +14513,4 @@ SceneRoots:
   - {fileID: 740610636}
   - {fileID: 1089909723}
   - {fileID: 1252948773}
+  - {fileID: 1275818346}

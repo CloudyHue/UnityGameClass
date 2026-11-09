@@ -49,6 +49,11 @@ public class CardAnimator : MonoBehaviour
         revealMaskImage.enabled = true;
 
         SetRevealPosition(revealStartY);
+
+        if (activeShimmer != null)
+        {
+            activeShimmer.gameObject.SetActive(false);
+        }
     }
 
 
