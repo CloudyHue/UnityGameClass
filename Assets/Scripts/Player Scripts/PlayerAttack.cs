@@ -12,6 +12,7 @@ public class PlayerAttack : MonoBehaviour
 
     [SerializeField] private LineRenderer attackArcVisual;
     [SerializeField] private int arcResolution = 20;
+    [SerializeField] private PlayerAnimation playerAnimation;
 
     [SerializeField] private float damageIncreasePerStack = 0.25f;
     [SerializeField] private float rangeIncreasePerStack = 0.10f;
@@ -81,6 +82,13 @@ public class PlayerAttack : MonoBehaviour
 
     private void PerformNormalAttack()
     {
+
+        // Plays the sword swing animation in the direction the player is facing
+        if (playerAnimation != null)
+        {
+            playerAnimation.PlayAttack();
+        }
+
         int stacks = playerParry.ConsumeParryStacks();
 
         float currentDamage =
