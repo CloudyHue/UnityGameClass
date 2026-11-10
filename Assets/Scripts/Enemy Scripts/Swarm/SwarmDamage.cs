@@ -21,7 +21,7 @@ public class SwarmDamage : MonoBehaviour
             return;
 
 
-        if (agent.isActiveAndEnabled)
+        if (agent.isActiveAndEnabled && agent.isOnNavMesh)
         {
             agent.isStopped = true;
         }
@@ -39,7 +39,7 @@ public class SwarmDamage : MonoBehaviour
         {
             return;
         }
-        if (agent.isActiveAndEnabled)
+        if (agent.isActiveAndEnabled && agent.isOnNavMesh)
         {
             agent.isStopped = false;
         }

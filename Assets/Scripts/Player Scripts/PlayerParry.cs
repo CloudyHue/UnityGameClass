@@ -13,6 +13,9 @@ public class PlayerParry : MonoBehaviour
     private int perfectParryStacks = 3;
 
     private int parryStacks = 0;
+
+    // static = one shared number that any script can read (the tutorial reads it)
+    public static int SuccessfulParries = 0; // used by the tutorial to know the player parried
     [SerializeField] private float parryCooldown = 0.75f;
     [SerializeField] private LineRenderer parryArcVisual;
     [SerializeField] private int arcResolution = 25;
@@ -134,6 +137,7 @@ public class PlayerParry : MonoBehaviour
             parryCooldownTimer = 0f;
             parryAudioSource.clip = perfectParrySound;
             parryAudioSource.time = perfectParrySoundOffset;
+            SuccessfulParries++;
             parryAudioSource.Play();
 
             Debug.Log("Perfect Parry | Stacks: " + parryStacks);
@@ -143,6 +147,7 @@ public class PlayerParry : MonoBehaviour
             parryStacks += normalParryStacks;
             parryCooldownTimer = 0f;
             parryAudioSource.PlayOneShot(normalParrySound);
+            SuccessfulParries++;
 
             Debug.Log("Normal Parry | Stacks: " + parryStacks);
         }

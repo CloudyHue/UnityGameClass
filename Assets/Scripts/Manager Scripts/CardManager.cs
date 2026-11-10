@@ -13,6 +13,10 @@ public class CardManager : MonoBehaviour
     [SerializeField] private List<CardData> cardList;
 
     [SerializeField] private PlayerHealth playerHealth;
+
+    // static = one shared number that any script can read (the tutorial reads it)
+    public static int CardsPicked = 0; // used by the tutorial to know the player picked a card
+    
     private List<CardUI> spawnedCards = new List<CardUI>();
 
     public void SpawnTestCards()
@@ -91,7 +95,7 @@ public class CardManager : MonoBehaviour
     public void CardSelected(CardData selectedCard)
     {
         Debug.Log("Card selected: " + selectedCard.cardName);
-
+        CardsPicked++;
         // Point where card stats actually modifies the player stats file
         // One case is needed for each card, can support special conditions (i.e health cards healing the player)
         switch (selectedCard.cardStat)

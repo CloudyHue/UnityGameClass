@@ -45,7 +45,7 @@ public class SwarmChase : MonoBehaviour{
             return;
 
         touchingPlayer = true;
-        if (agent.isActiveAndEnabled)
+        if (agent.isActiveAndEnabled && agent.isOnNavMesh)
         {
             agent.isStopped = true;
 
@@ -62,6 +62,9 @@ public class SwarmChase : MonoBehaviour{
         }
 
         touchingPlayer = false;
-        agent.isStopped = false;
+        if (agent.isActiveAndEnabled && agent.isOnNavMesh)
+        {
+            agent.isStopped = false;
+        }
     }
 }
