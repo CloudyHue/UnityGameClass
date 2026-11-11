@@ -3,13 +3,15 @@ using TMPro;
 
 public class PlayerHealth : MonoBehaviour
 {
-    public float health = PlayerStats.MaxHealth;
-    public float defense = PlayerStats.MaxDefense;
+    public float health;
+    public float defense;
 
     [SerializeField] TMP_Text healthText;
     [SerializeField] TMP_Text defenseText;
     void Start()
     {
+        health = PlayerStats.MaxHealth;
+        defense = PlayerStats.MaxDefense;
         UpdateHealthText();
         UpdateDefenseText();
     }

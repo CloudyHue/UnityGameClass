@@ -33,6 +33,7 @@ public class MiniBossHealth : MonoBehaviour, IAttackble
     {
         IsDead = true;
         healthBar.gameObject.SetActive(false);
+        PlayerXP.AwardXP(500);
         Destroy(gameObject);
     }
 

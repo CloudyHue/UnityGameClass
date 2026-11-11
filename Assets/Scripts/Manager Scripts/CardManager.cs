@@ -17,6 +17,7 @@ public class CardManager : MonoBehaviour
     // static = one shared number that any script can read (the tutorial reads it)
     public static int CardsPicked = 0; // used by the tutorial to know the player picked a card
     
+    public static event System.Action CardSelectionCompleted;
     private List<CardUI> spawnedCards = new List<CardUI>();
 
     public void SpawnTestCards()
@@ -145,6 +146,7 @@ public class CardManager : MonoBehaviour
         spawnedCards.Clear();
 
         pauseManager.SetCardMenuPaused(false);
+        CardSelectionCompleted?.Invoke();
     }
 
     // staggers animations

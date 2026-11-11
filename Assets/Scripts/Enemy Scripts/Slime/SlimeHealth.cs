@@ -90,6 +90,7 @@ public class SlimeHealth : MonoBehaviour, IAttackble
         }
         IsDead = true;
         Destroy(gameObject);
+        PlayerXP.AwardXP(15 * SizeStatModifier);
     }
 
 }

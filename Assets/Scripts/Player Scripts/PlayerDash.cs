@@ -70,4 +70,9 @@ public class PlayerDash : MonoBehaviour
     {
         dashUnlocked = true;
     }
+
+    public bool IsDashUnlocked()
+    {
+        return dashUnlocked;
+    }
 }

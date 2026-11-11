@@ -30,6 +30,7 @@ public class SwarmHealth : MonoBehaviour, IAttackble
     {
         IsDead = true;
         Destroy(gameObject);
+        PlayerXP.AwardXP(10);
     }
 
 }

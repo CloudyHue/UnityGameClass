@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public static class PlayerStats 
@@ -12,10 +13,13 @@ public static class PlayerStats
     public static float HealthRegen = 2f;
     public static float AttackReach = 1.5f;
     public static float AttackDegrees = 100f;
+    public static int Level = 1;
+    public static float MaxXp = 100;
+    public static float Xp = 0;
 
     // Resets player stats to their defaults inbetween playtests, this method may be needed later for when a run ends and stats need to be reset
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStats()
+    //[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    public static void ResetStats()
     {
         MaxHealth = 100f;
         SlashDamage = 10f;
@@ -25,5 +29,63 @@ public static class PlayerStats
         HealthRegen = 1f;
         AttackReach = 1.5f;
         AttackDegrees = 100f;
+        Level = 1;
+        MaxXp = 100;
+        Xp = 0;
     }
+
+    public static PlayerStatsSaveData GetSaveData()
+    {
+        return new PlayerStatsSaveData
+        {
+            MaxHealth = MaxHealth,
+            SlashDamage = SlashDamage,
+            AttackSpeed = AttackSpeed,
+            MoveSpeed = MoveSpeed,
+            MaxDefense = MaxDefense,
+            AttackHitboxDuration = AttackHitboxDuration,
+            HealthRegen = HealthRegen,
+            AttackReach = AttackReach,
+            AttackDegrees = AttackDegrees,
+            Level = Level,
+            MaxXp = MaxXp,
+            Xp = Xp
+        };
+    }
+
+    public static void LoadSaveData(PlayerStatsSaveData data)
+    {
+        MaxHealth = data.MaxHealth;
+        SlashDamage = data.SlashDamage;
+        AttackSpeed = data.AttackSpeed;
+        MoveSpeed = data.MoveSpeed;
+        MaxDefense = data.MaxDefense;
+        AttackHitboxDuration = data.AttackHitboxDuration;
+        HealthRegen = data.HealthRegen;
+        AttackReach = data.AttackReach;
+        AttackDegrees = data.AttackDegrees;
+        Level = data.Level;
+        MaxXp = data.MaxXp;
+        Xp = data.Xp;
+    }
+
+}
+
+[Serializable]
+public class PlayerStatsSaveData
+{
+    public float MaxHealth;
+    public float SlashDamage;
+    public float AttackSpeed;
+    public float MoveSpeed;
+    public float MaxDefense;
+
+    public float AttackHitboxDuration;
+    public float HealthRegen;
+    public float AttackReach;
+    public float AttackDegrees;
+
+    public int Level;
+    public float MaxXp;
+    public float Xp;
 }
