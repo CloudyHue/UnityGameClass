@@ -22,6 +22,7 @@ public static class PlayerStats
     public static void ResetStats()
     {
         MaxHealth = 100f;
+        MaxDefense = 100f;
         SlashDamage = 10f;
         AttackSpeed = 2f;
         MoveSpeed = 5f;

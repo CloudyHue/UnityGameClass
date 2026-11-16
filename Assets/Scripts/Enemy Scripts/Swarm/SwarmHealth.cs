@@ -5,10 +5,6 @@ public class SwarmHealth : MonoBehaviour, IAttackble
     private float health = SwarmStats.MaxHealth;
     public bool IsDead = false;
 
-    void Start()
-    {
-        
-    }
     public void Attack(float amount)
     {
         TakeDamage(amount);
