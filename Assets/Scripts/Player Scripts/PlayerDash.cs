@@ -13,6 +13,10 @@ public class PlayerDash : MonoBehaviour
 
     private float dashCooldownTimer = 0f;
     private bool isDashing = false;
+    public bool IsDashing()
+    {
+        return isDashing;
+    }
     private bool dashUnlocked = false;
 
     private void Awake()

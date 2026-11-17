@@ -1,103 +1,114 @@
 
+using System;
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Fire : MonoBehaviour
 {
-    public GameObject FireEffectPrefab;
-    private static bool IsPlayerOnFire = false;
-    public static readonly float FireDamageCoolDown = 1f;
-    public float BaseFireDamage = 5f;
-    private float actualFireDamage
-    {
-        get
-        {
-            return BaseFireDamage * DifficultyManager.DifficultyModifier;
-        }
+    [Header("Fire Settings")]
+    [SerializeField] private float baseFireDamage = 5f;
+    [SerializeField] private float fireStatusDuration = 4f;
 
-    }
-    public float FireStatusDuration = 4f;
+    [Header("Despawn Settings")]
+    [SerializeField] private bool doesFireDespawn = false;
+    [SerializeField] private float fireDespawnTimer = 10f;
 
-    // for the elements we place in the map, they should not despawn. For dynamically created fire elements, they should probably despawn;
-    public bool DoesFireDespawn = false;
+    private PlayerFireStatus playerInside;
 
-    public float FireDespawnTimer = 10f;
-    private static float remainingFireDuration;
-    private GameObject fireEffect;
+    private float ActualFireDamage => baseFireDamage * DifficultyManager.DifficultyModifier;
 
     private void Start()
     {
-        if (DoesFireDespawn)
+        if (doesFireDespawn)
         {
-            StartCoroutine(StartFireDespawnTimer());
+            StartCoroutine(DespawnTimer());
         }
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (!collision.gameObject.CompareTag("Player"))
+        if (!collision.CompareTag("Player"))
+        {
+            return;
+        }
+        StartCoroutine(FireCheck(collision));
+    }
+
+    private IEnumerator FireCheck(Collider2D collision)
+    {
+        bool shouldStartFire = true;
+        PlayerDash playerDash = collision.GetComponent<PlayerDash>();
+
+        if (playerDash.IsDashing())
+        {
+            yield return new WaitUntil(() => playerDash.IsDashing() == false);
+
+            Collider2D hit = Physics2D.OverlapBox(
+                transform.position,
+                GetComponent<Collider2D>().bounds.size,
+                0f
+             );
+
+            if (hit != null && hit.CompareTag("Player"))
+            {
+                shouldStartFire = true;
+            } else
+            {
+                shouldStartFire = false;
+            }
+
+        }
+
+        if (shouldStartFire)
+        {
+            PlayerFireStatus fireStatus = collision.GetComponent<PlayerFireStatus>();
+
+            if (fireStatus == null)
+            {
+                yield break;
+            }
+
+            playerInside = fireStatus;
+            fireStatus.EnterFire(this, ActualFireDamage, fireStatusDuration);
+        }
+
+        
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (!collision.CompareTag("Player"))
         {
             return;
         }
 
-        remainingFireDuration = float.MaxValue;
-        if (!IsPlayerOnFire)
-        {
-            TakeFireDamage(collision.gameObject, actualFireDamage);
+        PlayerFireStatus fireStatus = collision.GetComponent<PlayerFireStatus>();
 
+        if (fireStatus == null)
+        {
+            return;
         }
 
+        fireStatus.ExitFire(this);
 
-    }
-    private void OnTriggerExit2D(Collider2D collision)
-    {
-        remainingFireDuration = FireStatusDuration - 1;
-    }
-
-    private void TakeFireDamage(GameObject player, float damage)
-    {
-        StartCoroutine(StartFireStatusTimer(player, damage));
-    }
-
-    private IEnumerator StartFireStatusTimer(GameObject player, float damage)
-    {
-        IsPlayerOnFire = true;
-        fireEffect = Instantiate(FireEffectPrefab, player.transform);
-        while (remainingFireDuration > 0 && fireEffect != null && gameObject != null)
+        if (playerInside == fireStatus)
         {
-            remainingFireDuration -= FireDamageCoolDown;
-            player.GetComponent<PlayerHealth>().TakeDamage(damage);
-            yield return new WaitForSeconds(FireDamageCoolDown);
+            playerInside = null;
         }
-        IsPlayerOnFire = false;
-
-        if (fireEffect != null)
-        {
-            Destroy(fireEffect);
-        }
-
-        fireEffect = null;
     }
 
-    private IEnumerator StartFireDespawnTimer()
+    private IEnumerator DespawnTimer()
     {
-        yield return new WaitForSeconds(FireDespawnTimer);
-        IsPlayerOnFire = false;
-        remainingFireDuration = FireStatusDuration;
+        yield return new WaitForSeconds(fireDespawnTimer);
         Destroy(gameObject);
-        yield break;
     }
 
     private void OnDestroy()
     {
-        if (fireEffect != null)
+        if (playerInside != null)
         {
-            Destroy(fireEffect);
-            fireEffect = null;
+            playerInside.ExitFire(this);
+            playerInside = null;
         }
-
-        IsPlayerOnFire = false;
     }
-
 }
