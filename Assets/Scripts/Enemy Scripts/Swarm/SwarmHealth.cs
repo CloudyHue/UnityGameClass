@@ -35,10 +35,9 @@ public class SwarmHealth : MonoBehaviour, IAttackble
     void Die()
     {
         IsDead = true;
-<<<<<<< Updated upstream
+
         Destroy(gameObject);
         PlayerXP.AwardXP(10);
-=======
 
         PlayerXP.AwardXP(10);
 
@@ -52,7 +51,7 @@ public class SwarmHealth : MonoBehaviour, IAttackble
         {
             Destroy(gameObject);
         }
->>>>>>> Stashed changes
+ 
     }
 
 }

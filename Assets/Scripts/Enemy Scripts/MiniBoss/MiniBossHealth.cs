@@ -43,10 +43,9 @@ public class MiniBossHealth : MonoBehaviour, IAttackble
     {
         IsDead = true;
         healthBar.gameObject.SetActive(false);
-<<<<<<< Updated upstream
-        PlayerXP.AwardXP(500);
+         PlayerXP.AwardXP(500);
         Destroy(gameObject);
-=======
+
 
         PlayerXP.AwardXP(500);
 
@@ -59,7 +58,7 @@ public class MiniBossHealth : MonoBehaviour, IAttackble
         {
             Destroy(gameObject);
         }
->>>>>>> Stashed changes
+    
     }
 
 }

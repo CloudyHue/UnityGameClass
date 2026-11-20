@@ -99,10 +99,9 @@ public class SlimeHealth : MonoBehaviour, IAttackble
 
         }
         IsDead = true;
-<<<<<<< Updated upstream
+
         Destroy(gameObject);
         PlayerXP.AwardXP(15 * SizeStatModifier);
-=======
 
         PlayerXP.AwardXP(15 * SizeStatModifier);
 
@@ -116,7 +115,7 @@ public class SlimeHealth : MonoBehaviour, IAttackble
         {
             Destroy(gameObject);
         }
->>>>>>> Stashed changes
+
     }
 
 }
