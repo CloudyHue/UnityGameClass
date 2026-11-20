@@ -4,12 +4,20 @@ using UnityEngine.InputSystem;
 public class PauseManager : MonoBehaviour
 {
     [SerializeField] private GameObject pauseMenuUI;
+    [SerializeField] private PermanentCardConfirmationUI permanentCardConfirmationUI;
 
     private bool pauseMenuOpen = false;
     private bool cardMenuOpen = false;
 
     public void OnPause(InputValue value)
     {
+        if (permanentCardConfirmationUI != null &&
+            permanentCardConfirmationUI.IsOpen)
+        {
+            permanentCardConfirmationUI.Close();
+            return;
+        }
+
         if (cardMenuOpen)
         {
             return;

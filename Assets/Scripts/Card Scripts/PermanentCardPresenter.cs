@@ -41,11 +41,8 @@ public class PermanentCardPresenter : MonoBehaviour
         cardAnimator.PlaySlideAnimation();
     }
 
-    public void PermanentCardSelected(
-        PermanentCardData cardData)
+    public void PermanentCardSelected(PermanentCardData cardData)
     {
-        permanentAbilityManager.GrantAbility(cardData);
-
         Destroy(activeCard);
         activeCard = null;
     }

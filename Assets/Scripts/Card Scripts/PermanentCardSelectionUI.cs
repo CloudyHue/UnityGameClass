@@ -6,8 +6,11 @@ public class PermanentCardConfirmationUI : MonoBehaviour
     [SerializeField] private TMP_Text cardNameText;
     [SerializeField] private PermanentAbilityManager permanentAbilityManager;
     [SerializeField] private PermanentCardPresenter permanentCardPresenter;
+    [SerializeField] private PauseManager pauseManager;
 
     private PermanentCardData currentCard;
+
+    public bool IsOpen => gameObject.activeSelf;
 
     public void Open(PermanentCardData cardData)
     {
@@ -16,6 +19,7 @@ public class PermanentCardConfirmationUI : MonoBehaviour
         cardNameText.text = "Ability:\n" + cardData.cardName;
 
         gameObject.SetActive(true);
+        pauseManager.SetCardMenuPaused(true);
     }
 
     public void AcceptCard()
@@ -25,8 +29,7 @@ public class PermanentCardConfirmationUI : MonoBehaviour
 
         PermanentCardData acceptedCard = currentCard;
 
-        currentCard = null;
-        gameObject.SetActive(false);
+        Close();
 
         permanentAbilityManager.GrantAbility(acceptedCard);
         permanentCardPresenter.ShowPermanentCard(acceptedCard);
@@ -36,5 +39,6 @@ public class PermanentCardConfirmationUI : MonoBehaviour
     {
         currentCard = null;
         gameObject.SetActive(false);
+        pauseManager.SetCardMenuPaused(false);
     }
 }
