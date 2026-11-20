@@ -8,13 +8,10 @@ public class SaveManager : MonoBehaviour
 {
     private string saveFilePath;
 
-<<<<<<< Updated upstream
-=======
     // Turn this off in scenes where the player should always start at the scene's spawn point
     // (like the dungeon floors), so loading a save doesn't teleport them into a wall.
     [SerializeField] private bool loadPlayerPosition = true;
 
->>>>>>> Stashed changes
     void Start()
     {
         saveFilePath = Path.Combine(Application.persistentDataPath, "saveFile.json");
@@ -69,14 +66,11 @@ public class SaveManager : MonoBehaviour
 
         RunData currentRun = saveData.CurrentRun;
 
-<<<<<<< Updated upstream
         transform.position = currentRun.PlayerPosition;
-=======
         if (loadPlayerPosition)
         {
             transform.position = currentRun.PlayerPosition;
         }
->>>>>>> Stashed changes
         PlayerStats.LoadSaveData(currentRun.PlayerStats);
 
         CrossRunData crossRun = saveData.CrossRun;

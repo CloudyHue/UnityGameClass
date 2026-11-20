@@ -6,15 +6,12 @@ public class PlayerHealth : MonoBehaviour
 {
     public float health;
     public float defense;
-<<<<<<< Updated upstream
 
     public bool IsDead { get; private set; }
 
     [SerializeField] TMP_Text healthText;
     [SerializeField] TMP_Text defenseText;
     [SerializeField] private GameObject deathUI;
-
-=======
 
     [SerializeField] TMP_Text healthText;
     [SerializeField] TMP_Text defenseText;
@@ -26,22 +23,17 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] float hitFlashTime = 0.15f;
 
     private Coroutine flashRoutine;
->>>>>>> Stashed changes
     void Start()
     {
         health = PlayerStats.MaxHealth;
         defense = PlayerStats.MaxDefense;
-<<<<<<< Updated upstream
 
         deathUI.SetActive(false);
 
-=======
->>>>>>> Stashed changes
         UpdateHealthText();
         UpdateDefenseText();
     }
 
-<<<<<<< Updated upstream
     void Update()
     {
         if (!IsDead)
@@ -50,8 +42,6 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-=======
->>>>>>> Stashed changes
     public void FullHeal()
     {
         health = PlayerStats.MaxHealth;
@@ -88,15 +78,12 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(float amount)
     {
-<<<<<<< Updated upstream
         if (IsDead)
             return;
-=======
         PlayerSounds sounds = GetComponent<PlayerSounds>();
         if (sounds != null) sounds.PlayHurt();
 
         FlashRed();
->>>>>>> Stashed changes
 
         float healthAmount = (1 / 3f) * amount;
         float defenseAmount = amount - healthAmount;
@@ -152,8 +139,6 @@ public class PlayerHealth : MonoBehaviour
             return;
         }
     }
-<<<<<<< Updated upstream
-=======
     private void FlashRed()
     {
         if (playerSprite == null)
@@ -175,7 +160,6 @@ public class PlayerHealth : MonoBehaviour
         playerSprite.color = Color.white;
         flashRoutine = null;
     }
->>>>>>> Stashed changes
 
     public void UpdateHealthText()
     {

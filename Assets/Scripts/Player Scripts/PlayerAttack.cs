@@ -26,11 +26,8 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private float minimumChargeTime = 0.2f;
 
     private PlayerMovement playerMovement;
-<<<<<<< Updated upstream
-=======
     private PlayerSounds playerSounds;
 
->>>>>>> Stashed changes
     public bool IsChargeAttackUnlocked()
     {
         return chargedAttackUnlocked;
