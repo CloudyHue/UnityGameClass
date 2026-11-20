@@ -5965,6 +5965,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Set 4 all_Arch
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 144
+        width: 28
+        height: 22
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5000c870b947a475d920d105dbccdc18
+      internalID: 1330232318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -6243,6 +6265,7 @@ TextureImporter:
       Set 4 all_97: -1689039003
       Set 4 all_98: -2050937995
       Set 4 all_99: 1333757434
+      Set 4 all_Arch: 1330232318
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

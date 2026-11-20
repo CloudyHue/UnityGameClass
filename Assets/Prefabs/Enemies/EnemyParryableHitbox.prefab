@@ -42,7 +42,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1881503481916608439}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -151,5 +151,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b8d648ba0eafa9949b8b508213378395, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttackHitBox
-  ParraybleWindow: 0.4
+  ParryableWindow: 0.3
+  PerfectParryWindow: 0.07
   AttackHitBoxPrefab: {fileID: 2064259817367573088, guid: 7da1ecfb97ad11148a5c7785cd286be3, type: 3}

@@ -26,6 +26,11 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private float minimumChargeTime = 0.2f;
 
     private PlayerMovement playerMovement;
+<<<<<<< Updated upstream
+=======
+    private PlayerSounds playerSounds;
+
+>>>>>>> Stashed changes
     public bool IsChargeAttackUnlocked()
     {
         return chargedAttackUnlocked;
@@ -39,6 +44,7 @@ public class PlayerAttack : MonoBehaviour
     {
         playerParry = GetComponent<PlayerParry>();
         playerMovement = GetComponent<PlayerMovement>();
+        playerSounds = GetComponent<PlayerSounds>();
     }
     public void UnlockChargedAttack()
     {
@@ -90,6 +96,11 @@ public class PlayerAttack : MonoBehaviour
         if (playerAnimation != null)
         {
             playerAnimation.PlayAttack();
+        }
+
+        if (playerSounds != null)
+        {
+            playerSounds.PlaySwing();
         }
 
         int stacks = playerParry.ConsumeParryStacks();
@@ -157,6 +168,11 @@ public class PlayerAttack : MonoBehaviour
 
     private void PerformChargedAttack(float chargePercent)
     {
+        if (playerSounds != null)
+        {
+            playerSounds.PlayChargedAttack();
+        }
+
         int stacks = playerParry.ConsumeParryStacks();
 
         float stackMultiplier =
@@ -238,6 +254,12 @@ public class PlayerAttack : MonoBehaviour
                 }
 
                 attackable.Attack(currentDamage);
+
+                // Play the hit sound once per swing, on the first enemy hit
+                if (attackedEnemies.Count == 0 && playerSounds != null)
+                {
+                    playerSounds.PlayHitEnemy();
+                }
 
                 attackedEnemies.Add(attackable);
             }

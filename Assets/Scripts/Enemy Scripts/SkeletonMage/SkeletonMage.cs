@@ -57,6 +57,10 @@ public class SkeletonMage : MonoBehaviour
 
     private void FireProjectile()
     {
+        // Play the casting animation
+        EnemyAnimation enemyAnimation = GetComponent<EnemyAnimation>();
+        if (enemyAnimation != null) enemyAnimation.PlayAttack();
+
         Vector2 direction = (target.position - gameObject.transform.position).normalized;
 
         GameObject projectileObject = Instantiate(projectilePrefab, gameObject.transform.position, Quaternion.identity);

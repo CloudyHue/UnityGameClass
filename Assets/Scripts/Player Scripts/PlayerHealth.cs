@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using TMPro;
 
@@ -5,6 +6,7 @@ public class PlayerHealth : MonoBehaviour
 {
     public float health;
     public float defense;
+<<<<<<< Updated upstream
 
     public bool IsDead { get; private set; }
 
@@ -12,17 +14,34 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] TMP_Text defenseText;
     [SerializeField] private GameObject deathUI;
 
+=======
+
+    [SerializeField] TMP_Text healthText;
+    [SerializeField] TMP_Text defenseText;
+
+    [Header("Hit Feedback")]
+    [Tooltip("The player's visible sprite (Blue Player Art). Flashes red when hit.")]
+    [SerializeField] SpriteRenderer playerSprite;
+    [SerializeField] Color hitFlashColor = new Color(1f, 0.35f, 0.35f);
+    [SerializeField] float hitFlashTime = 0.15f;
+
+    private Coroutine flashRoutine;
+>>>>>>> Stashed changes
     void Start()
     {
         health = PlayerStats.MaxHealth;
         defense = PlayerStats.MaxDefense;
+<<<<<<< Updated upstream
 
         deathUI.SetActive(false);
 
+=======
+>>>>>>> Stashed changes
         UpdateHealthText();
         UpdateDefenseText();
     }
 
+<<<<<<< Updated upstream
     void Update()
     {
         if (!IsDead)
@@ -31,6 +50,8 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
+=======
+>>>>>>> Stashed changes
     public void FullHeal()
     {
         health = PlayerStats.MaxHealth;
@@ -67,8 +88,15 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamage(float amount)
     {
+<<<<<<< Updated upstream
         if (IsDead)
             return;
+=======
+        PlayerSounds sounds = GetComponent<PlayerSounds>();
+        if (sounds != null) sounds.PlayHurt();
+
+        FlashRed();
+>>>>>>> Stashed changes
 
         float healthAmount = (1 / 3f) * amount;
         float defenseAmount = amount - healthAmount;
@@ -124,6 +152,30 @@ public class PlayerHealth : MonoBehaviour
             return;
         }
     }
+<<<<<<< Updated upstream
+=======
+    private void FlashRed()
+    {
+        if (playerSprite == null)
+        {
+            return;
+        }
+
+        if (flashRoutine != null)
+        {
+            StopCoroutine(flashRoutine);
+        }
+        flashRoutine = StartCoroutine(FlashRoutine());
+    }
+
+    private IEnumerator FlashRoutine()
+    {
+        playerSprite.color = hitFlashColor;
+        yield return new WaitForSeconds(hitFlashTime);
+        playerSprite.color = Color.white;
+        flashRoutine = null;
+    }
+>>>>>>> Stashed changes
 
     public void UpdateHealthText()
     {

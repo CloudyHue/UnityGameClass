@@ -1155,6 +1155,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Set 1.0_tile_88_16
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 16
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b55cb2e7b4b7a4952a438ecb5ab09c85
+      internalID: 202961931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -1219,6 +1241,7 @@ TextureImporter:
       Set 1.0_7: 163103405
       Set 1.0_8: -1416398183
       Set 1.0_9: 1140942014
+      Set 1.0_tile_88_16: 202961931
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

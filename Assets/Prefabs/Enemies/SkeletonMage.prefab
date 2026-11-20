@@ -15,6 +15,10 @@ GameObject:
   - component: {fileID: 8792566044098032134}
   - component: {fileID: 4522726701574638793}
   - component: {fileID: 3319917782736859044}
+  - component: {fileID: 8519704590875691476}
+  - component: {fileID: 8383679587207922843}
+  - component: {fileID: 7819107231568138100}
+  - component: {fileID: 149007479595203014}
   m_Layer: 6
   m_Name: SkeletonMage
   m_TagString: Untagged
@@ -86,8 +90,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.55245996, g: 0.055001672, b: 0.64779866, a: 1}
+  m_Sprite: {fileID: -6240102744361259873, guid: fc68ced1f28a64e0a87990d9c95e3713, type: 3}
+  m_Color: {r: 0.78, g: 0.6, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -209,3 +213,98 @@ MonoBehaviour:
   target: {fileID: 0}
   canAttack: 1
   projectilePrefab: {fileID: 6465036108087441083, guid: 2196325e59e0c0644a7f6f0d4f905f4d, type: 3}
+--- !u!95 &8519704590875691476
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5587558865430620560}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 8d838088c342d4f0f8e89b11ee82e750, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8383679587207922843
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5587558865430620560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9d2a568c41ee47ef8b11c88fcf64b4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimation
+  idleState: Skeleton Idle
+  moveState: Skeleton Walk
+  attackState: Skeleton Attack
+  artFacesRight: 1
+--- !u!114 &7819107231568138100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5587558865430620560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0131b2b654ab4e889cbbd600532c8bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyFeedback
+  body: {fileID: 6597533946619808739}
+  animator: {fileID: 8519704590875691476}
+  hurtState: Skeleton Hurt
+  deathState: Skeleton Death
+  windUpColor: {r: 1, g: 0.85, b: 0.25, a: 1}
+  perfectParryColor: {r: 0.45, g: 1, b: 1, a: 1}
+  hurtColor: {r: 1, g: 0.25, b: 0.25, a: 1}
+  hurtTime: 0.2
+  parriedColor: {r: 0.6, g: 0.8, b: 1, a: 1}
+  stunTime: 0.8
+  perfectStunMultiplier: 1.5
+  knockbackDistance: 0.7
+  lingerAfterDeath: 0.4
+--- !u!114 &149007479595203014
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5587558865430620560}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f381e5cfabc73421d89abbdada88d384, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySounds
+  footsteps: []
+  attack:
+  - {fileID: 8300000, guid: 8fab6062ea07841729cc6c26753b9e26, type: 3}
+  - {fileID: 8300000, guid: dd36fa63b46704a3b9c2b7af35b3f06e, type: 3}
+  - {fileID: 8300000, guid: b8cc674e440594f739fd2c9c9fb154c0, type: 3}
+  hurt:
+  - {fileID: 8300000, guid: 764bde22970184a598763797e30b7f3a, type: 3}
+  - {fileID: 8300000, guid: dec02cf0e47d54e1c88e08beeb026f49, type: 3}
+  - {fileID: 8300000, guid: 4162efbac86884b1ea3bc618ae53d017, type: 3}
+  - {fileID: 8300000, guid: 15f2f1f6bc60b436c86f4ff6f417d41b, type: 3}
+  - {fileID: 8300000, guid: d9516f4b5acf047e0a6586af2d8101b1, type: 3}
+  death:
+  - {fileID: 8300000, guid: 94c11f28054ec4a81a29ee4b3c53ad69, type: 3}
+  - {fileID: 8300000, guid: 8d4ecdd496c114b4e9ece45c88651149, type: 3}
+  - {fileID: 8300000, guid: f8b06883893a040a1ae03bfc81fbb608, type: 3}
+  stepInterval: 0.4
+  attackSoundDelay: 0
+  footstepVolume: 0.35
+  volume: 0.8
+  pitch: 1.15

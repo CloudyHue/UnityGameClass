@@ -3524,6 +3524,50 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Set 1.1_tile_128_56
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 56
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f4c68212e9cf4425afcc8af1797d91e
+      internalID: -1510521276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Set 1.1_tile_48_104
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 104
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 38a4159f4b1364a8bb1a8ad0b42919d9
+      internalID: -34571881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -3695,6 +3739,8 @@ TextureImporter:
       Set 1.1_97: 728066652
       Set 1.1_98: -1227085506
       Set 1.1_99: 2052398940
+      Set 1.1_tile_128_56: -1510521276
+      Set 1.1_tile_48_104: -34571881
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

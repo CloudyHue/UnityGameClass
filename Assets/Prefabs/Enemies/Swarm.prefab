@@ -16,6 +16,10 @@ GameObject:
   - component: {fileID: 2880660698040578214}
   - component: {fileID: 7965314032996264690}
   - component: {fileID: 6600494163454245116}
+  - component: {fileID: 2278152682093314803}
+  - component: {fileID: 2048323058952282255}
+  - component: {fileID: 5262178817827553544}
+  - component: {fileID: 8753626032653286681}
   m_Layer: 6
   m_Name: Swarm
   m_TagString: Untagged
@@ -87,8 +91,8 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 1
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0.048059758, g: 0.33962262, b: 0.13362761, a: 1}
+  m_Sprite: {fileID: 4690145487901500554, guid: 429537ec4ef244bc4ba1d98dd7d3cbb6, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -220,3 +224,98 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwarmHealth
   IsDead: 0
+--- !u!95 &2278152682093314803
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4335374668128213576}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 14ffdd024b364455cbe4e6e88913398b, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &2048323058952282255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4335374668128213576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9d2a568c41ee47ef8b11c88fcf64b4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimation
+  idleState: Goblin Idle
+  moveState: Goblin Walk
+  attackState: Goblin Attack
+  artFacesRight: 1
+--- !u!114 &5262178817827553544
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4335374668128213576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0131b2b654ab4e889cbbd600532c8bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyFeedback
+  body: {fileID: 4292560670654128143}
+  animator: {fileID: 2278152682093314803}
+  hurtState: Goblin Hurt
+  deathState: Goblin Death
+  windUpColor: {r: 1, g: 0.85, b: 0.25, a: 1}
+  perfectParryColor: {r: 0.45, g: 1, b: 1, a: 1}
+  hurtColor: {r: 1, g: 0.25, b: 0.25, a: 1}
+  hurtTime: 0.2
+  parriedColor: {r: 0.6, g: 0.8, b: 1, a: 1}
+  stunTime: 0.8
+  perfectStunMultiplier: 1.5
+  knockbackDistance: 0.7
+  lingerAfterDeath: 0.4
+--- !u!114 &8753626032653286681
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4335374668128213576}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f381e5cfabc73421d89abbdada88d384, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySounds
+  footsteps: []
+  attack:
+  - {fileID: 8300000, guid: 03ecf424a287641a1855e6ca0ec7c428, type: 3}
+  hurt:
+  - {fileID: 8300000, guid: 9a7e4517080ce408899c44edb5cd4311, type: 3}
+  - {fileID: 8300000, guid: 9abfe530f4bdf4d419f1940c5db5484c, type: 3}
+  - {fileID: 8300000, guid: db433b89a5bee4ae7864ae9ef095e1eb, type: 3}
+  - {fileID: 8300000, guid: 7b415233be2534435b018053f6ffb6dd, type: 3}
+  - {fileID: 8300000, guid: 157d229ce831d49348d163e3467705c3, type: 3}
+  death:
+  - {fileID: 8300000, guid: 2cacaf7d7201e46049988e9d8fe3fe92, type: 3}
+  - {fileID: 8300000, guid: 4af562c17839c4942aa9bb9a84330d7e, type: 3}
+  - {fileID: 8300000, guid: eafebba11b24d40cab35ade4bca14f6c, type: 3}
+  - {fileID: 8300000, guid: 2df356c1e00f14168b7ec4e2650eab98, type: 3}
+  - {fileID: 8300000, guid: bbe8e38082e754f3ea7fdca479d770c0, type: 3}
+  stepInterval: 0.28
+  attackSoundDelay: 0
+  footstepVolume: 0.35
+  volume: 0.8
+  pitch: 1.1

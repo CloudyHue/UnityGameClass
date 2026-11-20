@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Enemy Slime Blue
+  m_Controller: {fileID: 9100000, guid: 79da043bc0c0a471b9c87fa2c41bcfec, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 30b50556e8c3548d89ccee546f91a2f7, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 76ead15404cda4d76b32f8eab67e01e8, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: c98e2ddf0e6554222a05b38ee673f83b, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 7625218ca93ec4d94915fd50e6d93b5c, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 6bcd696a3da6148b4962abe1323799f2, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 1ecef38a046b74e99b2c18236622fbfa, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: dfa013812111b438f853488014d85384, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 60f24f3b7e8af46f9af38c4758e5b758, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 51a48adc2af5e4eb2a4eae16e34588f5, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: a3e3e038a56be452793c8c7dea7bb54b, type: 2}

@@ -14,6 +14,13 @@ public class EnemyParryableHitbox : MonoBehaviour, IParryable
     {
         parryWindowStartTime = Time.time;
         StartCoroutine(StartParryWindow());
+
+        // Make the enemy glow while this attack can be parried
+        EnemyFeedback feedback = GetComponentInParent<EnemyFeedback>();
+        if (feedback != null)
+        {
+            feedback.StartWindUp(ParryableWindow, PerfectParryWindow);
+        }
     }
 
     private IEnumerator StartParryWindow()
@@ -48,6 +55,13 @@ public class EnemyParryableHitbox : MonoBehaviour, IParryable
         if (remainingTime <= PerfectParryWindow)
         {
             result = ParryResult.Perfect;
+        }
+
+        // Stagger the enemy that was parried
+        EnemyFeedback feedback = GetComponentInParent<EnemyFeedback>();
+        if (feedback != null)
+        {
+            feedback.PlayParried(playerPosition, result == ParryResult.Perfect);
         }
 
         Destroy(gameObject);

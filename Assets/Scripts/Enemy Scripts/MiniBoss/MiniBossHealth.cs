@@ -21,11 +21,21 @@ public class MiniBossHealth : MonoBehaviour, IAttackble
     }
     public void TakeDamage(float amount)
     {
+        if (IsDead)
+        {
+            return;
+        }
+
         health -= amount;
         healthBar.value = health / (SkeletonStats.MaxHealth * bossHealthModifier);
         if (health <= 0)
         {
             Die();
+        }
+        else
+        {
+            EnemyFeedback feedback = GetComponent<EnemyFeedback>();
+            if (feedback != null) feedback.PlayHurt();
         }
     }
 
@@ -33,8 +43,23 @@ public class MiniBossHealth : MonoBehaviour, IAttackble
     {
         IsDead = true;
         healthBar.gameObject.SetActive(false);
+<<<<<<< Updated upstream
         PlayerXP.AwardXP(500);
         Destroy(gameObject);
+=======
+
+        PlayerXP.AwardXP(500);
+
+        EnemyFeedback feedback = GetComponent<EnemyFeedback>();
+        if (feedback != null)
+        {
+            feedback.PlayDeath();
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+>>>>>>> Stashed changes
     }
 
 }

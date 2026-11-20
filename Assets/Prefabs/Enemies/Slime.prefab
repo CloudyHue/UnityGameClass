@@ -16,6 +16,10 @@ GameObject:
   - component: {fileID: 3989983944090025781}
   - component: {fileID: 3270444272752186580}
   - component: {fileID: 4801660994273223821}
+  - component: {fileID: 384491497640376700}
+  - component: {fileID: 5335972127065071685}
+  - component: {fileID: 8611415957076765285}
+  - component: {fileID: 6701488526091168358}
   m_Layer: 6
   m_Name: Slime
   m_TagString: Untagged
@@ -222,3 +226,102 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SlimeChase
   target: {fileID: 0}
+--- !u!95 &384491497640376700
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2438056058597984769}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 79da043bc0c0a471b9c87fa2c41bcfec, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &5335972127065071685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2438056058597984769}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9d2a568c41ee47ef8b11c88fcf64b4d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimation
+  idleState: Slime Idle
+  moveState: Slime Move
+  attackState: Slime Attack
+  artFacesRight: 1
+--- !u!114 &8611415957076765285
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2438056058597984769}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0131b2b654ab4e889cbbd600532c8bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyFeedback
+  body: {fileID: 3534376998950473157}
+  animator: {fileID: 384491497640376700}
+  hurtState: Slime Hurt
+  deathState: Slime Death
+  windUpColor: {r: 1, g: 0.85, b: 0.25, a: 1}
+  perfectParryColor: {r: 0.45, g: 1, b: 1, a: 1}
+  hurtColor: {r: 1, g: 0.25, b: 0.25, a: 1}
+  hurtTime: 0.2
+  parriedColor: {r: 0.6, g: 0.8, b: 1, a: 1}
+  stunTime: 0.8
+  perfectStunMultiplier: 1.5
+  knockbackDistance: 0.7
+  lingerAfterDeath: 0.4
+--- !u!114 &6701488526091168358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2438056058597984769}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f381e5cfabc73421d89abbdada88d384, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemySounds
+  footsteps: []
+  attack:
+  - {fileID: 8300000, guid: d404b98febe364afe835080799a47acf, type: 3}
+  - {fileID: 8300000, guid: 14a6853205de94dde87ed8750d363de7, type: 3}
+  - {fileID: 8300000, guid: 482219df6e85a452e818f565e906135a, type: 3}
+  - {fileID: 8300000, guid: b63ad38b49ab54e22bc1d596673d630e, type: 3}
+  - {fileID: 8300000, guid: 2e038d9593a024bbbb4af923f5f88c28, type: 3}
+  hurt:
+  - {fileID: 8300000, guid: 2cacaf7d7201e46049988e9d8fe3fe92, type: 3}
+  - {fileID: 8300000, guid: 4af562c17839c4942aa9bb9a84330d7e, type: 3}
+  - {fileID: 8300000, guid: eafebba11b24d40cab35ade4bca14f6c, type: 3}
+  - {fileID: 8300000, guid: 2df356c1e00f14168b7ec4e2650eab98, type: 3}
+  - {fileID: 8300000, guid: bbe8e38082e754f3ea7fdca479d770c0, type: 3}
+  death:
+  - {fileID: 8300000, guid: 2cacaf7d7201e46049988e9d8fe3fe92, type: 3}
+  - {fileID: 8300000, guid: 4af562c17839c4942aa9bb9a84330d7e, type: 3}
+  - {fileID: 8300000, guid: eafebba11b24d40cab35ade4bca14f6c, type: 3}
+  - {fileID: 8300000, guid: 2df356c1e00f14168b7ec4e2650eab98, type: 3}
+  - {fileID: 8300000, guid: bbe8e38082e754f3ea7fdca479d770c0, type: 3}
+  stepInterval: 0.45
+  attackSoundDelay: 0
+  footstepVolume: 0.35
+  volume: 0.8
+  pitch: 1

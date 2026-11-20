@@ -22,7 +22,6 @@ public class PlayerParry : MonoBehaviour
     [SerializeField] private float parryVisualDuration = 0.15f;
     [SerializeField] private GameObject normalParryTwinklePrefab;
     [SerializeField] private GameObject perfectParryTwinklePrefab;
-    [SerializeField] private AudioSource parryAudioSource;
     [SerializeField] private AudioClip normalParrySound;
     [SerializeField] private AudioClip perfectParrySound;
     [SerializeField] private float perfectParrySoundOffset = 0.03f;
@@ -103,21 +102,21 @@ public class PlayerParry : MonoBehaviour
 
             ParryResult result = parryable.Parry(transform.position);
 
+            // Only spawn a twinkle if one is assigned. An empty slot here used to throw an error
+            // and cancel the rest of the parry (no stacks, no sound, tutorial never counted it)
+            GameObject twinkle = null;
             if (result == ParryResult.Perfect)
             {
-                Instantiate(
-                    perfectParryTwinklePrefab,
-                    contactPoint,
-                    Quaternion.identity
-                );
+                twinkle = perfectParryTwinklePrefab;
             }
             else if (result == ParryResult.Normal)
             {
-                Instantiate(
-                    normalParryTwinklePrefab,
-                    contactPoint,
-                    Quaternion.identity
-                );
+                twinkle = normalParryTwinklePrefab;
+            }
+
+            if (twinkle != null)
+            {
+                Instantiate(twinkle, contactPoint, Quaternion.identity);
             }
 
             if (result == ParryResult.Perfect)
@@ -135,10 +134,9 @@ public class PlayerParry : MonoBehaviour
         {
             parryStacks += perfectParryStacks;
             parryCooldownTimer = 0f;
-            parryAudioSource.clip = perfectParrySound;
-            parryAudioSource.time = perfectParrySoundOffset;
             SuccessfulParries++;
-            parryAudioSource.Play();
+
+            SoundManager.PlaySFX(perfectParrySound, 1f, 0f, perfectParrySoundOffset);
 
             Debug.Log("Perfect Parry | Stacks: " + parryStacks);
         }
@@ -146,8 +144,9 @@ public class PlayerParry : MonoBehaviour
         {
             parryStacks += normalParryStacks;
             parryCooldownTimer = 0f;
-            parryAudioSource.PlayOneShot(normalParrySound);
             SuccessfulParries++;
+
+            SoundManager.PlaySFX(normalParrySound);
 
             Debug.Log("Normal Parry | Stacks: " + parryStacks);
         }
@@ -191,6 +190,11 @@ public class PlayerParry : MonoBehaviour
 
     private IEnumerator ShowParryVisual()
     {
+        if (parryArcVisual == null)
+        {
+            yield break;
+        }
+
         parryArcVisual.enabled = true;
 
         DrawParryArc();

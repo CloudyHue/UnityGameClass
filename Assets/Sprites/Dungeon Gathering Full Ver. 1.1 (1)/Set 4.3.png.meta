@@ -5720,6 +5720,72 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Set 4.3_tile_256_168
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 168
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 141b66aff726c4cfc8e3d2cc29120dae
+      internalID: 1373221212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Set 4.3_tile_368_152
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 152
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f35050835f85f43dfa1470fdb73586e0
+      internalID: 2132694358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Set 4.3_tile_344_8
+      rect:
+        serializedVersion: 2
+        x: 344
+        y: 8
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d3a0fc4eb40054379ab83f96a6bebcd2
+      internalID: -2019511859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -5990,6 +6056,9 @@ TextureImporter:
       Set 4.3_97: 1815578758
       Set 4.3_98: 769492804
       Set 4.3_99: 633662916
+      Set 4.3_tile_256_168: 1373221212
+      Set 4.3_tile_344_8: -2019511859
+      Set 4.3_tile_368_152: 2132694358
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

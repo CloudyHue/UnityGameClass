@@ -58,6 +58,9 @@ public class PlayerDash : MonoBehaviour
     {
         isDashing = true;
         playerMovement.MovementOverridden = true;
+
+        PlayerSounds sounds = GetComponent<PlayerSounds>();
+        if (sounds != null) sounds.PlayDash();
         dashCooldownTimer = dashCooldown;
 
         rb.linearVelocity = direction * dashSpeed;

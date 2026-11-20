@@ -1,29 +1,37 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-// Plays the skeleton's idle, walk and attack animations and swings its sword
+// Picks which skeleton animation to play: idle, walk or attack.
+// The sword swing itself lives in the 'Skeleton Attack' animation clip
+// (open it in the Animation window to see or change the keyframes).
 public class SkeletonAnimation : MonoBehaviour
 {
-    [Header("Idle, walk, attack + sword swing")]
     [SerializeField] private Animator animator;
     [SerializeField] private SpriteRenderer body;
     [SerializeField] private Transform swordHolder;
-    [SerializeField] private Transform swordPivot;
-    [SerializeField] private float swingTime = 0.3f;
 
     private NavMeshAgent agent;
     private SkeletonChase skeletonChase;
+    private EnemyFeedback feedback;
     private bool couldAttack = true;
-    private float swingTimer = 0f;
+    private float attackTimer = 0f;
 
     private void Start()
     {
         agent = GetComponent<NavMeshAgent>();
         skeletonChase = GetComponent<SkeletonChase>();
+        feedback = GetComponent<EnemyFeedback>();
     }
 
     private void Update()
     {
+        // EnemyFeedback is playing hurt, parried or death frames, so don't override them
+        if (feedback != null && feedback.IsBusy)
+        {
+            attackTimer = 0f;
+            return;
+        }
+
         // Practice enemies in the tutorial don't chase or attack, so they just stand still
         if (skeletonChase == null)
         {
@@ -31,27 +39,26 @@ public class SkeletonAnimation : MonoBehaviour
             return;
         }
 
-        FacePlayer();
-
-        // SkeletonChase sets canAttack to false the moment the skeleton attacks.
-        // This only reads it, so the team's SkeletonChase script didn't need changes
+        // SkeletonChase sets canAttack to false the moment the skeleton attacks
         if (couldAttack && !skeletonChase.canAttack)
         {
+            FacePlayer();
             animator.Play("Skeleton Attack", 0, 0f);
-            swingTimer = swingTime;
+
+            EnemySounds sounds = GetComponent<EnemySounds>();
+            if (sounds != null) sounds.PlayAttack();
+            attackTimer = GetClipLength("Skeleton Attack");
         }
         couldAttack = skeletonChase.canAttack;
 
-        // While attacking, swing the sword from up high down to the front
-        if (swingTimer > 0f)
+        // Let the swing finish before walking again (the skeleton can't turn mid-swing)
+        if (attackTimer > 0f)
         {
-            swingTimer -= Time.deltaTime;
-            float progress = 1f - swingTimer / swingTime;
-            swordPivot.localRotation = Quaternion.Euler(0f, 0f, Mathf.Lerp(80f, -90f, progress));
+            attackTimer -= Time.deltaTime;
             return;
         }
 
-        swordPivot.localRotation = Quaternion.Euler(0f, 0f, 20f);
+        FacePlayer();
 
         if (agent.velocity.magnitude > 0.1f)
         {
@@ -74,14 +81,16 @@ public class SkeletonAnimation : MonoBehaviour
         bool playerOnLeft = skeletonChase.target.position.x < transform.position.x;
 
         body.flipX = playerOnLeft;
+        swordHolder.localScale = new Vector3(playerOnLeft ? -1f : 1f, 1f, 1f);
+    }
 
-        if (playerOnLeft)
+    // How long an animation clip lasts, so we know when the swing is over
+    private float GetClipLength(string clipName)
+    {
+        foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
         {
-            swordHolder.localScale = new Vector3(-1f, 1f, 1f);
+            if (clip.name == clipName) return clip.length;
         }
-        else
-        {
-            swordHolder.localScale = new Vector3(1f, 1f, 1f);
-        }
+        return 0.5f;
     }
 }

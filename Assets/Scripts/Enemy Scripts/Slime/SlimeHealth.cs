@@ -47,10 +47,20 @@ public class SlimeHealth : MonoBehaviour, IAttackble
     }
     public void TakeDamage(float amount)
     {
+        if (IsDead)
+        {
+            return;
+        }
+
         health -= amount;
         if (health <= 0)
         {
             Die();
+        }
+        else
+        {
+            EnemyFeedback feedback = GetComponent<EnemyFeedback>();
+            if (feedback != null) feedback.PlayHurt();
         }
     }
     public void AddHealth(float amount)
@@ -89,8 +99,24 @@ public class SlimeHealth : MonoBehaviour, IAttackble
 
         }
         IsDead = true;
+<<<<<<< Updated upstream
         Destroy(gameObject);
         PlayerXP.AwardXP(15 * SizeStatModifier);
+=======
+
+        PlayerXP.AwardXP(15 * SizeStatModifier);
+
+        // Play the melt animation first if this slime has EnemyFeedback
+        EnemyFeedback feedback = GetComponent<EnemyFeedback>();
+        if (feedback != null)
+        {
+            feedback.PlayDeath();
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+>>>>>>> Stashed changes
     }
 
 }

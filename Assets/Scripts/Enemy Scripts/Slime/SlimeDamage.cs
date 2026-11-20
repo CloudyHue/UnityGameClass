@@ -57,8 +57,12 @@ public class SlimeDamage : MonoBehaviour
         if (playerHealth == null)
             yield break;
 
-        while (true)
+        EnemyAnimation enemyAnimation = GetComponent<EnemyAnimation>();
+
+        // Stop hitting the player once this slime has died
+        while (!health.IsDead)
         {
+            if (enemyAnimation != null) enemyAnimation.PlayAttack();
             playerHealth.TakeDamage(SlimeStats.Damage * health.SizeStatModifier);
             yield return new WaitForSeconds(1f);
         }
