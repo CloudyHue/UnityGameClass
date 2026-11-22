@@ -167,7 +167,6 @@ MonoBehaviour:
   parryVisualDuration: 0.15
   normalParryTwinklePrefab: {fileID: 0}
   perfectParryTwinklePrefab: {fileID: 0}
-  parryAudioSource: {fileID: 0}
   normalParrySound: {fileID: 8300000, guid: 3240acea7d391e446a48f8ac62d16227, type: 3}
   perfectParrySound: {fileID: 8300000, guid: f2278d9cd1cacd44bacd5ea47771ccd3, type: 3}
   perfectParrySoundOffset: 0.03
@@ -188,6 +187,9 @@ MonoBehaviour:
   healthText: {fileID: 1519326779}
   defenseText: {fileID: 397335209}
   deathUI: {fileID: 797169555}
+  playerSprite: {fileID: 0}
+  hitFlashColor: {r: 1, g: 0.35, b: 0.35, a: 1}
+  hitFlashTime: 0.15
 --- !u!114 &28665930
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -213,7 +215,7 @@ MonoBehaviour:
   maxChargeDamageMultiplier: 3
   chargeMoveSpeedMultiplier: 0.5
   chargedAttackRadius: 1.75
-  chargedAttackVisual: {fileID: 0}
+  chargedAttackVisual: {fileID: 331455697}
   chargedCircleResolution: 40
   minimumChargeTime: 0.2
 --- !u!114 &28665931
@@ -465,6 +467,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseManager
   pauseMenuUI: {fileID: 1384938326}
+  permanentCardConfirmationUI: {fileID: 0}
 --- !u!1 &86695497
 GameObject:
   m_ObjectHideFlags: 0
@@ -499,6 +502,7 @@ MonoBehaviour:
   cardNameText: {fileID: 1611212599}
   permanentAbilityManager: {fileID: 28665938}
   permanentCardPresenter: {fileID: 489345731}
+  pauseManager: {fileID: 0}
 --- !u!224 &86695499
 RectTransform:
   m_ObjectHideFlags: 0

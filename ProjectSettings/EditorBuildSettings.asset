@@ -27,10 +27,10 @@ EditorBuildSettings:
     path: Assets/Scenes/Old Scenes/PlayerTesting.unity
     guid: 3f8d8161de0e289489b3da173709a2d6
   - enabled: 1
-    path: Assets/Scenes/Player Testing Main 2.unity
+    path: Assets/Scenes/Testing/Player Testing Main 2.unity
     guid: 96134e48dd4c76e4eae08afd7b850f17
   - enabled: 1
-    path: Assets/Scenes/MapLobby.unity
+    path: Assets/Scenes/Game/MapLobby.unity
     guid: 4d1994458126a344f9ade7278c78cc31
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

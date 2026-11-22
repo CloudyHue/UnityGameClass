@@ -13,9 +13,6 @@ public class PlayerHealth : MonoBehaviour
     [SerializeField] TMP_Text defenseText;
     [SerializeField] private GameObject deathUI;
 
-    [SerializeField] TMP_Text healthText;
-    [SerializeField] TMP_Text defenseText;
-
     [Header("Hit Feedback")]
     [Tooltip("The player's visible sprite (Blue Player Art). Flashes red when hit.")]
     [SerializeField] SpriteRenderer playerSprite;
