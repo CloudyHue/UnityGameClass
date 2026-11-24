@@ -10,8 +10,8 @@ public class SaveData {
 
 [Serializable]
 public class RunData {
-    public Vector3 PlayerPosition;
     public PlayerStatsSaveData PlayerStats;
+    public string CurrentScene;
 }
 
 [Serializable]

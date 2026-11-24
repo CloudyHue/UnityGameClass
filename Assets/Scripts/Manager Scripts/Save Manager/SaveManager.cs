@@ -1,5 +1,6 @@
 using System.IO;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 [RequireComponent(typeof(PlayerAttack))]
 
@@ -8,22 +9,14 @@ public class SaveManager : MonoBehaviour
 {
     private string saveFilePath;
 
-    // Turn this off in scenes where the player should always start at the scene's spawn point
-    // (like the dungeon floors), so loading a save doesn't teleport them into a wall.
-    [SerializeField] private bool loadPlayerPosition = true;
-
     void Start()
     {
-        saveFilePath = Path.Combine(Application.persistentDataPath, "saveFile.json");
+        saveFilePath = GetSaveFileLocation();
         LoadGame();
     }
 
     public void SaveGame(bool EndingPlayerRun = false)
     {
-        Vector3 playerPosition = transform.position;
-
-
-
         bool canDash = GetComponent<PlayerDash>().IsDashUnlocked();
         bool canChargeAttack = GetComponent<PlayerAttack>().IsChargeAttackUnlocked();
 
@@ -33,15 +26,19 @@ public class SaveManager : MonoBehaviour
             CanChargeAttack = canChargeAttack
         };
 
+        string sceneToSave = SceneManager.GetActiveScene().name;
+
         if (EndingPlayerRun)
         {
             PlayerStats.ResetStats();
+            sceneToSave = MainMenu.StartScene;
+
         }
 
         RunData runData = new()
         {
-            PlayerPosition = playerPosition,
-            PlayerStats = PlayerStats.GetSaveData()
+            PlayerStats = PlayerStats.GetSaveData(),
+            CurrentScene = sceneToSave
         };
 
         SaveData saveData = new()
@@ -62,15 +59,10 @@ public class SaveManager : MonoBehaviour
         }
 
 
-        SaveData saveData = JsonUtility.FromJson<SaveData>(File.ReadAllText(saveFilePath));
+        SaveData saveData = GetSaveFile();
 
         RunData currentRun = saveData.CurrentRun;
 
-        transform.position = currentRun.PlayerPosition;
-        if (loadPlayerPosition)
-        {
-            transform.position = currentRun.PlayerPosition;
-        }
         PlayerStats.LoadSaveData(currentRun.PlayerStats);
 
         CrossRunData crossRun = saveData.CrossRun;
@@ -82,5 +74,18 @@ public class SaveManager : MonoBehaviour
             GetComponent<PlayerDash>().UnlockDash();
 
     }
+    public static string GetSaveFileLocation()
+    {
+        return Path.Combine(Application.persistentDataPath, "saveFile.json");
+    }
 
+    public static SaveData GetSaveFile()
+    {
+        string location = GetSaveFileLocation();
+        if (string.IsNullOrEmpty(location) || !File.Exists(location))
+        {
+            return null;
+        }
+        return JsonUtility.FromJson<SaveData>(File.ReadAllText(location));
+    }
 }

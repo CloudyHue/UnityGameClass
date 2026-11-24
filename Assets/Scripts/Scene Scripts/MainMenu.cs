@@ -9,13 +9,22 @@ public class MainMenu : MonoBehaviour
     [SerializeField] GameObject OptionsMenu;
 
     // The scene the Start button fades into (must be in File > Build Profiles / Build Settings)
-    [SerializeField] string startScene = "MapTesting";
+    public static string StartScene = "Floor 1";
 
     public void OnClickStart()
     {
-        // Fades to black, loads the game, then fades back in
-        SceneTransition.LoadScene(startScene);
+
+        SaveData saveFile = SaveManager.GetSaveFile();
+
+        if (saveFile is null)
+        {
+            SceneTransition.LoadScene(StartScene);
+        } else
+        {
+            SceneTransition.LoadScene(saveFile.CurrentRun.CurrentScene);
+        }
     }
+
 
     public void OnClickExit()
     {
