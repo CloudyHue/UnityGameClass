@@ -1,5 +1,6 @@
 public enum PermanentCardType
 {
     Dash,
-    ChargedAttack
+    ChargedAttack,
+    ReturnToSender
 }

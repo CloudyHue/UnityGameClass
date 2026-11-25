@@ -23,7 +23,8 @@ public class SaveManager : MonoBehaviour
         CrossRunData crossRun = new()
         {
             CanDash = canDash,
-            CanChargeAttack = canChargeAttack
+            CanChargeAttack = canChargeAttack,
+            HasReturnToSender = PlayerParry.HasReturnToSender
         };
 
         string sceneToSave = SceneManager.GetActiveScene().name;
@@ -73,6 +74,7 @@ public class SaveManager : MonoBehaviour
         if (crossRun.CanDash)
             GetComponent<PlayerDash>().UnlockDash();
 
+        PlayerParry.HasReturnToSender = crossRun.HasReturnToSender;
     }
     public static string GetSaveFileLocation()
     {

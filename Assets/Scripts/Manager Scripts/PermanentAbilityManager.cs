@@ -16,6 +16,10 @@ public class PermanentAbilityManager : MonoBehaviour
             case PermanentCardType.ChargedAttack:
                 playerAttack.UnlockChargedAttack();
                 break;
+
+            case PermanentCardType.ReturnToSender:
+                PlayerParry.HasReturnToSender = true;
+                break;
         }
     }
 
