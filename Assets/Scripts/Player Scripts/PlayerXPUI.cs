@@ -1,20 +1,32 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerXPUI : MonoBehaviour
 {
-    private TextMeshProUGUI xpText;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    [SerializeField] private TMP_Text xpText;
+    [SerializeField] private Image xpFill;
+
+    private void OnEnable()
     {
-        xpText = GetComponent<TextMeshProUGUI>();
-        UpdateXPText();
-        PlayerXP.XPChanged += UpdateXPText;
+        PlayerXP.XPChanged += UpdateXPUI;
+        PlayerXP.LevelChanged += UpdateXPUI;
+
+        UpdateXPUI();
     }
 
-    private void UpdateXPText()
+    private void OnDisable()
     {
-        xpText.text = $"Player XP:{System.Math.Round(PlayerStats.Xp)}/{System.Math.Round(PlayerStats.MaxXp)}";
+        PlayerXP.XPChanged -= UpdateXPUI;
+        PlayerXP.LevelChanged -= UpdateXPUI;
     }
 
+    private void UpdateXPUI()
+    {
+        xpText.text = $"{Mathf.RoundToInt(PlayerStats.Xp)}/{Mathf.RoundToInt(PlayerStats.MaxXp)}";
+
+        xpFill.fillAmount = PlayerStats.MaxXp > 0f
+            ? Mathf.Clamp01(PlayerStats.Xp / PlayerStats.MaxXp)
+            : 0f;
+    }
 }

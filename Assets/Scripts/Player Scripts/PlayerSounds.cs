@@ -16,7 +16,7 @@ public class PlayerSounds : MonoBehaviour
 
     [Header("Settings")]
     [SerializeField] private float stepInterval = 0.3f;
-    [SerializeField, Range(0f, 1f)] private float footstepVolume = 0.4f;
+    [SerializeField, Range(0f, 1f)] private float footstepVolume = 0.2f;
     [SerializeField, Range(0f, 1f)] private float volume = 0.9f;
     [SerializeField] private float hurtCooldown = 0.25f; // stops the hurt sound stacking when lots of enemies hit at once
 

@@ -18,6 +18,8 @@ public class SoundManager : MonoBehaviour
     private const float MusicFadeTime = 1f;
     private const float FullVolumeDistance = 4f;   // world sounds closer than this play at full volume
     private const float SilentDistance = 14f;      // and farther than this aren't heard at all
+    private const float SFXVolumeMultiplier = 0.5f;
+    private const float MusicVolumeMultiplier = 0.5f;
 
     private static SoundManager instance;
 
@@ -50,7 +52,7 @@ public class SoundManager : MonoBehaviour
         manager.nextSFXSource = (manager.nextSFXSource + 1) % SFXChannels;
 
         source.clip = clip;
-        source.volume = volume * manager.sfxVolume;
+        source.volume = volume * manager.sfxVolume * SFXVolumeMultiplier;
         source.pitch = basePitch + Random.Range(-pitchVariation, pitchVariation);
         source.time = Mathf.Clamp(startTime, 0f, clip.length - 0.01f);
         source.Play();
@@ -121,7 +123,7 @@ public class SoundManager : MonoBehaviour
         // Change the song's volume right away, unless it's in the middle of fading
         if (manager.musicFade == null)
         {
-            manager.musicSource.volume = manager.musicVolume;
+            manager.musicSource.volume = manager.musicVolume * MusicVolumeMultiplier;
         }
     }
 
@@ -171,7 +173,7 @@ public class SoundManager : MonoBehaviour
         // Fade the old song out
         if (musicSource.isPlaying)
         {
-            yield return FadeMusic(musicSource.volume, 0f);
+            yield return FadeMusic(0f, musicVolume * MusicVolumeMultiplier);
             musicSource.Stop();
         }
 

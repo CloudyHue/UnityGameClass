@@ -1,6 +1,7 @@
 using System.Collections;
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
 {
@@ -11,6 +12,13 @@ public class PlayerHealth : MonoBehaviour
 
     [SerializeField] TMP_Text healthText;
     [SerializeField] TMP_Text defenseText;
+
+    [SerializeField] private Image healthFill;
+    [SerializeField] private Image armorFill;
+
+    [SerializeField, Range(0f, 1f)] private float healthFillMax = 0.78f;
+    [SerializeField, Range(0f, 1f)] private float armorFillMax = 0.62f;
+
     [SerializeField] private GameObject deathUI;
 
     [Header("Hit Feedback")]
@@ -160,11 +168,25 @@ public class PlayerHealth : MonoBehaviour
 
     public void UpdateHealthText()
     {
-        healthText.text = "Player HP: " + Mathf.RoundToInt(health) + " / " + Mathf.RoundToInt(PlayerStats.MaxHealth);
+        healthText.text = $"{Mathf.RoundToInt(health)}/{Mathf.RoundToInt(PlayerStats.MaxHealth)}";
+
+        if (healthFill != null)
+        {
+            healthFill.fillAmount = PlayerStats.MaxHealth > 0f
+                ? Mathf.Clamp01(health / PlayerStats.MaxHealth) * healthFillMax
+                : 0f;
+        }
     }
 
     public void UpdateDefenseText()
     {
-        defenseText.text = "Player DP: " + Mathf.RoundToInt(defense) + " / " + Mathf.RoundToInt(PlayerStats.MaxDefense);
+        defenseText.text = $"{Mathf.RoundToInt(defense)}/{Mathf.RoundToInt(PlayerStats.MaxDefense)}";
+
+        if (armorFill != null)
+        {
+            armorFill.fillAmount = PlayerStats.MaxDefense > 0f
+                ? Mathf.Clamp01(defense / PlayerStats.MaxDefense) * armorFillMax
+                : 0f;
+        }
     }
 }

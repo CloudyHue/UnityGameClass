@@ -66,7 +66,6 @@ public class SaveManager : MonoBehaviour
 
         RunData currentRun = saveData.CurrentRun;
 
-        transform.position = currentRun.PlayerPosition;
         if (loadPlayerPosition)
         {
             transform.position = currentRun.PlayerPosition;
