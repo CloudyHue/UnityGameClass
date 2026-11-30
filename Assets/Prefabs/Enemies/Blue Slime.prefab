@@ -28,6 +28,10 @@ PrefabInstance:
       propertyPath: m_Color.r
       value: 0.35
       objectReference: {fileID: 0}
+    - target: {fileID: 3534376998950473157, guid: 4cef43fa7e85b134e82a201f99610c43, type: 3}
+      propertyPath: m_SortingOrder
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 3989983944090025781, guid: 4cef43fa7e85b134e82a201f99610c43, type: 3}
       propertyPath: SlimePrefab
       value: 
