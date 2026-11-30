@@ -6,6 +6,7 @@ using UnityEngine.InputSystem;
 public class PlayerParry : MonoBehaviour
 {
     [SerializeField] private float parryRange = 1.5f;
+    public static bool HasReturnToSender = false;
 
     [SerializeField, Range(1f, 360f)]
     private float parryAngle = 180f;

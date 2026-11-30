@@ -45,14 +45,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   boidPrefab: {fileID: 5261196456972397940, guid: 785013ecb1ed5524c8b61c5fabb8f115, type: 3}
-  boidCount: 70
-  spawnRadius: 5
-  neighborDistance: 3
-  separationDistance: 0.5
-  separationWeight: 2
+  boidCount: 12
+  spawnRadius: 9
+  neighborDistance: 10
+  separationDistance: 6
+  separationWeight: 3
   alignmentWeight: 1
   cohesionWeight: 1
-  speed: 2
+  speed: 5
   turnSpeed: 180
   target: {fileID: 0}
   targetWeight: 1
