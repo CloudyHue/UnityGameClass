@@ -67,7 +67,8 @@ public static class PlayerStats
         AttackDegrees = data.AttackDegrees;
         Level = data.Level;
         MaxXp = data.MaxXp;
-        Xp = data.Xp;
+        Xp = 0;
+        PlayerXP.AwardXP(data.Xp);
     }
 
 }
