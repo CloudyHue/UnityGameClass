@@ -611,6 +611,7 @@ GameObject:
   - component: {fileID: 222364855}
   - component: {fileID: 222364854}
   - component: {fileID: 222364853}
+  - component: {fileID: 222364856}
   m_Layer: 0
   m_Name: Pipe Pour
   m_TagString: Untagged
@@ -715,7 +716,6 @@ Transform:
   - {fileID: 1711836620}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-<<<<<<< Updated upstream
 --- !u!82 &222364856
 AudioSource:
   m_ObjectHideFlags: 0
@@ -813,8 +813,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-=======
->>>>>>> Stashed changes
 --- !u!1 &222948802
 GameObject:
   m_ObjectHideFlags: 0
@@ -5996,7 +5994,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1124377855}
   m_CullTransparentMesh: 1
-<<<<<<< Updated upstream
 --- !u!1 &1205001385
 GameObject:
   m_ObjectHideFlags: 0
@@ -6126,8 +6123,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-=======
->>>>>>> Stashed changes
 --- !u!1 &1232586868
 GameObject:
   m_ObjectHideFlags: 0
@@ -8009,8 +8004,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
-<<<<<<< Updated upstream
-=======
 --- !u!1 &1542130706
 GameObject:
   m_ObjectHideFlags: 0
@@ -8125,18 +8118,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &1562454019 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2100440118518152514, guid: ac17d2b50798c554e8cbacee0033a36c, type: 3}
-  m_PrefabInstance: {fileID: 486973380}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
->>>>>>> Stashed changes
 --- !u!1 &1651013567
 GameObject:
   m_ObjectHideFlags: 0
@@ -8322,9 +8303,6 @@ Transform:
   - {fileID: 2070277455}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-<<<<<<< Updated upstream
---- !u!114 &1718218251 stripped
-=======
 --- !u!1 &1711836619
 GameObject:
   m_ObjectHideFlags: 0
@@ -8439,47 +8417,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!1 &1740696221
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1740696222}
-  - component: {fileID: 1740696225}
-  - component: {fileID: 1740696224}
-  - component: {fileID: 1740696223}
-  m_Layer: 5
-  m_Name: Button
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &1740696222
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1740696221}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.775, y: 0.85, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1790656424}
-  m_Father: {fileID: 1336774757}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -452.1, y: 217}
-  m_SizeDelta: {x: 160, y: 30}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1740696223
->>>>>>> Stashed changes
+--- !u!114 &1718218251 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6016164225819931888, guid: a2673270094a24e41a907eb3588fe05f, type: 3}
   m_PrefabInstance: {fileID: 250281091}
@@ -9054,6 +8992,7 @@ GameObject:
   - component: {fileID: 1812348614}
   - component: {fileID: 1812348613}
   - component: {fileID: 1812348612}
+  - component: {fileID: 1812348615}
   m_Layer: 0
   m_Name: Pipe Pour
   m_TagString: Untagged
@@ -9158,7 +9097,6 @@ Transform:
   - {fileID: 1542130707}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-<<<<<<< Updated upstream
 --- !u!82 &1812348615
 AudioSource:
   m_ObjectHideFlags: 0
@@ -9256,8 +9194,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-=======
->>>>>>> Stashed changes
 --- !u!1 &1905784439
 GameObject:
   m_ObjectHideFlags: 0
@@ -10586,3 +10522,4 @@ SceneRoots:
   - {fileID: 782803092}
   - {fileID: 1073846728}
   - {fileID: 394611734}
+  - {fileID: 1205001387}

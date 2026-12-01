@@ -3021,6 +3021,7 @@ GameObject:
   - component: {fileID: 511948832}
   - component: {fileID: 511948831}
   - component: {fileID: 511948830}
+  - component: {fileID: 511948833}
   m_Layer: 0
   m_Name: Waterfall
   m_TagString: Untagged
@@ -3124,7 +3125,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-<<<<<<< Updated upstream
 --- !u!82 &511948833
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3222,8 +3222,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-=======
->>>>>>> Stashed changes
 --- !u!1001 &586651418
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3379,6 +3377,7 @@ GameObject:
   - component: {fileID: 597764259}
   - component: {fileID: 597764258}
   - component: {fileID: 597764257}
+  - component: {fileID: 597764260}
   m_Layer: 0
   m_Name: Waterfall
   m_TagString: Untagged
@@ -3482,7 +3481,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-<<<<<<< Updated upstream
 --- !u!82 &597764260
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3580,8 +3578,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-=======
->>>>>>> Stashed changes
 --- !u!1 &615753812
 GameObject:
   m_ObjectHideFlags: 0
@@ -6781,108 +6777,7 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
-<<<<<<< Updated upstream
---- !u!82 &1205001386
-AudioSource:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1205001385}
-  m_Enabled: 1
-  serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
-  m_audioClip: {fileID: 0}
-  m_Resource: {fileID: 8300000, guid: 11404ac0fafb7473cb0805c542e39c4e, type: 3}
-  m_PlayOnAwake: 1
-  m_Volume: 0.109
-  m_Pitch: 1
-  Loop: 1
-  Mute: 0
-  Spatialize: 0
-  SpatializePostEffects: 0
-  Priority: 128
-  DopplerLevel: 0
-  MinDistance: 10.307764
-  MaxDistance: 17.20465
-  Pan2D: 0
-  rolloffMode: 1
-  BypassEffects: 0
-  BypassListenerEffects: 0
-  BypassReverbZones: 0
-  rolloffCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    - serializedVersion: 3
-      time: 1
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  panLevelCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  spreadCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 0
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
-  reverbZoneMixCustomCurve:
-    serializedVersion: 2
-    m_Curve:
-    - serializedVersion: 3
-      time: 0
-      value: 1
-      inSlope: 0
-      outSlope: 0
-      tangentMode: 0
-      weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
---- !u!4 &1205001387
-=======
 --- !u!4 &1271771583
->>>>>>> Stashed changes
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -6897,7 +6792,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1500333998}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-<<<<<<< Updated upstream
 --- !u!114 &1237467876 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5038524038640632370, guid: a2673270094a24e41a907eb3588fe05f, type: 3}
@@ -6909,7 +6803,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-=======
 --- !u!212 &1271771584
 SpriteRenderer:
   serializedVersion: 2
@@ -6969,7 +6862,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
->>>>>>> Stashed changes
 --- !u!1 &1296659998
 GameObject:
   m_ObjectHideFlags: 0
@@ -9780,7 +9672,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8429790319174101648, guid: 614fecd95b3cd43448dc60ab9fff6cdc, type: 3}
   m_PrefabInstance: {fileID: 1627352899}
   m_PrefabAsset: {fileID: 0}
-<<<<<<< Updated upstream
 --- !u!114 &1643498755 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1676818727770575708, guid: a2673270094a24e41a907eb3588fe05f, type: 3}
@@ -9792,7 +9683,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-=======
 --- !u!1 &1646299700
 GameObject:
   m_ObjectHideFlags: 0
@@ -9975,7 +9865,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
->>>>>>> Stashed changes
 --- !u!1 &1702126756
 GameObject:
   m_ObjectHideFlags: 0
