@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: Lava Bubble 1
+  m_EditorClassIdentifier: Unity.2D.Tilemap.Extras::UnityEngine.Tilemaps.AnimatedTile
+  m_AnimatedSprites:
+  - {fileID: 3325087078460574221, guid: 2de0e3b7fc8f949a6be1dec0df273adb, type: 3}
+  - {fileID: -2708712640802543259, guid: 2de0e3b7fc8f949a6be1dec0df273adb, type: 3}
+  - {fileID: 6162664241136700092, guid: 2de0e3b7fc8f949a6be1dec0df273adb, type: 3}
+  - {fileID: 6611517788709857079, guid: 2de0e3b7fc8f949a6be1dec0df273adb, type: 3}
+  - {fileID: 6608967559178904966, guid: 2de0e3b7fc8f949a6be1dec0df273adb, type: 3}
+  - {fileID: 5291644118792027195, guid: 2de0e3b7fc8f949a6be1dec0df273adb, type: 3}
+  - {fileID: -4040184887711141582, guid: 2de0e3b7fc8f949a6be1dec0df273adb, type: 3}
+  - {fileID: -2938159567156404435, guid: 2de0e3b7fc8f949a6be1dec0df273adb, type: 3}
+  m_MinSpeed: 6
+  m_MaxSpeed: 9
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 2
+  m_TileAnimationFlags: 0
