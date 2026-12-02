@@ -7,12 +7,21 @@ using UnityEngine.SceneManagement;
 [RequireComponent(typeof(PlayerDash))]
 public class SaveManager : MonoBehaviour
 {
+    public static bool ShouldLoadSave = true;
+    public static bool HasLoadedSave = false;
+
+
     private string saveFilePath;
 
     void Start()
     {
         saveFilePath = GetSaveFileLocation();
-        LoadGame();
+
+        if (ShouldLoadSave)
+        {
+            LoadGame();
+            ShouldLoadSave = false;
+        }
     }
 
     public void SaveGame(bool EndingPlayerRun = false)
@@ -35,7 +44,8 @@ public class SaveManager : MonoBehaviour
             sceneToSave = MainMenu.StartScene;
 
         }
-
+        Debug.Log("GAME OVER RESET: HP = " + PlayerStats.CurrentHealth +
+          " DEFENSE = " + PlayerStats.CurrentDefense);
         RunData runData = new()
         {
             PlayerStats = PlayerStats.GetSaveData(),
@@ -49,13 +59,18 @@ public class SaveManager : MonoBehaviour
         };
 
         File.WriteAllText(saveFilePath, JsonUtility.ToJson(saveData));
+        Debug.Log("GAME OVER SAVE COMPLETE");
+
     }
 
     public void LoadGame()
     {
+        HasLoadedSave = false;
+
         if (!File.Exists(saveFilePath))
         {
             Debug.Log("No save file found.");
+            HasLoadedSave = true;
             return;
         }
 
@@ -75,6 +90,8 @@ public class SaveManager : MonoBehaviour
             GetComponent<PlayerDash>().UnlockDash();
 
         PlayerParry.HasReturnToSender = crossRun.HasReturnToSender;
+        HasLoadedSave = true;
+
     }
     public static string GetSaveFileLocation()
     {

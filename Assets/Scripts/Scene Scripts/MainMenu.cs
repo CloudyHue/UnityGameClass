@@ -13,7 +13,7 @@ public class MainMenu : MonoBehaviour
 
     public void OnClickStart()
     {
-
+        SaveManager.ShouldLoadSave = true;  
         SaveData saveFile = SaveManager.GetSaveFile();
 
         if (saveFile is null)

@@ -4,6 +4,8 @@ using UnityEngine;
 public static class PlayerStats 
 {
     public static float MaxHealth = 100f;
+    public static float CurrentHealth = 100f;
+    public static float CurrentDefense = 100f;
     public static float SlashDamage = 10f;
     public static float AttackSpeed = 2f;
     public static float MoveSpeed = 5f;
@@ -22,7 +24,9 @@ public static class PlayerStats
     public static void ResetStats()
     {
         MaxHealth = 100f;
+        CurrentHealth = MaxHealth;
         MaxDefense = 100f;
+        CurrentDefense = MaxDefense;
         SlashDamage = 10f;
         AttackSpeed = 2f;
         MoveSpeed = 5f;
@@ -42,6 +46,8 @@ public static class PlayerStats
             MaxHealth = MaxHealth,
             SlashDamage = SlashDamage,
             AttackSpeed = AttackSpeed,
+            CurrentHealth = CurrentHealth,
+            CurrentDefense = CurrentDefense,
             MoveSpeed = MoveSpeed,
             MaxDefense = MaxDefense,
             AttackHitboxDuration = AttackHitboxDuration,
@@ -58,6 +64,8 @@ public static class PlayerStats
     {
         MaxHealth = data.MaxHealth;
         SlashDamage = data.SlashDamage;
+        CurrentHealth = data.CurrentHealth;
+        CurrentDefense = data.CurrentDefense;
         AttackSpeed = data.AttackSpeed;
         MoveSpeed = data.MoveSpeed;
         MaxDefense = data.MaxDefense;
@@ -77,6 +85,8 @@ public static class PlayerStats
 public class PlayerStatsSaveData
 {
     public float MaxHealth;
+    public float CurrentHealth;
+    public float CurrentDefense;
     public float SlashDamage;
     public float AttackSpeed;
     public float MoveSpeed;
