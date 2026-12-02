@@ -41,6 +41,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Game/Floor 5.unity
     guid: 867f85485629146078134cdb6a4cad1f
+  - enabled: 1
+    path: Assets/Scenes/Game/Floor 7.unity
+    guid: e1c53c4018a3c455bbb5635a8200aea2
+  - enabled: 1
+    path: Assets/Scenes/Game/Floor 8.unity
+    guid: ea083ac27b05346a49f418d3dea18baa
+  - enabled: 1
+    path: Assets/Scenes/Game/Floor 9.unity
+    guid: a0332ee65e101496f8b7222acf5a2e33
+  - enabled: 1
+    path: Assets/Scenes/Game/Floor 10.unity
+    guid: 919fd90ac3d6c4269bc1abc2cb0b74e4
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0
