@@ -1162,10 +1162,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
   health: 100
   defense: 100
-  healthText: {fileID: 1562454019}
-  defenseText: {fileID: 929945677}
-  healthFill: {fileID: 0}
-  armorFill: {fileID: 0}
+  healthText: {fileID: 1661132356}
+  defenseText: {fileID: 689155817}
+  healthFill: {fileID: 1465004117}
+  armorFill: {fileID: 469951854}
   healthFillMax: 0.78
   armorFillMax: 0.62
   deathUI: {fileID: 1728332978}
@@ -2659,6 +2659,17 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &469951854 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1676818727770575708, guid: a2673270094a24e41a907eb3588fe05f, type: 3}
+  m_PrefabInstance: {fileID: 169360631}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &475083065
 GameObject:
   m_ObjectHideFlags: 0
@@ -3672,6 +3683,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 683976275}
   m_CullTransparentMesh: 1
+--- !u!114 &689155817 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1638821139848379802, guid: a2673270094a24e41a907eb3588fe05f, type: 3}
+  m_PrefabInstance: {fileID: 169360631}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1001 &689885468
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6455,17 +6477,6 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 4729592946901914265, guid: 161952dbfa82d3248953f0bb0e699ac6, type: 3}
   m_PrefabInstance: {fileID: 982711167}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &929945677 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1159140595181423739, guid: 161952dbfa82d3248953f0bb0e699ac6, type: 3}
-  m_PrefabInstance: {fileID: 982711167}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &945953382
 GameObject:
   m_ObjectHideFlags: 0
@@ -9460,6 +9471,17 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!114 &1465004117 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5038524038640632370, guid: a2673270094a24e41a907eb3588fe05f, type: 3}
+  m_PrefabInstance: {fileID: 169360631}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1 &1523257235
 GameObject:
   m_ObjectHideFlags: 0
@@ -9796,17 +9818,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1553635995}
   m_CullTransparentMesh: 1
---- !u!114 &1562454019 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2100440118518152514, guid: ac17d2b50798c554e8cbacee0033a36c, type: 3}
-  m_PrefabInstance: {fileID: 486973380}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1572146114
 GameObject:
   m_ObjectHideFlags: 0
@@ -10064,6 +10075,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7298557936456306743, guid: 05f42e94272094e0e970592a6473d0f7, type: 3}
   m_PrefabInstance: {fileID: 1626220604}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1661132356 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6016164225819931888, guid: a2673270094a24e41a907eb3588fe05f, type: 3}
+  m_PrefabInstance: {fileID: 169360631}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.TextMeshPro::TMPro.TextMeshProUGUI
 --- !u!1 &1675701973
 GameObject:
   m_ObjectHideFlags: 0
@@ -12474,10 +12496,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.CanvasScaler
-  m_UiScaleMode: 0
+  m_UiScaleMode: 1
   m_ReferencePixelsPerUnit: 100
   m_ScaleFactor: 1
-  m_ReferenceResolution: {x: 800, y: 600}
+  m_ReferenceResolution: {x: 1280, y: 720}
   m_ScreenMatchMode: 0
   m_MatchWidthOrHeight: 0
   m_PhysicalUnit: 3
