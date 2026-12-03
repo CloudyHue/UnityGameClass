@@ -22,6 +22,18 @@ public class SaveManager : MonoBehaviour
             LoadGame();
             ShouldLoadSave = false;
         }
+
+        SaveData saveData = GetSaveFile();
+
+        CrossRunData crossRun = saveData.CrossRun;
+
+        if (crossRun.CanChargeAttack)
+            GetComponent<PlayerAttack>().UnlockChargedAttack();
+
+        if (crossRun.CanDash)
+            GetComponent<PlayerDash>().UnlockDash();
+
+        PlayerParry.HasReturnToSender = crossRun.HasReturnToSender;
     }
 
     public void SaveGame(bool EndingPlayerRun = false)
@@ -44,8 +56,7 @@ public class SaveManager : MonoBehaviour
             sceneToSave = MainMenu.StartScene;
 
         }
-        Debug.Log("GAME OVER RESET: HP = " + PlayerStats.CurrentHealth +
-          " DEFENSE = " + PlayerStats.CurrentDefense);
+
         RunData runData = new()
         {
             PlayerStats = PlayerStats.GetSaveData(),
@@ -59,7 +70,6 @@ public class SaveManager : MonoBehaviour
         };
 
         File.WriteAllText(saveFilePath, JsonUtility.ToJson(saveData));
-        Debug.Log("GAME OVER SAVE COMPLETE");
 
     }
 
@@ -69,7 +79,6 @@ public class SaveManager : MonoBehaviour
 
         if (!File.Exists(saveFilePath))
         {
-            Debug.Log("No save file found.");
             HasLoadedSave = true;
             return;
         }
@@ -81,15 +90,6 @@ public class SaveManager : MonoBehaviour
 
         PlayerStats.LoadSaveData(currentRun.PlayerStats);
 
-        CrossRunData crossRun = saveData.CrossRun;
-
-        if (crossRun.CanChargeAttack)
-            GetComponent<PlayerAttack>().UnlockChargedAttack();
-
-        if (crossRun.CanDash)
-            GetComponent<PlayerDash>().UnlockDash();
-
-        PlayerParry.HasReturnToSender = crossRun.HasReturnToSender;
         HasLoadedSave = true;
 
     }
