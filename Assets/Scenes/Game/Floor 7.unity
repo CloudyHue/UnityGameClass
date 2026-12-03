@@ -5650,7 +5650,7 @@ Tilemap:
       - {fileID: 4589910362074401428, guid: 933cdb8d0d1244a0899358fdfc085f12, type: 3}
       - {fileID: 3605889221922257131, guid: 933cdb8d0d1244a0899358fdfc085f12, type: 3}
       - {fileID: -2688416908870144833, guid: 933cdb8d0d1244a0899358fdfc085f12, type: 3}
-      m_AnimationSpeed: 8.700377
+      m_AnimationSpeed: 6.5600243
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 15, y: -9, z: 0}
@@ -5665,7 +5665,7 @@ Tilemap:
       - {fileID: 8631508738923817994, guid: 6211048e533e9471ba958163b7117e80, type: 3}
       - {fileID: -1500990288358678052, guid: 6211048e533e9471ba958163b7117e80, type: 3}
       - {fileID: -7691823376176109740, guid: 6211048e533e9471ba958163b7117e80, type: 3}
-      m_AnimationSpeed: 8.449196
+      m_AnimationSpeed: 7.937641
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -1, y: 5, z: 0}
@@ -5678,7 +5678,7 @@ Tilemap:
       - {fileID: 8480323980146336282, guid: a38f25e79168a408f88f2ed8a165c311, type: 3}
       - {fileID: -4161476620174349593, guid: a38f25e79168a408f88f2ed8a165c311, type: 3}
       - {fileID: -50150009552170980, guid: a38f25e79168a408f88f2ed8a165c311, type: 3}
-      m_AnimationSpeed: 7.9630356
+      m_AnimationSpeed: 8.87164
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 1, y: 5, z: 0}
@@ -5693,7 +5693,7 @@ Tilemap:
       - {fileID: 4589910362074401428, guid: 933cdb8d0d1244a0899358fdfc085f12, type: 3}
       - {fileID: 3605889221922257131, guid: 933cdb8d0d1244a0899358fdfc085f12, type: 3}
       - {fileID: -2688416908870144833, guid: 933cdb8d0d1244a0899358fdfc085f12, type: 3}
-      m_AnimationSpeed: 7.274518
+      m_AnimationSpeed: 7.223261
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 1, y: 6, z: 0}
@@ -5708,7 +5708,7 @@ Tilemap:
       - {fileID: -1537400771791052793, guid: eb91c62eae16a4a969f05439acfda4c3, type: 3}
       - {fileID: -9079456782774633479, guid: eb91c62eae16a4a969f05439acfda4c3, type: 3}
       - {fileID: -8281778494536356161, guid: eb91c62eae16a4a969f05439acfda4c3, type: 3}
-      m_AnimationSpeed: 8.778746
+      m_AnimationSpeed: 8.422545
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -11, y: 9, z: 0}
@@ -5723,7 +5723,7 @@ Tilemap:
       - {fileID: -1537400771791052793, guid: eb91c62eae16a4a969f05439acfda4c3, type: 3}
       - {fileID: -9079456782774633479, guid: eb91c62eae16a4a969f05439acfda4c3, type: 3}
       - {fileID: -8281778494536356161, guid: eb91c62eae16a4a969f05439acfda4c3, type: 3}
-      m_AnimationSpeed: 7.3971653
+      m_AnimationSpeed: 6.7117796
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 10, y: 9, z: 0}
@@ -5736,7 +5736,7 @@ Tilemap:
       - {fileID: 8480323980146336282, guid: a38f25e79168a408f88f2ed8a165c311, type: 3}
       - {fileID: -4161476620174349593, guid: a38f25e79168a408f88f2ed8a165c311, type: 3}
       - {fileID: -50150009552170980, guid: a38f25e79168a408f88f2ed8a165c311, type: 3}
-      m_AnimationSpeed: 8.346731
+      m_AnimationSpeed: 6.567094
       m_AnimationTimeOffset: 0
       m_Flags: 0
   m_TileAssetArray:
@@ -6809,6 +6809,67 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 398469354}
   m_CullTransparentMesh: 1
+--- !u!1001 &408726577
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1964925203992452176, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_Name
+      value: Breakable Vase Brown
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 9.74
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -26.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6231817809036139852, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: dropPrefab
+      value: 
+      objectReference: {fileID: 4981698418795486180, guid: efc2b07dfa6f8f5499c5602788ffa6c1, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
 --- !u!114 &428955169 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6016164225819931888, guid: a2673270094a24e41a907eb3588fe05f, type: 3}
@@ -10350,6 +10411,67 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.8, y: 1.8}
   m_EdgeRadius: 0
+--- !u!1001 &735666762
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1964925203992452176, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_Name
+      value: Breakable Vase Brown (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 9.74
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -24.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6231817809036139852, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: dropPrefab
+      value: 
+      objectReference: {fileID: 8206688759820872485, guid: 1e78fa2626cb3944984cce6e8193d29f, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
 --- !u!1 &745649298
 GameObject:
   m_ObjectHideFlags: 0
@@ -32490,6 +32612,67 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 516373253913807205, guid: 5bbb41ec48028b340b3ac40c5b3c5d38, type: 3}
   m_PrefabInstance: {fileID: 1806133735}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1807215948
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1964925203992452176, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_Name
+      value: Breakable Vase Brown (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 9.74
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -23.29
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6231817809036139852, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: dropPrefab
+      value: 
+      objectReference: {fileID: 8206688759820872485, guid: 1e78fa2626cb3944984cce6e8193d29f, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
 --- !u!1 &1871137062
 GameObject:
   m_ObjectHideFlags: 0
@@ -36356,3 +36539,6 @@ SceneRoots:
   - {fileID: 290866994}
   - {fileID: 47868931}
   - {fileID: 458794110}
+  - {fileID: 408726577}
+  - {fileID: 735666762}
+  - {fileID: 1807215948}

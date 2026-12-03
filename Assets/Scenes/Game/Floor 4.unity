@@ -396,6 +396,67 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 7298557936456306743, guid: 05f42e94272094e0e970592a6473d0f7, type: 3}
   m_PrefabInstance: {fileID: 100610853}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &127458433
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1964925203992452176, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_Name
+      value: Breakable Vase Brown
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.809529
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.72788084
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6231817809036139852, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
+      propertyPath: dropPrefab
+      value: 
+      objectReference: {fileID: 4981698418795486180, guid: efc2b07dfa6f8f5499c5602788ffa6c1, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
 --- !u!1001 &136027955
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -6269,6 +6330,67 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 1
+--- !u!1001 &857089216
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5734162583792410479, guid: dab3ada102e2c486f89a5ec71ed57b0b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.8155265
+      objectReference: {fileID: 0}
+    - target: {fileID: 5734162583792410479, guid: dab3ada102e2c486f89a5ec71ed57b0b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -2.1325965
+      objectReference: {fileID: 0}
+    - target: {fileID: 5734162583792410479, guid: dab3ada102e2c486f89a5ec71ed57b0b, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5734162583792410479, guid: dab3ada102e2c486f89a5ec71ed57b0b, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5734162583792410479, guid: dab3ada102e2c486f89a5ec71ed57b0b, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5734162583792410479, guid: dab3ada102e2c486f89a5ec71ed57b0b, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5734162583792410479, guid: dab3ada102e2c486f89a5ec71ed57b0b, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5734162583792410479, guid: dab3ada102e2c486f89a5ec71ed57b0b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5734162583792410479, guid: dab3ada102e2c486f89a5ec71ed57b0b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5734162583792410479, guid: dab3ada102e2c486f89a5ec71ed57b0b, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7998185974085076722, guid: dab3ada102e2c486f89a5ec71ed57b0b, type: 3}
+      propertyPath: m_Name
+      value: Breakable Vase Blue
+      objectReference: {fileID: 0}
+    - target: {fileID: 8426446622131712790, guid: dab3ada102e2c486f89a5ec71ed57b0b, type: 3}
+      propertyPath: dropPrefab
+      value: 
+      objectReference: {fileID: 8206688759820872485, guid: 1e78fa2626cb3944984cce6e8193d29f, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: dab3ada102e2c486f89a5ec71ed57b0b, type: 3}
 --- !u!1001 &873949604
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -12170,7 +12292,7 @@ Tilemap:
       - {fileID: 4172937665975041485, guid: 54d7f566d61134ca7b914dfee15e1dcb, type: 3}
       - {fileID: -1965256973451300585, guid: 54d7f566d61134ca7b914dfee15e1dcb, type: 3}
       - {fileID: -2674652831777614601, guid: 54d7f566d61134ca7b914dfee15e1dcb, type: 3}
-      m_AnimationSpeed: 10
+      m_AnimationSpeed: 10.000001
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 8, y: 1, z: 0}
@@ -12673,3 +12795,5 @@ SceneRoots:
   - {fileID: 2037424850}
   - {fileID: 2061610510}
   - {fileID: 825265245}
+  - {fileID: 857089216}
+  - {fileID: 127458433}
