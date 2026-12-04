@@ -5,13 +5,14 @@ using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
 {
-    public float health;
-    public float defense;
+    private float health;
+    private float defense;
 
     public bool IsDead { get; private set; }
 
     [SerializeField] TMP_Text healthText;
     [SerializeField] TMP_Text defenseText;
+    private bool isInitialized = false;
 
     [SerializeField] private Image healthFill;
     [SerializeField] private Image armorFill;
@@ -35,68 +36,68 @@ public class PlayerHealth : MonoBehaviour
         health = PlayerStats.CurrentHealth;
         defense = PlayerStats.CurrentDefense;
 
-        deathUI.SetActive(false);
+        IsDead = false;
 
-        SaveCurrentHealthAndDefense();
+        deathUI.SetActive(false);
 
         UpdateHealthText();
         UpdateDefenseText();
+
+        isInitialized = true;
     }
 
     void Update()
     {
-        if (!IsDead)
-        {
-            RegenHealth(PlayerStats.HealthRegen);
-        }
+        if (!isInitialized || IsDead)
+            return;
+
+        RegenHealth(PlayerStats.HealthRegen);
     }
 
     public void FullHeal()
     {
+        if (!isInitialized)
+            return;
+
         health = PlayerStats.MaxHealth;
-        SaveCurrentHealthAndDefense();
+
+        SaveCurrentHealth();
         UpdateHealthText();
     }
 
     public void AddHealth(float amount)
     {
-        if ((health + amount) > PlayerStats.MaxHealth)
-        {
-            health = PlayerStats.MaxHealth;
-        }
-        else
-        {
-            health += amount;
-        }
-        SaveCurrentHealthAndDefense();
+        if (!isInitialized || IsDead)
+            return;
+
+        health = Mathf.Min(health + amount, PlayerStats.MaxHealth);
+
+        SaveCurrentHealth();
         UpdateHealthText();
     }
 
     public void AddDefense(float amount)
     {
-        if ((defense + amount) > PlayerStats.MaxDefense)
-        {
-            defense = PlayerStats.MaxDefense;
-        }
-        else
-        {
-            defense += amount;
-        }
-        SaveCurrentHealthAndDefense();
+        if (!isInitialized || IsDead)
+            return;
 
+        defense = Mathf.Min(defense + amount, PlayerStats.MaxDefense);
+
+        SaveCurrentDefense();
         UpdateDefenseText();
     }
 
     public void TakeDamage(float amount)
     {
-        if (IsDead)
+        if (!isInitialized || IsDead)
             return;
+
         PlayerSounds sounds = GetComponent<PlayerSounds>();
         if (sounds != null) sounds.PlayHurt();
 
         FlashRed();
 
-        float healthAmount = (1 / 3f) * amount;
+        float healthAmount = (1f / 3f) * amount;
         float defenseAmount = amount - healthAmount;
 
         defense -= defenseAmount;
@@ -132,40 +133,31 @@ public class PlayerHealth : MonoBehaviour
         GetComponent<SaveManager>().SaveGame(true);
 
         Time.timeScale = 0f;
-
-        Debug.Log("Player died");
     }
 
     public void RegenHealth(float healthRegen)
     {
-        if (health < PlayerStats.MaxHealth)
-        {
-            health += healthRegen * Time.deltaTime;
-            SaveCurrentHealthAndDefense();
-            UpdateHealthText();
-        }
-        else if (health > PlayerStats.MaxHealth)
-        {
-            health = PlayerStats.MaxHealth;
-            SaveCurrentHealthAndDefense();
-            UpdateHealthText();
-        }
-        else
-        {
+        if (!isInitialized || IsDead)
             return;
-        }
+
+        if (health >= PlayerStats.MaxHealth)
+            return;
+
+        health += healthRegen * Time.deltaTime;
+        health = Mathf.Min(health, PlayerStats.MaxHealth);
+
+        SaveCurrentHealth();
+        UpdateHealthText();
     }
+
     private void FlashRed()
     {
         if (playerSprite == null)
-        {
             return;
-        }
 
         if (flashRoutine != null)
-        {
             StopCoroutine(flashRoutine);
-        }
+
         flashRoutine = StartCoroutine(FlashRoutine());
     }
 
@@ -201,9 +193,19 @@ public class PlayerHealth : MonoBehaviour
         }
     }
 
-    private void SaveCurrentHealthAndDefense()
+    private void SaveCurrentHealth()
     {
         PlayerStats.CurrentHealth = health;
+    }
+
+    private void SaveCurrentDefense()
+    {
         PlayerStats.CurrentDefense = defense;
+    }
+
+    private void SaveCurrentHealthAndDefense()
+    {
+        SaveCurrentHealth();
+        SaveCurrentDefense();
     }
 }
