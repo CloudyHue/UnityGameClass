@@ -6,16 +6,10 @@ public class PlayerXP : MonoBehaviour
     public static event Action XPChanged;
     public static event Action<float> GivePlayerXP;
     public static event Action LevelChanged;
-    public static PlayerXP Instance;
 
     [SerializeField] private CardManager cardManager;
     private bool waitingForCardSelection = false;
     private float pendingXP = 0f;   
-
-    private void Awake()
-    {
-        Instance = this;
-    }
 
     private void OnEnable()
     {
@@ -48,7 +42,7 @@ public class PlayerXP : MonoBehaviour
         }
            
 
-        while (pendingXP + PlayerStats.Xp >= PlayerStats.MaxXp - 0.001f)
+        if (pendingXP + PlayerStats.Xp >= PlayerStats.MaxXp - 0.001f)
         {
             float requiredXP = PlayerStats.MaxXp - PlayerStats.Xp;
 

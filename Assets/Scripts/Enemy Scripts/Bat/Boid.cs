@@ -1,6 +1,6 @@
 
 using UnityEngine;
-
+// 2D Adaptation of the original Boid algorithm from Craig Reynolds
 public class Boid : MonoBehaviour
 {
     public FlockManager manager;

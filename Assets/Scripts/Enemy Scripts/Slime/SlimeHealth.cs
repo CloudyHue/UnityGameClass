@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class SlimeHealth : MonoBehaviour, IAttackble
@@ -31,14 +30,12 @@ public class SlimeHealth : MonoBehaviour, IAttackble
     
     }
 
-
     private float health;
     public bool IsDead = false;
     public void Start()
     {
         health = SlimeStats.MaxHealth * SizeStatModifier;
         transform.localScale = new Vector3(SizeStatModifier, SizeStatModifier, SizeStatModifier);
-
     }
     public void Attack(float amount)
     {
@@ -61,10 +58,6 @@ public class SlimeHealth : MonoBehaviour, IAttackble
             EnemyFeedback feedback = GetComponent<EnemyFeedback>();
             if (feedback != null) feedback.PlayHurt();
         }
-    }
-    public void AddHealth(float amount)
-    {
-        health += amount;
     }
 
     void Die()
@@ -100,8 +93,6 @@ public class SlimeHealth : MonoBehaviour, IAttackble
         IsDead = true;
 
         Destroy(gameObject);
-        PlayerXP.AwardXP(15 * SizeStatModifier);
-
         PlayerXP.AwardXP(15 * SizeStatModifier);
 
         // Play the melt animation first if this slime has EnemyFeedback

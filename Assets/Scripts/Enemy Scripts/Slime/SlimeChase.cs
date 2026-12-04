@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -10,7 +9,7 @@ public class SlimeChase : MonoBehaviour{
 
     private bool touchingPlayer;
 
-    private void Awake()
+    private void Awake() 
     {
         agent = GetComponent<NavMeshAgent>();
         health = GetComponent<SlimeHealth>();

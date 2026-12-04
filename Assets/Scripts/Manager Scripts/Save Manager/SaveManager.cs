@@ -25,6 +25,9 @@ public class SaveManager : MonoBehaviour
 
         SaveData saveData = GetSaveFile();
 
+        if (saveData == null)
+            return;
+
         CrossRunData crossRun = saveData.CrossRun;
 
         if (crossRun.CanChargeAttack)

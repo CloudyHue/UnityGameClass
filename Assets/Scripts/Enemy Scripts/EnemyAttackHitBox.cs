@@ -12,7 +12,7 @@ public class EnemyAttackHitbox : MonoBehaviour
         StartCoroutine(Attack());
     }
 
-    private void OnTriggerEnter2D(UnityEngine.Collider2D collision)
+    private void OnTriggerEnter2D(Collider2D collision)
     {
         if (hasHit) 
         {

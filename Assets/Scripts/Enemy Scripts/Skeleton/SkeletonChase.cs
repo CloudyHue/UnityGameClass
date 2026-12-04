@@ -1,4 +1,3 @@
-using NUnit.Framework;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
@@ -10,8 +9,6 @@ public class SkeletonChase : MonoBehaviour
     public bool canAttack = true;
     private NavMeshAgent agent;
     public bool IsFastSkeletonVariant = false;
-    public bool IsMiniBoss;
-
 
     private void Awake()
     {

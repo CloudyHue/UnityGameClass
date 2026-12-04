@@ -43,11 +43,8 @@ public class MiniBossHealth : MonoBehaviour, IAttackble
     {
         IsDead = true;
         healthBar.gameObject.SetActive(false);
-         PlayerXP.AwardXP(500);
-        Destroy(gameObject);
-
-
         PlayerXP.AwardXP(500);
+        Destroy(gameObject);
 
         EnemyFeedback feedback = GetComponent<EnemyFeedback>();
         if (feedback != null)

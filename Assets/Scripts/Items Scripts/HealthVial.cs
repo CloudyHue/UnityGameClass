@@ -1,21 +1,12 @@
+
 using UnityEngine;
 
-public class HealthVial : MonoBehaviour
+public class HealthVial : Pickup
 {
-
-    private void OnTriggerEnter2D(Collider2D collision)
+    protected override void ApplyEffect(GameObject player)
     {
-        if(!collision.gameObject.CompareTag("Player"))
-        {
-            return;
-        }
+        PlayerHealth health = player.GetComponent<PlayerHealth>();
 
-        PlayerHealth health = collision.gameObject.GetComponent<PlayerHealth>();
-        if (health != null)
-        {
-            health.AddHealth(0.25f * PlayerStats.MaxHealth);
-            Destroy(gameObject);
-        }
+        health.AddHealth(0.25f * PlayerStats.MaxHealth);
     }
-
 }

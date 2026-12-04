@@ -26,7 +26,6 @@ public class FlockManager : MonoBehaviour
     public Transform target;
     public float targetWeight = 1f;
 
-    [HideInInspector]
     public List<Boid> boids = new List<Boid>();
 
     void Start()

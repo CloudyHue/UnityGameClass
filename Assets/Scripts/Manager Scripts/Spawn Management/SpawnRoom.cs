@@ -23,7 +23,7 @@ public class SpawnRoom : MonoBehaviour
     public event Action<int> OnWaveStarted;
     public event Action OnWavesCompleted;
 
-    // static because it is for ALL spawn rooms.
+    // This is a static event because it is for ALL spawn rooms, not just the currently active one.
     public static event Action<SpawnRoom> OnRoomEntered;
 
     public enum SpawnTimingType
@@ -45,10 +45,9 @@ public class SpawnRoom : MonoBehaviour
         }
     }
 
-    public void SwarmSpawn(Vector3 pos)
+    public void EnemySpawn(Vector3 pos)
     {
-        GameObject swarm = Instantiate(SwarmPrefab, pos, Quaternion.identity);
-        
+        Instantiate(SwarmPrefab, pos, Quaternion.identity);
     }
 
     public Vector3 GetNextSpawnPosition()
@@ -130,7 +129,7 @@ public class SpawnRoom : MonoBehaviour
         for (int i = 0; i < numEnemies; i++)
         {
             yield return new WaitForSeconds(TrickleWait);
-            SwarmSpawn(GetNextSpawnPosition());
+            EnemySpawn(GetNextSpawnPosition());
         }
     }
 
@@ -138,7 +137,7 @@ public class SpawnRoom : MonoBehaviour
     {
         for (int i = 0; i < numEnemies; i++)
         {
-            SwarmSpawn(GetNextSpawnPosition());
+            EnemySpawn(GetNextSpawnPosition());
         }
 
         yield break;
@@ -174,6 +173,7 @@ public class SpawnRoom : MonoBehaviour
 
             OnWaveStarted?.Invoke(waveNumber);
 
+            //This requires a function that returns a bool. TrueForAll checks if all enemies are null (destroyed), then the wave is complete.
             yield return new WaitUntil(() =>
                 spawnedEnemies.TrueForAll(enemy => enemy == null)
             );

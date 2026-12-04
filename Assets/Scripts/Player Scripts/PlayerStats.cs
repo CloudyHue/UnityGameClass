@@ -12,15 +12,13 @@ public static class PlayerStats
     public static float MaxDefense = 100f;
 
     public static float AttackHitboxDuration = 0.15f;
-    public static float HealthRegen = 2f;
+    public static float HealthRegen = 1f;
     public static float AttackReach = 1.5f;
     public static float AttackDegrees = 100f;
     public static int Level = 1;
     public static float MaxXp = 100;
     public static float Xp = 0;
 
-    // Resets player stats to their defaults inbetween playtests, this method may be needed later for when a run ends and stats need to be reset
-    //[RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     public static void ResetStats()
     {
         MaxHealth = 100f;

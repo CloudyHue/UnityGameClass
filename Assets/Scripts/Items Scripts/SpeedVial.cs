@@ -1,20 +1,13 @@
 using System.Collections;
 using UnityEngine;
 
-public class SpeedVial : MonoBehaviour
+public class SpeedVial : Pickup
 {
-    private void OnTriggerEnter2D(Collider2D collision)
+    protected override void ApplyEffect(GameObject player)
     {
-        if (!collision.gameObject.CompareTag("Player"))
-        {
-            return;
-        }
 
-        StartCoroutine(SpeedBoost(collision.gameObject));
-
-        Destroy(gameObject);
+        StartCoroutine(SpeedBoost(player));
     }
-
 
     private IEnumerator SpeedBoost(GameObject player)
     {
