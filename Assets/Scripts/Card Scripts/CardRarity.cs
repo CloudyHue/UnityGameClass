@@ -14,5 +14,8 @@ public enum CardStat
     AttackHitboxDuration,
     HealthRegen,
     AttackReach,
-    AttackDegrees
+    AttackDegrees,
+    ArmorOnParry,
+    MaxHealthAndArmor,
+    MaxDefense
 }

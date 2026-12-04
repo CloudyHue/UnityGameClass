@@ -13,7 +13,9 @@ MonoBehaviour:
   m_Name: AttackSpeed
   m_EditorClassIdentifier: Assembly-CSharp::CardData
   cardName: Attack Speed
-  description: Attack Speed +2
+  description: 'Attack Speed +1
+
+'
   cardStat: 2
-  cardValue: 2
+  cardValue: 1
   rarity: 0

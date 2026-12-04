@@ -18,6 +18,7 @@ public static class PlayerStats
     public static int Level = 1;
     public static float MaxXp = 100;
     public static float Xp = 0;
+    public static float ArmorOnParry = 0f;
 
     public static void ResetStats()
     {
@@ -35,6 +36,7 @@ public static class PlayerStats
         Level = 1;
         MaxXp = 100;
         Xp = 0;
+        ArmorOnParry = 0f;
     }
 
     public static PlayerStatsSaveData GetSaveData()
@@ -54,7 +56,9 @@ public static class PlayerStats
             AttackDegrees = AttackDegrees,
             Level = Level,
             MaxXp = MaxXp,
-            Xp = Xp
+            Xp = Xp,
+            ArmorOnParry = ArmorOnParry
+
         };
     }
 
@@ -74,6 +78,7 @@ public static class PlayerStats
         Level = data.Level;
         MaxXp = data.MaxXp;
         Xp = 0;
+        ArmorOnParry = data.ArmorOnParry;
         PlayerXP.AwardXP(data.Xp);
     }
 
@@ -98,4 +103,5 @@ public class PlayerStatsSaveData
     public int Level;
     public float MaxXp;
     public float Xp;
+    public float ArmorOnParry;
 }

@@ -12,9 +12,11 @@ public class SpeedVial : Pickup
     private IEnumerator SpeedBoost(GameObject player)
     {
         PlayerMovement pm = player.GetComponent<PlayerMovement>();
-        pm.ActiveMoveSpeed = PlayerStats.MoveSpeed * 1.40f;
-        yield return new WaitForSeconds(30f);
-        pm.ActiveMoveSpeed = PlayerStats.MoveSpeed;
 
+        pm.SpeedVialMultiplier = 1.40f;
+
+        yield return new WaitForSeconds(30f);
+
+        pm.SpeedVialMultiplier = 1f;
     }
 }

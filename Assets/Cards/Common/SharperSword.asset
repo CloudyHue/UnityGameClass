@@ -16,4 +16,6 @@ MonoBehaviour:
   description: 'Attack Damage +5
 
 '
+  cardStat: 1
+  cardValue: 5
   rarity: 0

@@ -10,7 +10,7 @@ public class CardManager : MonoBehaviour
     [SerializeField] private Transform cardSlot3;
 
     [SerializeField] private GameObject cardPrefab;
-    [SerializeField] private List<CardData> cardList;
+    [SerializeField] private CardPool cardPool;
 
     [SerializeField] private PlayerHealth playerHealth;
 
@@ -24,7 +24,7 @@ public class CardManager : MonoBehaviour
     {
         pauseManager.SetCardMenuPaused(true);
 
-        List<CardData> availableCards = new List<CardData>(cardList);
+        List<CardData> availableCards = new List<CardData>(cardPool.cards);
 
         CardData card1 = GetRandomCard(availableCards);
         availableCards.Remove(card1);
@@ -133,6 +133,20 @@ public class CardManager : MonoBehaviour
 
             case CardStat.AttackDegrees:
                 PlayerStats.AttackDegrees += selectedCard.cardValue;
+                break;
+            case CardStat.ArmorOnParry:
+                PlayerStats.ArmorOnParry += selectedCard.cardValue;
+                break;
+            case CardStat.MaxHealthAndArmor:
+                PlayerStats.MaxHealth += selectedCard.cardValue;
+                PlayerStats.MaxDefense += selectedCard.cardValue;
+
+                playerHealth.AddHealth(selectedCard.cardValue);
+                playerHealth.AddDefense(selectedCard.cardValue);
+                break;
+            case CardStat.MaxDefense:
+                PlayerStats.MaxDefense += selectedCard.cardValue;
+                playerHealth.AddDefense(selectedCard.cardValue);
                 break;
         }
 

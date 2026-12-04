@@ -30,6 +30,7 @@ public class PlayerParry : MonoBehaviour
     private float parryCooldownTimer = 0f;
 
     private PlayerAttack playerAttack;
+    private PlayerHealth playerHealth;
 
     private void Update()
     {
@@ -42,6 +43,7 @@ public class PlayerParry : MonoBehaviour
     private void Awake()
     {
         playerAttack = GetComponent<PlayerAttack>();
+        playerHealth = GetComponent<PlayerHealth>();
     }
     public void OnParry(InputValue value)
     {
@@ -130,6 +132,10 @@ public class PlayerParry : MonoBehaviour
             }
         }
 
+        if (bestResult != ParryResult.None && PlayerStats.ArmorOnParry > 0f)
+        {
+            playerHealth.AddDefense(PlayerStats.ArmorOnParry);
+        }
 
         if (bestResult == ParryResult.Perfect)
         {

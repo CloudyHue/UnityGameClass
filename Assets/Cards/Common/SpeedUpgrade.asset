@@ -14,4 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardData
   cardName: Speed Upgrade
   description: Movement Speed +1
+  cardStat: 3
+  cardValue: 1
   rarity: 0

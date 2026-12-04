@@ -172,13 +172,7 @@ MonoBehaviour:
   cardSlot2: {fileID: 2039638438}
   cardSlot3: {fileID: 277047782}
   cardPrefab: {fileID: 2528320726596988440, guid: ebf02897f55f0d74c9af38ac71901860, type: 3}
-  cardList:
-  - {fileID: 11400000, guid: 2659267f94c70034ea6e3248a6072c12, type: 2}
-  - {fileID: 11400000, guid: 5d8e6df77c82c4745a75d4acd1fcb285, type: 2}
-  - {fileID: 11400000, guid: 471d7073375f4b7478068c1a00ac63bf, type: 2}
-  - {fileID: 11400000, guid: 4f37c5e15eacbac4e973940913aadbe1, type: 2}
-  - {fileID: 11400000, guid: 930b5310822b2ad43b825780e90c4a82, type: 2}
-  - {fileID: 11400000, guid: e027b3c253c7d0d4fad45164cf76331a, type: 2}
+  cardPool: {fileID: 11400000, guid: 9e19233c38411944c9ab969979705d4f, type: 2}
   playerHealth: {fileID: 222948803}
 --- !u!1 &12564567
 GameObject:
@@ -2559,7 +2553,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5a34f42a03eec834e95d7f4ba1912fab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
-  ActiveMoveSpeed: 0
 --- !u!114 &222948806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5650,7 +5643,7 @@ Tilemap:
       - {fileID: 4589910362074401428, guid: 933cdb8d0d1244a0899358fdfc085f12, type: 3}
       - {fileID: 3605889221922257131, guid: 933cdb8d0d1244a0899358fdfc085f12, type: 3}
       - {fileID: -2688416908870144833, guid: 933cdb8d0d1244a0899358fdfc085f12, type: 3}
-      m_AnimationSpeed: 6.5600243
+      m_AnimationSpeed: 8.7305155
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 15, y: -9, z: 0}
@@ -5665,7 +5658,7 @@ Tilemap:
       - {fileID: 8631508738923817994, guid: 6211048e533e9471ba958163b7117e80, type: 3}
       - {fileID: -1500990288358678052, guid: 6211048e533e9471ba958163b7117e80, type: 3}
       - {fileID: -7691823376176109740, guid: 6211048e533e9471ba958163b7117e80, type: 3}
-      m_AnimationSpeed: 7.937641
+      m_AnimationSpeed: 7.4111137
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -1, y: 5, z: 0}
@@ -5678,7 +5671,7 @@ Tilemap:
       - {fileID: 8480323980146336282, guid: a38f25e79168a408f88f2ed8a165c311, type: 3}
       - {fileID: -4161476620174349593, guid: a38f25e79168a408f88f2ed8a165c311, type: 3}
       - {fileID: -50150009552170980, guid: a38f25e79168a408f88f2ed8a165c311, type: 3}
-      m_AnimationSpeed: 8.87164
+      m_AnimationSpeed: 7.2402334
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 1, y: 5, z: 0}
@@ -5693,7 +5686,7 @@ Tilemap:
       - {fileID: 4589910362074401428, guid: 933cdb8d0d1244a0899358fdfc085f12, type: 3}
       - {fileID: 3605889221922257131, guid: 933cdb8d0d1244a0899358fdfc085f12, type: 3}
       - {fileID: -2688416908870144833, guid: 933cdb8d0d1244a0899358fdfc085f12, type: 3}
-      m_AnimationSpeed: 7.223261
+      m_AnimationSpeed: 8.17827
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 1, y: 6, z: 0}
@@ -5708,7 +5701,7 @@ Tilemap:
       - {fileID: -1537400771791052793, guid: eb91c62eae16a4a969f05439acfda4c3, type: 3}
       - {fileID: -9079456782774633479, guid: eb91c62eae16a4a969f05439acfda4c3, type: 3}
       - {fileID: -8281778494536356161, guid: eb91c62eae16a4a969f05439acfda4c3, type: 3}
-      m_AnimationSpeed: 8.422545
+      m_AnimationSpeed: 6.809777
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -11, y: 9, z: 0}
@@ -5723,7 +5716,7 @@ Tilemap:
       - {fileID: -1537400771791052793, guid: eb91c62eae16a4a969f05439acfda4c3, type: 3}
       - {fileID: -9079456782774633479, guid: eb91c62eae16a4a969f05439acfda4c3, type: 3}
       - {fileID: -8281778494536356161, guid: eb91c62eae16a4a969f05439acfda4c3, type: 3}
-      m_AnimationSpeed: 6.7117796
+      m_AnimationSpeed: 7.459773
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 10, y: 9, z: 0}
@@ -5736,7 +5729,7 @@ Tilemap:
       - {fileID: 8480323980146336282, guid: a38f25e79168a408f88f2ed8a165c311, type: 3}
       - {fileID: -4161476620174349593, guid: a38f25e79168a408f88f2ed8a165c311, type: 3}
       - {fileID: -50150009552170980, guid: a38f25e79168a408f88f2ed8a165c311, type: 3}
-      m_AnimationSpeed: 6.567094
+      m_AnimationSpeed: 8.729676
       m_AnimationTimeOffset: 0
       m_Flags: 0
   m_TileAssetArray:
