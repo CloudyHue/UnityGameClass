@@ -1,7 +1,4 @@
-using System;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
@@ -10,6 +7,7 @@ public class MainMenu : MonoBehaviour
 
     // The scene the Start button fades into (must be in File > Build Profiles / Build Settings)
     public static string StartScene = "Floor 1";
+    private static string tutorialScene = "MapTesting";
 
     public void OnClickStart()
     {
@@ -18,7 +16,7 @@ public class MainMenu : MonoBehaviour
 
         if (saveFile is null)
         {
-            SceneTransition.LoadScene(StartScene);
+            SceneTransition.LoadScene(tutorialScene);
         } else
         {
             SceneTransition.LoadScene(saveFile.CurrentRun.CurrentScene);
