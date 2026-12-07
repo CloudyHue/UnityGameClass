@@ -51,7 +51,7 @@ public class PlayerAttack : MonoBehaviour
     }
     public void OnAttack(InputValue value)
     {
-        if (!chargedAttackUnlocked)
+        if (true)
         {
             if (value.isPressed)
             {
