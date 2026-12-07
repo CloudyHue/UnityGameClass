@@ -7,13 +7,32 @@ public class SceneExit : MonoBehaviour
 {
     [SerializeField] private string sceneToLoad = "Floor 1";
 
+    [SerializeField, Min(0)] private int completedFloor = 0;
+
     private bool used = false;
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (used || !other.CompareTag("Player"))
+        if (used || !other.CompareTag("Player") ||
+            SceneTransition.IsTransitioning)
         {
             return;
+        }
+
+        if (completedFloor > 0)
+        {
+            Debug.Log("Scene exit triggered. Completed floor: " + completedFloor);
+            SaveManager saveManager =
+                other.GetComponentInParent<SaveManager>();
+
+            if (saveManager == null)
+            {
+                Debug.LogError("SaveManager not found!");
+                return;
+            }
+
+            saveManager.RecordFloorCompleted(completedFloor);
+            saveManager.SaveGame(false, sceneToLoad);
         }
 
         used = true;

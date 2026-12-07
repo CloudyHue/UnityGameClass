@@ -29,9 +29,23 @@ public class PermanentCardConfirmationUI : MonoBehaviour
 
         PermanentCardData acceptedCard = currentCard;
 
+        if (permanentAbilityManager.IsAbilityOwned(acceptedCard))
+        {
+            cardNameText.text = "Ability already owned!";
+            return;
+        }
+
+        if (SaveManager.UnspentPermanentCards <= 0)
+        {
+            cardNameText.text = "No permanent card unlocks available!";
+            return;
+        }
+
+        if (!permanentAbilityManager.GrantAbility(acceptedCard))
+            return;
+
         Close();
 
-        permanentAbilityManager.GrantAbility(acceptedCard);
         permanentCardPresenter.ShowPermanentCard(acceptedCard);
     }
 

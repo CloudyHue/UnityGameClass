@@ -9108,6 +9108,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneExit
   sceneToLoad: Floor 3
+  completedFloor: 2
 --- !u!61 &1803959934
 BoxCollider2D:
   m_ObjectHideFlags: 0

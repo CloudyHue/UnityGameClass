@@ -92,7 +92,6 @@ public class SlimeHealth : MonoBehaviour, IAttackble
         }
         IsDead = true;
 
-        Destroy(gameObject);
         PlayerXP.AwardXP(15 * SizeStatModifier);
 
         // Play the melt animation first if this slime has EnemyFeedback

@@ -20,6 +20,9 @@ public class CrossRunData
     public bool CanChargeAttack;
     public bool HasReturnToSender;
 
+    public int HighestFloorCompleted;
+    public int UnspentPermanentCards;
+
 }
 
 

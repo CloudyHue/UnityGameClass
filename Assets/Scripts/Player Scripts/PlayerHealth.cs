@@ -1,6 +1,7 @@
 using System.Collections;
-using UnityEngine;
 using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class PlayerHealth : MonoBehaviour
@@ -31,6 +32,13 @@ public class PlayerHealth : MonoBehaviour
     private Coroutine flashRoutine;
     IEnumerator Start()
     {
+        if (string.Equals(SceneManager.GetActiveScene().name, "MapLobby"))
+        {
+            health = PlayerStats.CurrentHealth;
+            defense = PlayerStats.CurrentDefense;
+            yield break;
+        }
+
         yield return new WaitUntil(() => SaveManager.HasLoadedSave);
 
         health = PlayerStats.CurrentHealth;
@@ -115,8 +123,10 @@ public class PlayerHealth : MonoBehaviour
             health = 0;
             Die();
         }
-
-        SaveCurrentHealthAndDefense();
+        else
+        {
+            SaveCurrentHealthAndDefense();
+        }
 
         UpdateHealthText();
         UpdateDefenseText();
