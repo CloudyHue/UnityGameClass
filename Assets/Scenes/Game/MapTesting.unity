@@ -43169,7 +43169,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1318470184
 Transform:
   m_ObjectHideFlags: 0
@@ -60395,7 +60395,7 @@ Tilemap:
       - {fileID: 4172937665975041485, guid: 54d7f566d61134ca7b914dfee15e1dcb, type: 3}
       - {fileID: -1965256973451300585, guid: 54d7f566d61134ca7b914dfee15e1dcb, type: 3}
       - {fileID: -2674652831777614601, guid: 54d7f566d61134ca7b914dfee15e1dcb, type: 3}
-      m_AnimationSpeed: 10.000001
+      m_AnimationSpeed: 10
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 33, y: 4, z: 0}

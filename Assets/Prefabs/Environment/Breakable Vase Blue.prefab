@@ -90,6 +90,7 @@ GameObject:
   - component: {fileID: 2863686425263137906}
   - component: {fileID: 5520262558954120279}
   - component: {fileID: 8426446622131712790}
+  - component: {fileID: 3826965327630335002}
   m_Layer: 6
   m_Name: Breakable Vase Blue
   m_TagString: Untagged
@@ -243,3 +244,25 @@ MonoBehaviour:
   breakSound: {fileID: 8300000, guid: 33caa095dce644663a7bfae100bac698, type: 3}
   dropPrefab: {fileID: 1191256110211859093, guid: 20ddf2c78fa464bbdb62f186c416b818, type: 3}
   dropChance: 1
+--- !u!95 &3826965327630335002
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7998185974085076722}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: fd2cbc7d5774a4b7eabf1891a073f7fc, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

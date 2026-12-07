@@ -2,13 +2,12 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
-// All of an enemy's sounds in one place. Drag sound files into the slots in the Inspector.
-// Each slot is a list: one is picked at random each time so it doesn't get repetitive.
-// Footsteps play by themselves while the enemy moves. Attack, hurt and death are
-// triggered by EnemyAnimation, SkeletonAnimation and EnemyFeedback.
+// All of an enemy's sounds. Each slot is a list, and one clip is picked at random each time.
+// Footsteps play by themselves while moving. Attack, hurt and death are called by
+// EnemyAnimation, SkeletonAnimation and EnemyFeedback.
 public class EnemySounds : MonoBehaviour
 {
-    [Header("Sounds (one is picked at random)")]
+    [Header("Sounds")]
     [SerializeField] private AudioClip[] footsteps;
     [SerializeField] private AudioClip[] attack;
     [SerializeField] private AudioClip[] hurt;
@@ -91,6 +90,7 @@ public class EnemySounds : MonoBehaviour
         {
             return;
         }
+
         // Small random pitch change so the same sound doesn't feel robotic
         SoundManager.PlaySFXAt(clip, transform.position, playVolume, 0.06f, pitch);
     }

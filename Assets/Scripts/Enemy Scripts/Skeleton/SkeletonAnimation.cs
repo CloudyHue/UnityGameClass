@@ -2,8 +2,7 @@ using UnityEngine;
 using UnityEngine.AI;
 
 // Picks which skeleton animation to play: idle, walk or attack.
-// The sword swing itself lives in the 'Skeleton Attack' animation clip
-// (open it in the Animation window to see or change the keyframes).
+// The sword swing itself is in the 'Skeleton Attack' animation clip.
 public class SkeletonAnimation : MonoBehaviour
 {
     [SerializeField] private Animator animator;
@@ -13,6 +12,7 @@ public class SkeletonAnimation : MonoBehaviour
     private NavMeshAgent agent;
     private SkeletonChase skeletonChase;
     private EnemyFeedback feedback;
+    private EnemySounds sounds;
     private bool couldAttack = true;
     private float attackTimer = 0f;
 
@@ -21,6 +21,7 @@ public class SkeletonAnimation : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
         skeletonChase = GetComponent<SkeletonChase>();
         feedback = GetComponent<EnemyFeedback>();
+        sounds = GetComponent<EnemySounds>();
     }
 
     private void Update()
@@ -32,7 +33,7 @@ public class SkeletonAnimation : MonoBehaviour
             return;
         }
 
-        // Practice enemies in the tutorial don't chase or attack, so they just stand still
+        // Practice enemies in the tutorial don't chase or attack
         if (skeletonChase == null)
         {
             animator.Play("Skeleton Idle");
@@ -45,13 +46,16 @@ public class SkeletonAnimation : MonoBehaviour
             FacePlayer();
             animator.Play("Skeleton Attack", 0, 0f);
 
-            EnemySounds sounds = GetComponent<EnemySounds>();
-            if (sounds != null) sounds.PlayAttack();
+            if (sounds != null)
+            {
+                sounds.PlayAttack();
+            }
+
             attackTimer = GetClipLength("Skeleton Attack");
         }
         couldAttack = skeletonChase.canAttack;
 
-        // Let the swing finish before walking again (the skeleton can't turn mid-swing)
+        // Let the swing finish before walking again
         if (attackTimer > 0f)
         {
             attackTimer -= Time.deltaTime;
@@ -84,12 +88,14 @@ public class SkeletonAnimation : MonoBehaviour
         swordHolder.localScale = new Vector3(playerOnLeft ? -1f : 1f, 1f, 1f);
     }
 
-    // How long an animation clip lasts, so we know when the swing is over
     private float GetClipLength(string clipName)
     {
         foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
         {
-            if (clip.name == clipName) return clip.length;
+            if (clip.name == clipName)
+            {
+                return clip.length;
+            }
         }
         return 0.5f;
     }

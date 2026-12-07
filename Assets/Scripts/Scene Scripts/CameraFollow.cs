@@ -1,53 +1,100 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
 
-// Follows the player but never shows past the edge of the map.
+// Follows the player but never shows past the edge of the map
 public class CameraFollow : MonoBehaviour
 {
-    public Transform target;
-    [Tooltip("0 = stick to the player (smoothest with pixel art)")]
-    public float smoothTime = 0f;
+    [SerializeField] private Transform target;
+    [SerializeField] private float smoothTime = 0f; // 0 = stick to the player (smoothest with pixel art)
 
-    Camera cam;
-    Bounds mapBounds;
-    Vector3 velocity;
+    private Camera cam;
+    private Bounds mapBounds;
+    private Vector3 velocity;
 
     void Start()
     {
         cam = GetComponent<Camera>();
+
         if (target == null)
         {
             GameObject player = GameObject.Find("Player");
-            if (player != null) target = player.transform;
+            if (player != null)
+            {
+                target = player.transform;
+            }
         }
 
-        // The map is every tilemap in the scene added together
-        bool first = true;
-        foreach (Tilemap map in FindObjectsByType<Tilemap>(FindObjectsSortMode.None))
+        FindMapBounds();
+
+        if (target != null)
         {
-            map.CompressBounds();
-            if (map.cellBounds.size.x == 0) continue;
-            Bounds b = map.GetComponent<TilemapRenderer>().bounds;
-            if (first) { mapBounds = b; first = false; }
-            else mapBounds.Encapsulate(b);
+            transform.position = Clamp(target.position);
         }
-
-        if (target != null) transform.position = Clamp(target.position);
     }
 
     void LateUpdate()
     {
-        if (target == null) return;
+        if (target == null)
+        {
+            return;
+        }
+
         Vector3 goal = Clamp(target.position);
-        transform.position = smoothTime > 0f ? Vector3.SmoothDamp(transform.position, goal, ref velocity, smoothTime) : goal;
+
+        if (smoothTime > 0f)
+        {
+            transform.position = Vector3.SmoothDamp(transform.position, goal, ref velocity, smoothTime);
+        }
+        else
+        {
+            transform.position = goal;
+        }
     }
 
-    Vector3 Clamp(Vector3 pos)
+    private void FindMapBounds()
     {
-        float halfH = cam.orthographicSize;
-        float halfW = halfH * cam.aspect;
-        float x = mapBounds.size.x > halfW * 2 ? Mathf.Clamp(pos.x, mapBounds.min.x + halfW, mapBounds.max.x - halfW) : mapBounds.center.x;
-        float y = mapBounds.size.y > halfH * 2 ? Mathf.Clamp(pos.y, mapBounds.min.y + halfH, mapBounds.max.y - halfH) : mapBounds.center.y;
+        // The map is every tilemap in the scene added together
+        bool first = true;
+
+        foreach (Tilemap map in FindObjectsByType<Tilemap>(FindObjectsSortMode.None))
+        {
+            map.CompressBounds();
+            if (map.cellBounds.size.x == 0)
+            {
+                continue;
+            }
+
+            Bounds bounds = map.GetComponent<TilemapRenderer>().bounds;
+            if (first)
+            {
+                mapBounds = bounds;
+                first = false;
+            }
+            else
+            {
+                mapBounds.Encapsulate(bounds);
+            }
+        }
+    }
+
+    private Vector3 Clamp(Vector3 pos)
+    {
+        float halfHeight = cam.orthographicSize;
+        float halfWidth = halfHeight * cam.aspect;
+
+        float x = mapBounds.center.x;
+        float y = mapBounds.center.y;
+
+        if (mapBounds.size.x > halfWidth * 2)
+        {
+            x = Mathf.Clamp(pos.x, mapBounds.min.x + halfWidth, mapBounds.max.x - halfWidth);
+        }
+
+        if (mapBounds.size.y > halfHeight * 2)
+        {
+            y = Mathf.Clamp(pos.y, mapBounds.min.y + halfHeight, mapBounds.max.y - halfHeight);
+        }
+
         return new Vector3(x, y, transform.position.z);
     }
 }

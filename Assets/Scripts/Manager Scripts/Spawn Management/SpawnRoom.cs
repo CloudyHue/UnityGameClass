@@ -155,6 +155,9 @@ public class SpawnRoom : MonoBehaviour
 
             yield return new WaitForSeconds(wave.DelayBeforeWave);
 
+            // Remembers the enemies already in the level so only new ones count for this wave
+            HashSet<GameObject> enemiesBeforeWave = FindEnemies();
+
             List<GameObject> spawnedEnemies = new List<GameObject>();
 
             foreach (EnemyConfig enemy in wave.Enemies)
@@ -174,8 +177,10 @@ public class SpawnRoom : MonoBehaviour
             OnWaveStarted?.Invoke(waveNumber);
 
             //This requires a function that returns a bool. TrueForAll checks if all enemies are null (destroyed), then the wave is complete.
+            // Also waits for enemies that split off during the wave (like slimes and King Slime)
             yield return new WaitUntil(() =>
-                spawnedEnemies.TrueForAll(enemy => enemy == null)
+                spawnedEnemies.TrueForAll(enemy => enemy == null) &&
+                !HasNewEnemies(enemiesBeforeWave)
             );
         }
         if (TrapDoor != null)
@@ -183,5 +188,40 @@ public class SpawnRoom : MonoBehaviour
             Destroy(TrapDoor);
         }
         OnWavesCompleted?.Invoke();
+    }
+
+    private HashSet<GameObject> FindEnemies()
+    {
+        HashSet<GameObject> enemies = new HashSet<GameObject>();
+
+        foreach (SlimeHealth slime in FindObjectsByType<SlimeHealth>(FindObjectsSortMode.None))
+        {
+            enemies.Add(slime.gameObject);
+        }
+
+        foreach (SwarmHealth swarm in FindObjectsByType<SwarmHealth>(FindObjectsSortMode.None))
+        {
+            enemies.Add(swarm.gameObject);
+        }
+
+        foreach (MiniBossHealth boss in FindObjectsByType<MiniBossHealth>(FindObjectsSortMode.None))
+        {
+            enemies.Add(boss.gameObject);
+        }
+
+        return enemies;
+    }
+
+    private bool HasNewEnemies(HashSet<GameObject> enemiesBeforeWave)
+    {
+        foreach (GameObject enemy in FindEnemies())
+        {
+            if (!enemiesBeforeWave.Contains(enemy))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

@@ -2,22 +2,21 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
 
-// Makes enemy actions easy to read, the same way the player has a clear animation for each action:
-//  - Wind-up: glows yellow while its attack can be parried, then flashes cyan in the perfect-parry moment
-//  - Hurt:    flashes red and plays the hurt frames when the player hits it
-//  - Parried: flashes, gets knocked back and is stunned for a moment
+// Shows what an enemy is doing so the player can read it:
+//  - Wind-up: glows yellow while its attack can be parried, then cyan in the perfect-parry moment
+//  - Hurt:    flashes red and plays the hurt frames
+//  - Parried: gets knocked back and is stunned for a moment
 //  - Death:   plays the collapse animation before disappearing
-// Health and hitbox scripts call into this. If an enemy doesn't have it, they work exactly like before.
 public class EnemyFeedback : MonoBehaviour
 {
     [SerializeField] private SpriteRenderer body;
     [SerializeField] private Animator animator;
 
-    [Header("Animator states to play (leave as-is for skeletons)")]
+    [Header("Animator States")]
     [SerializeField] private string hurtState = "Skeleton Hurt";
     [SerializeField] private string deathState = "Skeleton Death";
 
-    [Header("Wind-up (while the attack can be parried)")]
+    [Header("Wind-up")]
     [SerializeField] private Color windUpColor = new Color(1f, 0.85f, 0.25f);
     [SerializeField] private Color perfectParryColor = new Color(0.45f, 1f, 1f);
 
@@ -34,7 +33,7 @@ public class EnemyFeedback : MonoBehaviour
     [Header("Death")]
     [SerializeField] private float lingerAfterDeath = 0.4f;
 
-    // While true, SkeletonAnimation lets this script control the animation
+    // While true, the animation scripts let this script control the animation
     public bool IsBusy { get; private set; }
     public bool IsDying { get; private set; }
 
@@ -50,8 +49,15 @@ public class EnemyFeedback : MonoBehaviour
 
     private void Awake()
     {
-        if (body == null) body = GetComponent<SpriteRenderer>();
-        if (animator == null) animator = GetComponent<Animator>();
+        if (body == null)
+        {
+            body = GetComponent<SpriteRenderer>();
+        }
+        if (animator == null)
+        {
+            animator = GetComponent<Animator>();
+        }
+
         agent = GetComponent<NavMeshAgent>();
         chase = GetComponent<SkeletonChase>();
         sounds = GetComponent<EnemySounds>();
@@ -65,33 +71,38 @@ public class EnemyFeedback : MonoBehaviour
             return;
         }
 
-        // Keep counting even while hurt, so the glow picks up again if the attack is still coming
+        // Keep counting while hurt, so the glow comes back if the attack is still coming
         windUpTimer -= Time.deltaTime;
 
-        if (!IsBusy)
+        if (IsBusy)
         {
-            if (windUpTimer <= perfectLength)
-            {
-                // Last moment of the attack: this is when a parry counts as perfect
-                body.color = perfectParryColor;
-            }
-            else
-            {
-                float progress = 1f - (windUpTimer - perfectLength) / Mathf.Max(0.01f, windUpLength - perfectLength);
-                body.color = Color.Lerp(baseColor, windUpColor, progress);
-            }
+            return;
+        }
 
-            if (windUpTimer <= 0f)
-            {
-                body.color = baseColor;
-            }
+        if (windUpTimer <= perfectLength)
+        {
+            body.color = perfectParryColor;
+        }
+        else
+        {
+            float progress = 1f - (windUpTimer - perfectLength) / Mathf.Max(0.01f, windUpLength - perfectLength);
+            body.color = Color.Lerp(baseColor, windUpColor, progress);
+        }
+
+        if (windUpTimer <= 0f)
+        {
+            body.color = baseColor;
         }
     }
 
     // Called by EnemyParryableHitbox when the attack starts
     public void StartWindUp(float parryWindow, float perfectWindow)
     {
-        if (IsDying) return;
+        if (IsDying)
+        {
+            return;
+        }
+
         windUpLength = parryWindow;
         perfectLength = perfectWindow;
         windUpTimer = parryWindow;
@@ -100,33 +111,67 @@ public class EnemyFeedback : MonoBehaviour
     // Called by the health script when the enemy takes damage but survives
     public void PlayHurt()
     {
-        if (IsDying) return;
-        if (sounds != null) sounds.PlayHurt();
+        if (IsDying)
+        {
+            return;
+        }
+
+        if (sounds != null)
+        {
+            sounds.PlayHurt();
+        }
+
         StartBusy(HurtRoutine());
     }
 
     // Called by EnemyParryableHitbox when the player parries this enemy's attack
     public void PlayParried(Vector2 playerPosition, bool perfect)
     {
-        if (IsDying) return;
-        windUpTimer = 0f; // the attack was cancelled
-        if (sounds != null) sounds.PlayHurt();
+        if (IsDying)
+        {
+            return;
+        }
+
+        windUpTimer = 0f;
+
+        if (sounds != null)
+        {
+            sounds.PlayHurt();
+        }
+
         StartBusy(ParriedRoutine(playerPosition, perfect));
     }
 
     // Called by the health script instead of destroying the enemy right away
     public void PlayDeath()
     {
-        if (IsDying) return;
+        if (IsDying)
+        {
+            return;
+        }
+
         IsDying = true;
-        if (sounds != null) sounds.PlayDeath();
-        if (busyRoutine != null) StopCoroutine(busyRoutine);
+
+        if (sounds != null)
+        {
+            sounds.PlayDeath();
+        }
+
+        if (busyRoutine != null)
+        {
+            StopCoroutine(busyRoutine);
+        }
+
         StartCoroutine(DeathRoutine());
     }
 
     private void StartBusy(IEnumerator routine)
     {
-        if (busyRoutine != null) StopCoroutine(busyRoutine);
+        if (busyRoutine != null)
+        {
+            StopCoroutine(busyRoutine);
+        }
+
         busyRoutine = StartCoroutine(routine);
     }
 
@@ -149,12 +194,11 @@ public class EnemyFeedback : MonoBehaviour
         float stun = perfect ? stunTime * perfectStunMultiplier : stunTime;
 
         // Stop chasing and attacking while stunned
-        if (chase != null) chase.enabled = false;
-        if (AgentReady())
+        if (chase != null)
         {
-            agent.isStopped = true;
-            agent.velocity = Vector3.zero;
+            chase.enabled = false;
         }
+        StopAgent();
 
         PlayClip(hurtState);
 
@@ -162,13 +206,18 @@ public class EnemyFeedback : MonoBehaviour
         Vector2 away = ((Vector2)transform.position - playerPosition).normalized;
         float distance = perfect ? knockbackDistance * 1.5f : knockbackDistance;
         float knockTime = 0.12f;
-        float t = 0f;
-        while (t < knockTime)
+        float timer = 0f;
+
+        while (timer < knockTime)
         {
             float step = Time.deltaTime / knockTime;
-            if (AgentReady()) agent.Move(away * distance * step);
-            t += Time.deltaTime;
-            body.color = Color.Lerp(Color.white, parriedColor, t / knockTime);
+            if (AgentReady())
+            {
+                agent.Move(away * distance * step);
+            }
+
+            timer += Time.deltaTime;
+            body.color = Color.Lerp(Color.white, parriedColor, timer / knockTime);
             yield return null;
         }
 
@@ -182,8 +231,16 @@ public class EnemyFeedback : MonoBehaviour
         }
 
         body.color = baseColor;
-        if (AgentReady()) agent.isStopped = false;
-        if (chase != null) chase.enabled = true;
+
+        if (AgentReady())
+        {
+            agent.isStopped = false;
+        }
+        if (chase != null)
+        {
+            chase.enabled = true;
+        }
+
         IsBusy = false;
         busyRoutine = null;
     }
@@ -199,20 +256,25 @@ public class EnemyFeedback : MonoBehaviour
         {
             Destroy(attack.gameObject);
         }
-        if (chase != null) chase.enabled = false;
-        if (AgentReady())
+
+        if (chase != null)
         {
-            agent.isStopped = true;
-            agent.velocity = Vector3.zero;
+            chase.enabled = false;
         }
+        StopAgent();
+
         foreach (Collider2D col in GetComponents<Collider2D>())
         {
             col.enabled = false;
         }
+
         // Hide the sword so only the collapsing body is left
         foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>())
         {
-            if (sr != body) sr.enabled = false;
+            if (sr != body)
+            {
+                sr.enabled = false;
+            }
         }
 
         float length = PlayClip(deathState);
@@ -224,7 +286,7 @@ public class EnemyFeedback : MonoBehaviour
     // Plays a clip from the start and returns how long it lasts
     private float PlayClip(string clipName)
     {
-        // Some enemies don't have every animation (goblins have no hurt frames), so just skip it
+        // Some enemies don't have every animation, so skip it
         if (animator == null || animator.runtimeAnimatorController == null || !animator.HasState(0, Animator.StringToHash(clipName)))
         {
             return 0f;
@@ -235,9 +297,21 @@ public class EnemyFeedback : MonoBehaviour
 
         foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
         {
-            if (clip.name == clipName) return clip.length;
+            if (clip.name == clipName)
+            {
+                return clip.length;
+            }
         }
         return 0f;
+    }
+
+    private void StopAgent()
+    {
+        if (AgentReady())
+        {
+            agent.isStopped = true;
+            agent.velocity = Vector3.zero;
+        }
     }
 
     private bool AgentReady()

@@ -173,7 +173,7 @@ public class SoundManager : MonoBehaviour
         // Fade the old song out
         if (musicSource.isPlaying)
         {
-            yield return FadeMusic(0f, musicVolume * MusicVolumeMultiplier);
+            yield return FadeMusic(musicSource.volume, 0f);
             musicSource.Stop();
         }
 
@@ -183,7 +183,7 @@ public class SoundManager : MonoBehaviour
         if (song != null)
         {
             musicSource.Play();
-            yield return FadeMusic(0f, musicVolume);
+            yield return FadeMusic(0f, musicVolume * MusicVolumeMultiplier);
         }
 
         musicFade = null;

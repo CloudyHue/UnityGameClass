@@ -55,7 +55,7 @@ public class SpikeTrap : MonoBehaviour
             player = other.GetComponent<PlayerHealth>();
 
             // Hurts the player if they walk onto spikes that are already up
-            if (spikesUp)
+            if (spikesUp && player != null)
             {
                 player.TakeDamage(damage);
             }

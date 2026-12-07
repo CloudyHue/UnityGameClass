@@ -1,9 +1,7 @@
 using UnityEngine;
 using UnityEngine.AI;
 
-// Picks which animation an enemy plays: idle, move or attack, and turns it to face the player.
-// Works like PlayerAnimation: the animations themselves are clips in the enemy's Animator,
-// this only decides which one to play. Type the state names from the Animator below.
+// Picks which animation an enemy plays (idle, move or attack) and turns it to face the player
 public class EnemyAnimation : MonoBehaviour
 {
     [SerializeField] private string idleState = "Idle";
@@ -15,6 +13,7 @@ public class EnemyAnimation : MonoBehaviour
     private SpriteRenderer body;
     private NavMeshAgent agent;
     private EnemyFeedback feedback;
+    private EnemySounds sounds;
     private Transform player;
     private float attackTimer = 0f;
 
@@ -24,6 +23,7 @@ public class EnemyAnimation : MonoBehaviour
         body = GetComponent<SpriteRenderer>();
         agent = GetComponent<NavMeshAgent>();
         feedback = GetComponent<EnemyFeedback>();
+        sounds = GetComponent<EnemySounds>();
 
         GameObject playerObject = GameObject.FindGameObjectWithTag("Player");
         if (playerObject != null)
@@ -32,7 +32,7 @@ public class EnemyAnimation : MonoBehaviour
         }
     }
 
-    // Called by the enemy's attack script (SwarmDamage, SlimeDamage, SkeletonMage) when it attacks
+    // Called by the enemy's attack script (SwarmDamage, SlimeDamage, SkeletonMage)
     public void PlayAttack()
     {
         if (animator == null || (feedback != null && feedback.IsBusy))
@@ -43,8 +43,11 @@ public class EnemyAnimation : MonoBehaviour
         FacePlayer();
         animator.Play(attackState, 0, 0f);
 
-        EnemySounds sounds = GetComponent<EnemySounds>();
-        if (sounds != null) sounds.PlayAttack();
+        if (sounds != null)
+        {
+            sounds.PlayAttack();
+        }
+
         attackTimer = GetClipLength(attackState);
     }
 
@@ -87,12 +90,14 @@ public class EnemyAnimation : MonoBehaviour
         body.flipX = artFacesRight ? playerOnLeft : !playerOnLeft;
     }
 
-    // How long a state's clip lasts, so we know when the attack is over
     private float GetClipLength(string clipName)
     {
         foreach (AnimationClip clip in animator.runtimeAnimatorController.animationClips)
         {
-            if (clip.name == clipName) return clip.length;
+            if (clip.name == clipName)
+            {
+                return clip.length;
+            }
         }
         return 0.4f;
     }

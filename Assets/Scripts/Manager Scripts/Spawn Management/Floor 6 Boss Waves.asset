@@ -18,8 +18,8 @@ MonoBehaviour:
       Amount: 2
     - EnemyPrefab: {fileID: 5587558865430620560, guid: 6b7770b51a579a74b9c58c08e8dd21e5, type: 3}
       Amount: 2
-    DelayBeforeWave: 2.5
+    DelayBeforeWave: 3
   - Enemies:
-    - EnemyPrefab: {fileID: 3656127214029785269, guid: 6029f3596235647b7908f5ad1a6a7931, type: 3}
+    - EnemyPrefab: {fileID: 6608830080648466289, guid: 9f166750cb890480097ebe68d74cda9e, type: 3}
       Amount: 1
-    DelayBeforeWave: 2.5
+    DelayBeforeWave: 3

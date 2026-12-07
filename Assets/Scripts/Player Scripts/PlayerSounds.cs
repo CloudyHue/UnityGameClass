@@ -1,12 +1,10 @@
 using UnityEngine;
 
-// All of the player's sounds in one place. Drag sound files into the slots in the Inspector.
-// Each slot is a list: one is picked at random each time so it doesn't get repetitive.
-// Footsteps play by themselves while walking. The others are triggered by
-// PlayerAttack, PlayerDash and PlayerHealth. (Parry sounds stay on PlayerParry.)
+// All of the player's sounds. Each slot is a list, and one clip is picked at random each time.
+// Footsteps play by themselves while walking. The others are called by PlayerAttack, PlayerDash and PlayerHealth.
 public class PlayerSounds : MonoBehaviour
 {
-    [Header("Sounds (one is picked at random)")]
+    [Header("Sounds")]
     [SerializeField] private AudioClip[] footsteps;
     [SerializeField] private AudioClip[] swing;
     [SerializeField] private AudioClip[] chargedAttack;
@@ -51,10 +49,25 @@ public class PlayerSounds : MonoBehaviour
         }
     }
 
-    public void PlaySwing() { Play(swing, volume); }
-    public void PlayChargedAttack() { Play(chargedAttack, volume); }
-    public void PlayHitEnemy() { Play(hitEnemy, volume); }
-    public void PlayDash() { Play(dash, volume); }
+    public void PlaySwing()
+    {
+        Play(swing, volume);
+    }
+
+    public void PlayChargedAttack()
+    {
+        Play(chargedAttack, volume);
+    }
+
+    public void PlayHitEnemy()
+    {
+        Play(hitEnemy, volume);
+    }
+
+    public void PlayDash()
+    {
+        Play(dash, volume);
+    }
 
     public void PlayHurt()
     {
@@ -62,6 +75,7 @@ public class PlayerSounds : MonoBehaviour
         {
             return;
         }
+
         hurtTimer = hurtCooldown;
         Play(hurt, volume);
     }
