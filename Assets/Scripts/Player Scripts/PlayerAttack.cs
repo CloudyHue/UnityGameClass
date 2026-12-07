@@ -24,6 +24,7 @@ public class PlayerAttack : MonoBehaviour
     [SerializeField] private LineRenderer chargedAttackVisual;
     [SerializeField] private int chargedCircleResolution = 40;
     [SerializeField] private float minimumChargeTime = 0.2f;
+    [SerializeField] private SpriteRenderer chargedAttackFill;
 
     private PlayerMovement playerMovement;
     private PlayerSounds playerSounds;
@@ -131,6 +132,9 @@ public class PlayerAttack : MonoBehaviour
         isCharging = true;
         chargeTimer = 0f;
 
+        chargedAttackFill.transform.localScale = Vector3.zero;
+        chargedAttackFill.enabled = true;
+
         playerMovement.MoveSpeedMultiplier =
             chargeMoveSpeedMultiplier;
 
@@ -150,6 +154,7 @@ public class PlayerAttack : MonoBehaviour
         playerMovement.MoveSpeedMultiplier = 1f;
 
         chargedAttackVisual.enabled = false;
+        chargedAttackFill.enabled = false;
 
         if (chargeTimer < minimumChargeTime)
         {
@@ -165,10 +170,17 @@ public class PlayerAttack : MonoBehaviour
 
     private void PerformChargedAttack(float chargePercent)
     {
+
+        if (playerAnimation != null)
+        {
+            playerAnimation.PlayAttack();
+        }
+
         if (playerSounds != null)
         {
             playerSounds.PlayChargedAttack();
         }
+
 
         int stacks = playerParry.ConsumeParryStacks();
 
@@ -348,6 +360,12 @@ public class PlayerAttack : MonoBehaviour
         if (isCharging)
         {
             chargeTimer += Time.deltaTime;
+
+            float progress = Mathf.Clamp01(chargeTimer / maxChargeTime);
+            float diameter = chargedAttackRadius * 2f * progress;
+
+            chargedAttackFill.transform.localScale =
+                Vector3.one * diameter;
 
             if (chargeTimer >= maxChargeTime)
             {

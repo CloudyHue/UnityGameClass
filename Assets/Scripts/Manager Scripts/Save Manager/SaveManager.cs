@@ -13,7 +13,7 @@ public class SaveManager : MonoBehaviour
     public static int HighestFloorCompleted { get; private set; }
     public static int UnspentPermanentCards { get; private set; }
 
-    private const int floorsPerPermanentCard = 1;
+    private const int floorsPerPermanentCard = 3;
 
     private string saveFilePath;
 
@@ -131,9 +131,6 @@ public class SaveManager : MonoBehaviour
 
     public void RecordFloorCompleted(int floorNumber)
     {
-        Debug.Log("Recording completed floor: " + floorNumber);
-        Debug.Log("Previous highest floor: " + HighestFloorCompleted);
-        Debug.Log("Reward interval: " + floorsPerPermanentCard);
 
         if (floorNumber <= HighestFloorCompleted)
             return;
@@ -148,11 +145,66 @@ public class SaveManager : MonoBehaviour
         int earnedCards = newMilestones - previousMilestones;
 
         UnspentPermanentCards += earnedCards;
+    }
 
-        if (earnedCards > 0)
+    public void SavePermanentProgress()
+    {
+        SaveData saveData = GetSaveFile();
+
+        if (saveData == null)
         {
-            Debug.Log("Permanent cards earned: " + earnedCards);
-            Debug.Log("Available permanent cards: " + UnspentPermanentCards);
+            SaveGame();
+            return;
         }
+
+        saveData.CrossRun = new CrossRunData
+        {
+            CanDash = GetComponent<PlayerDash>().IsDashUnlocked(),
+            CanChargeAttack = GetComponent<PlayerAttack>().IsChargeAttackUnlocked(),
+            HasReturnToSender = PlayerParry.HasReturnToSender,
+            HighestFloorCompleted = HighestFloorCompleted,
+            UnspentPermanentCards = UnspentPermanentCards
+        };
+
+        File.WriteAllText(
+            GetSaveFileLocation(),
+            JsonUtility.ToJson(saveData)
+        );
+
+        Debug.Log("Permanent progression saved.");
+    }
+
+    public bool TrySpendPermanentCard()
+    {
+        if (UnspentPermanentCards <= 0)
+            return false;
+
+        UnspentPermanentCards--;
+
+        Debug.Log("Remaining permanent cards: " + UnspentPermanentCards);
+
+        return true;
+    }
+
+    [ContextMenu("Reset Save")]
+    private void ResetSave()
+    {
+        string path = GetSaveFileLocation();
+
+        if (File.Exists(path))
+        {
+            File.Delete(path);
+        }
+
+        PlayerStats.ResetStats();
+
+        HighestFloorCompleted = 0;
+        UnspentPermanentCards = 0;
+        PlayerParry.HasReturnToSender = false;
+
+        ShouldLoadSave = true;
+        HasLoadedSave = false;
+
+        Debug.Log("Save data successfully reset.");
     }
 }
