@@ -4406,6 +4406,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6386140239166912715, guid: 96119ee59be39e545be0d718e761bf78, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7258255316424259239, guid: 96119ee59be39e545be0d718e761bf78, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8529842668386971327, guid: 96119ee59be39e545be0d718e761bf78, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
