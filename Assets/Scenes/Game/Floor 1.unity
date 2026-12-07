@@ -1139,8 +1139,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce4ea48d6e044494ea171594556d687f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  health: 100
-  defense: 100
   healthText: {fileID: 1376558709}
   defenseText: {fileID: 1133185989}
   healthFill: {fileID: 1237467876}
@@ -10008,6 +10006,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneExit
   sceneToLoad: Floor 2
+  completedFloor: 1
 --- !u!61 &1572146116
 BoxCollider2D:
   m_ObjectHideFlags: 0

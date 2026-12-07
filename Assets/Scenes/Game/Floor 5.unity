@@ -205,6 +205,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SceneExit
   sceneToLoad: Floor 6
+  completedFloor: 5
 --- !u!61 &13969208
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1897,8 +1898,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ce4ea48d6e044494ea171594556d687f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHealth
-  health: 100
-  defense: 100
   healthText: {fileID: 1200587218}
   defenseText: {fileID: 1646788687}
   healthFill: {fileID: 1703398150}
@@ -3128,7 +3127,7 @@ Tilemap:
       - {fileID: 5291644118792027195, guid: 2de0e3b7fc8f949a6be1dec0df273adb, type: 3}
       - {fileID: -4040184887711141582, guid: 2de0e3b7fc8f949a6be1dec0df273adb, type: 3}
       - {fileID: -2938159567156404435, guid: 2de0e3b7fc8f949a6be1dec0df273adb, type: 3}
-      m_AnimationSpeed: 7.6399717
+      m_AnimationSpeed: 7.0524917
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 0, y: -3, z: 0}
@@ -3143,7 +3142,7 @@ Tilemap:
       - {fileID: 4589910362074401428, guid: 933cdb8d0d1244a0899358fdfc085f12, type: 3}
       - {fileID: 3605889221922257131, guid: 933cdb8d0d1244a0899358fdfc085f12, type: 3}
       - {fileID: -2688416908870144833, guid: 933cdb8d0d1244a0899358fdfc085f12, type: 3}
-      m_AnimationSpeed: 7.283565
+      m_AnimationSpeed: 6.531308
       m_AnimationTimeOffset: 0
       m_Flags: 0
   m_TileAssetArray:

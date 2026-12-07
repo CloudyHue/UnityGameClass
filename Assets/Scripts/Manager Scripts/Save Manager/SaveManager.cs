@@ -10,6 +10,10 @@ public class SaveManager : MonoBehaviour
     public static bool ShouldLoadSave = true;
     public static bool HasLoadedSave = false;
 
+    public static int HighestFloorCompleted { get; private set; }
+    public static int UnspentPermanentCards { get; private set; }
+
+    private const int floorsPerPermanentCard = 1;
 
     private string saveFilePath;
 
@@ -26,9 +30,16 @@ public class SaveManager : MonoBehaviour
         SaveData saveData = GetSaveFile();
 
         if (saveData == null)
+        {
+            HighestFloorCompleted = 0;
+            UnspentPermanentCards = 0;
             return;
+        }
 
         CrossRunData crossRun = saveData.CrossRun;
+
+        HighestFloorCompleted = crossRun.HighestFloorCompleted;
+        UnspentPermanentCards = crossRun.UnspentPermanentCards;
 
         if (crossRun.CanChargeAttack)
             GetComponent<PlayerAttack>().UnlockChargedAttack();
@@ -41,6 +52,11 @@ public class SaveManager : MonoBehaviour
 
     public void SaveGame(bool EndingPlayerRun = false)
     {
+        SaveGame(EndingPlayerRun, null);
+    }
+
+    public void SaveGame(bool EndingPlayerRun, string nextScene)
+    {
         bool canDash = GetComponent<PlayerDash>().IsDashUnlocked();
         bool canChargeAttack = GetComponent<PlayerAttack>().IsChargeAttackUnlocked();
 
@@ -48,10 +64,12 @@ public class SaveManager : MonoBehaviour
         {
             CanDash = canDash,
             CanChargeAttack = canChargeAttack,
-            HasReturnToSender = PlayerParry.HasReturnToSender
+            HasReturnToSender = PlayerParry.HasReturnToSender,
+            HighestFloorCompleted = HighestFloorCompleted,
+            UnspentPermanentCards = UnspentPermanentCards
         };
 
-        string sceneToSave = SceneManager.GetActiveScene().name;
+        string sceneToSave = nextScene ?? SceneManager.GetActiveScene().name;
 
         if (EndingPlayerRun)
         {
@@ -109,5 +127,32 @@ public class SaveManager : MonoBehaviour
             return null;
         }
         return JsonUtility.FromJson<SaveData>(File.ReadAllText(location));
+    }
+
+    public void RecordFloorCompleted(int floorNumber)
+    {
+        Debug.Log("Recording completed floor: " + floorNumber);
+        Debug.Log("Previous highest floor: " + HighestFloorCompleted);
+        Debug.Log("Reward interval: " + floorsPerPermanentCard);
+
+        if (floorNumber <= HighestFloorCompleted)
+            return;
+
+        int interval = Mathf.Max(1, floorsPerPermanentCard);
+
+        int previousMilestones = HighestFloorCompleted / interval;
+        int newMilestones = floorNumber / interval;
+
+        HighestFloorCompleted = floorNumber;
+
+        int earnedCards = newMilestones - previousMilestones;
+
+        UnspentPermanentCards += earnedCards;
+
+        if (earnedCards > 0)
+        {
+            Debug.Log("Permanent cards earned: " + earnedCards);
+            Debug.Log("Available permanent cards: " + UnspentPermanentCards);
+        }
     }
 }
