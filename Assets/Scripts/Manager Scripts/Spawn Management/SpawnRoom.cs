@@ -176,10 +176,9 @@ public class SpawnRoom : MonoBehaviour
 
             OnWaveStarted?.Invoke(waveNumber);
 
-            //This requires a function that returns a bool. TrueForAll checks if all enemies are null (destroyed), then the wave is complete.
-            // Also waits for enemies that split off during the wave (like slimes and King Slime)
+            // Waits for all enemies to be dead (gameObject is null) and also for enemies that split off during the wave (like slimes) to be dead
             yield return new WaitUntil(() =>
-                spawnedEnemies.TrueForAll(enemy => enemy == null) &&
+                AllEnemiesDead(spawnedEnemies) &&
                 !HasNewEnemies(enemiesBeforeWave)
             );
         }
@@ -188,6 +187,17 @@ public class SpawnRoom : MonoBehaviour
             Destroy(TrapDoor);
         }
         OnWavesCompleted?.Invoke();
+    }
+
+    private bool AllEnemiesDead(List<GameObject> enemies)
+    {
+        bool allDead = true;
+        foreach (GameObject enemyObject in enemies)
+        {
+            if (enemyObject != null)
+                allDead = false;
+        }
+        return allDead;
     }
 
     private HashSet<GameObject> FindEnemies()

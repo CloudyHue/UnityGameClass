@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class OnFireStatusEffect : MonoBehaviour
+public class StopSpriteRotation : MonoBehaviour
 {
     void LateUpdate()
     {
