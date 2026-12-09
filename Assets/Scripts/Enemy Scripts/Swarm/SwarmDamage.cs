@@ -59,7 +59,6 @@ public class SwarmDamage : MonoBehaviour
 
         EnemyAnimation enemyAnimation = GetComponent<EnemyAnimation>();
 
-        // Stop hitting the player once this enemy has died
         while (!this.health.IsDead)
         {
             if (enemyAnimation != null) enemyAnimation.PlayAttack();

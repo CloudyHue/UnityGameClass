@@ -40,8 +40,8 @@ public class PlayerXP : MonoBehaviour
         {
             return;
         }
-           
 
+        // Floating point precision is limited, so we need to have 0.001 taken away from MaxXp to prevent false outcomes.
         if (pendingXP + PlayerStats.Xp >= PlayerStats.MaxXp - 0.001f)
         {
             float requiredXP = PlayerStats.MaxXp - PlayerStats.Xp;

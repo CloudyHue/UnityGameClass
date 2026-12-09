@@ -25,8 +25,13 @@ public class PlayerXPUI : MonoBehaviour
     {
         xpText.text = $"{Mathf.RoundToInt(PlayerStats.Xp)}/{Mathf.RoundToInt(PlayerStats.MaxXp)}";
 
-        xpFill.fillAmount = PlayerStats.MaxXp > 0f
-            ? Mathf.Clamp01(PlayerStats.Xp / PlayerStats.MaxXp)
-            : 0f;
+        float fillAmount = 0f;
+
+        if (PlayerStats.MaxXp > 0f)
+        {
+            fillAmount = Mathf.Clamp01(PlayerStats.Xp / PlayerStats.MaxXp);
+        }
+
+        xpFill.fillAmount = fillAmount;
     }
 }

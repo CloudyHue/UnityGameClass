@@ -50,7 +50,8 @@ public class SkeletonMage : MonoBehaviour
     private IEnumerator AttackCoolDown()
     {
         yield return new WaitForSeconds(coolDown);
-        canAttack = true;
+        if (gameObject != null)
+            canAttack = true;
     }
 
     private void FireProjectile()

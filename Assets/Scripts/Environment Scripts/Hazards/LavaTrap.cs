@@ -27,7 +27,6 @@ public class LavaTrap : MonoBehaviour
             float newY = Mathf.MoveTowards(previousY, originalY, FlowSpeed * Time.deltaTime);
 
             transform.localScale = new Vector3(originalScale.x, newY, originalScale.z);
-            // Again, adjusting the position base on the new scale
             transform.position -= transform.up * (newY - previousY) / 2f;
 
             yield return null;

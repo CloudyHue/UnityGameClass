@@ -36,9 +36,6 @@ public class SwarmHealth : MonoBehaviour, IAttackble
     {
         IsDead = true;
 
-        Destroy(gameObject);
-        PlayerXP.AwardXP(10);
-
         PlayerXP.AwardXP(10);
 
         // Enemies with EnemyFeedback play their death animation first, then destroy themselves

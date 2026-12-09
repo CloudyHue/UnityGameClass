@@ -38,9 +38,10 @@ public static class PlayerStats
         Xp = 0;
         ArmorOnParry = 0f;
     }
-
     public static PlayerStatsSaveData GetSaveData()
     {
+        // Unity's native json converter cannot serialize static classes so we need to use a new serializable PlayerStatsSaveData instance.
+
         return new PlayerStatsSaveData
         {
             MaxHealth = MaxHealth,
