@@ -74,3 +74,18 @@ crashlytics-build.properties
 # Temporary auto-generated Android Assets
 /[Aa]ssets/[Ss]treamingAssets/aa.meta
 /[Aa]ssets/[Ss]treamingAssets/aa/*
+
+# Operating system generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Unity and Mono crash dumps
+mono_crash*
+*.dmp
+
+# Generated Visual Studio solution files
+*.slnx
+
+# Generated Unity UI Toolkit schemas
+/UIElementsSchema/
