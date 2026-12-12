@@ -55,14 +55,4 @@ public class PermanentAbilityManager : MonoBehaviour
                 return false;
         }
     }
-
-    public void GrantDashForTesting()
-    {
-        playerDash.UnlockDash();
-    }
-
-    public void GrantChargedAttackForTesting()
-    {
-        playerAttack.UnlockChargedAttack();
-    }
 }

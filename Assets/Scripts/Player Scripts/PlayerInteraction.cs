@@ -7,14 +7,14 @@ public class PlayerInteraction : MonoBehaviour
 
     public void OnInteract(InputValue value)
     {
-        Debug.Log("Interact input received");
+        // Debug.Log("Interact input received");
 
         if (!value.isPressed)
             return;
 
         if (currentInteractable != null)
         {
-            Debug.Log("Current interactable found");
+            // .Log("Current interactable found");
             currentInteractable.Interact();
         }
     }

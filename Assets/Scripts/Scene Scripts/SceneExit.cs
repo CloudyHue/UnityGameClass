@@ -21,13 +21,13 @@ public class SceneExit : MonoBehaviour
 
         if (completedFloor > 0)
         {
-            Debug.Log("Scene exit triggered. Completed floor: " + completedFloor);
+            // Debug.Log("Scene exit triggered. Completed floor: " + completedFloor);
             SaveManager saveManager =
                 other.GetComponentInParent<SaveManager>();
 
             if (saveManager == null)
             {
-                Debug.LogError("SaveManager not found!");
+                // Debug.LogError("SaveManager not found!");
                 return;
             }
 

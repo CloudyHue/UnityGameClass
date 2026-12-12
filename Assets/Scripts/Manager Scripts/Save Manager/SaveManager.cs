@@ -171,7 +171,7 @@ public class SaveManager : MonoBehaviour
             JsonUtility.ToJson(saveData)
         );
 
-        Debug.Log("Permanent progression saved.");
+        // Debug.Log("Permanent progression saved.");
     }
 
     public bool TrySpendPermanentCard()
@@ -181,7 +181,7 @@ public class SaveManager : MonoBehaviour
 
         UnspentPermanentCards--;
 
-        Debug.Log("Remaining permanent cards: " + UnspentPermanentCards);
+        // Debug.Log("Remaining permanent cards: " + UnspentPermanentCards);
 
         return true;
     }
@@ -205,6 +205,6 @@ public class SaveManager : MonoBehaviour
         ShouldLoadSave = true;
         HasLoadedSave = false;
 
-        Debug.Log("Save data successfully reset.");
+        // Debug.Log("Save data successfully reset.");
     }
 }

@@ -85,7 +85,6 @@ public class CardAnimator : MonoBehaviour
 
     private void PlayRevealAnimation()
     {
-        Debug.Log("Reveal started");
 
         if (activeShimmer != null)
         {

@@ -95,7 +95,6 @@ public class CardManager : MonoBehaviour
 
     public void CardSelected(CardData selectedCard)
     {
-        Debug.Log("Card selected: " + selectedCard.cardName);
         CardsPicked++;
         // Point where card stats actually modifies the player stats file
         // One case is needed for each card, can support special conditions (i.e health cards healing the player)
@@ -104,7 +103,6 @@ public class CardManager : MonoBehaviour
             case CardStat.MaxHealth:
                 PlayerStats.MaxHealth += selectedCard.cardValue;
                 playerHealth.FullHeal();
-                Debug.Log("Max Health is now: " + PlayerStats.MaxHealth);
                 break;
 
             case CardStat.SlashDamage:

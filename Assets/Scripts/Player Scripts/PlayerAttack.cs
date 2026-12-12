@@ -47,7 +47,6 @@ public class PlayerAttack : MonoBehaviour
     public void UnlockChargedAttack()
     {
         chargedAttackUnlocked = true;
-        Debug.Log("CHARGED ATTACK UNLOCKED");
     }
     public void OnAttack(InputValue value)
     {
