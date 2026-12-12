@@ -6,8 +6,6 @@ Beyond the Hour is a challenging dungeon crawler centered around parry-based com
 
 The objective is to progress through ten dungeon floors and defeat the final boss. Death resets run-specific upgrades and progress, but players gain access to permanent upgrades that persist between runs, allowing them to grow stronger with each attempt.
 
-Developed collaboratively as part of a Fall 2026 game development course.
-
 ## Gameplay
 
 ![Beyond the Hour gameplay showing combat in a lava-filled dungeon](docs/images/gameplay.png)
@@ -124,3 +122,7 @@ The project incorporates third-party artwork, animations, music, and sound effec
 | Sword sounds | freesound_community — Sword 01 and Sword Hit, [Pixabay](https://pixabay.com/sound-effects/) |
 
 Third-party assets remain subject to their respective licenses. Acknowledgment does not grant permission to redistribute the original asset files.
+
+## Project Documentation
+
+- [Game Design Document (GDD)](docs/GameDesignDocument.pdf)
