@@ -96,10 +96,7 @@ public class SpawnRoom : MonoBehaviour
                 {
                     StartCoroutine(SpawnWaves());
                 }
-                else
-                {
-                    Debug.LogWarning("SpawnRoom has no WaveConfig assigned!!!", this);
-                }
+
                 break;
         }
 

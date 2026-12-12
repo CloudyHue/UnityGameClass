@@ -65,12 +65,10 @@ public class TestProjectile : MonoBehaviour, IParryable
         {
             result = ParryResult.Perfect;
             damage *= 2; // When the player perfect parries the projectile and they have the return to sender card, it should do more damage.
-            Debug.Log("PERFECT PROJECTILE PARRY!");
         }
         else
         {
             result = ParryResult.Normal;
-            Debug.Log("Normal projectile parry");
         }
 
         bool playerHasParryBackCard = PlayerParry.HasReturnToSender;

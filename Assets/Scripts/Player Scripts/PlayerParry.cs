@@ -145,7 +145,6 @@ public class PlayerParry : MonoBehaviour
 
             SoundManager.PlaySFX(perfectParrySound, 1f, 0f, perfectParrySoundOffset);
 
-            Debug.Log("Perfect Parry | Stacks: " + parryStacks);
         }
         else if (bestResult == ParryResult.Normal)
         {
@@ -155,12 +154,8 @@ public class PlayerParry : MonoBehaviour
 
             SoundManager.PlaySFX(normalParrySound);
 
-            Debug.Log("Normal Parry | Stacks: " + parryStacks);
         }
-        else
-        {
-            Debug.Log("Parry missed!");
-        }
+
     }
 
     public int ConsumeParryStacks()

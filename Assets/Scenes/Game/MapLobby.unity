@@ -222,6 +222,7 @@ MonoBehaviour:
   chargedAttackVisual: {fileID: 331455697}
   chargedCircleResolution: 40
   minimumChargeTime: 0.2
+  chargedAttackFill: {fileID: 0}
 --- !u!114 &28665931
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -705,11 +706,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
---- !u!4 &106465135 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5765867194533057702, guid: 62f57d35257fd4b8b9c6ed32c36f18fc, type: 3}
-  m_PrefabInstance: {fileID: 106465134}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &132986575
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1899,10 +1895,10 @@ Camera:
   m_LensShift: {x: 0, y: 0}
   m_NormalizedViewPortRect:
     serializedVersion: 2
-    x: 0.0017921147
-    y: 0
-    width: 0.9964158
-    height: 1
+    x: 0.004983389
+    y: 0.0096
+    width: 2.4053156
+    height: 2.2656002
   near clip plane: 0.3
   far clip plane: 1000
   field of view: 60
@@ -4397,15 +4393,6 @@ PrefabInstance:
       propertyPath: playerHealth
       value: 
       objectReference: {fileID: 28665929}
-      objectReference: {fileID: 0}
-    - target: {fileID: 6386140239166912715, guid: 96119ee59be39e545be0d718e761bf78, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7258255316424259239, guid: 96119ee59be39e545be0d718e761bf78, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 6386140239166912715, guid: 96119ee59be39e545be0d718e761bf78, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -4463,7 +4450,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 7258255316424259239, guid: 96119ee59be39e545be0d718e761bf78, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 96119ee59be39e545be0d718e761bf78, type: 3}
@@ -4653,8 +4641,8 @@ MonoBehaviour:
   cardSlot2: {fileID: 667682591}
   cardSlot3: {fileID: 227647932}
   cardPrefab: {fileID: 2528320726596988440, guid: ebf02897f55f0d74c9af38ac71901860, type: 3}
- cardPool: {fileID: 11400000, guid: 9e19233c38411944c9ab969979705d4f, type: 2}
-  playerHealth: {fileID: 28665929}
+  cardPool: {fileID: 0}
+  playerHealth: {fileID: 0}
 --- !u!1 &1037666327
 GameObject:
   m_ObjectHideFlags: 0
@@ -34678,7 +34666,7 @@ Tilemap:
       - {fileID: 4172937665975041485, guid: 54d7f566d61134ca7b914dfee15e1dcb, type: 3}
       - {fileID: -1965256973451300585, guid: 54d7f566d61134ca7b914dfee15e1dcb, type: 3}
       - {fileID: -2674652831777614601, guid: 54d7f566d61134ca7b914dfee15e1dcb, type: 3}
-      m_AnimationSpeed: 10.000001
+      m_AnimationSpeed: 10
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: 27, y: 7, z: 0}
@@ -40946,4 +40934,4 @@ SceneRoots:
   - {fileID: 489345732}
   - {fileID: 958337313}
   - {fileID: 1544883305}
-  - {fileID: 106465135}
+  - {fileID: 106465134}

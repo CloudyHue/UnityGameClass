@@ -29,7 +29,7 @@ EditorBuildSettings:
   - enabled: 0
     path: Assets/Scenes/Old Scenes/PlayerTesting.unity
     guid: 3f8d8161de0e289489b3da173709a2d6
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Testing/Player Testing Main 2.unity
     guid: 96134e48dd4c76e4eae08afd7b850f17
   - enabled: 1
@@ -37,7 +37,7 @@ EditorBuildSettings:
     guid: 4d1994458126a344f9ade7278c78cc31
   - enabled: 1
     path: Assets/Scenes/Game/Floor 6.unity
-    guid: acbdbfae35f7940fa85d0ca1e20f34a2
+    guid: 3a6e73dd3abb049c99dd9495ac28efb9
   - enabled: 1
     path: Assets/Scenes/Game/Floor 5.unity
     guid: 867f85485629146078134cdb6a4cad1f
