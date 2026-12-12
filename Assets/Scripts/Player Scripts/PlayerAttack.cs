@@ -50,7 +50,7 @@ public class PlayerAttack : MonoBehaviour
     }
     public void OnAttack(InputValue value)
     {
-        if (true)
+        if (!chargedAttackUnlocked)
         {
             if (value.isPressed)
             {
@@ -131,8 +131,11 @@ public class PlayerAttack : MonoBehaviour
         isCharging = true;
         chargeTimer = 0f;
 
-        chargedAttackFill.transform.localScale = Vector3.zero;
-        chargedAttackFill.enabled = true;
+        if (chargedAttackFill != null)
+        {
+            chargedAttackFill.transform.localScale = Vector3.zero;
+            chargedAttackFill.enabled = true;
+        }
 
         playerMovement.MoveSpeedMultiplier =
             chargeMoveSpeedMultiplier;
@@ -152,8 +155,15 @@ public class PlayerAttack : MonoBehaviour
         isCharging = false;
         playerMovement.MoveSpeedMultiplier = 1f;
 
-        chargedAttackVisual.enabled = false;
-        chargedAttackFill.enabled = false;
+        if (chargedAttackVisual != null)
+        {
+            chargedAttackVisual.enabled = false;
+           
+        }
+        if (chargedAttackFill)
+        {
+            chargedAttackFill.enabled = false;
+        }
 
         if (chargeTimer < minimumChargeTime)
         {
@@ -363,8 +373,12 @@ public class PlayerAttack : MonoBehaviour
             float progress = Mathf.Clamp01(chargeTimer / maxChargeTime);
             float diameter = chargedAttackRadius * 2f * progress;
 
-            chargedAttackFill.transform.localScale =
+            if (chargedAttackFill != null)
+            {
+                chargedAttackFill.transform.localScale =
                 Vector3.one * diameter;
+            }
+            
 
             if (chargeTimer >= maxChargeTime)
             {
